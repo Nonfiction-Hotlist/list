@@ -1,7 +1,20 @@
 {
-  "checkedAt": "2026-11-28T18:19:39.075Z",
+  "checkedAt": "2026-11-29T18:46:23.711Z",
   "total": 85,
-  "broken": [],
+  "broken": [
+    {
+      "url": "https://www.bigskyfilmfest.org/docshop/big_sky_pitch_alumni",
+      "status": null,
+      "error": "UND_ERR_SOCKET",
+      "where": [
+        {
+          "slug": "the-grind",
+          "title": "The Grind",
+          "field": "Laurel source: Big Sky Pitch"
+        }
+      ]
+    }
+  ],
   "unchecked": [
     "https://filmotomy.com/sheffield-docfest-a-city-in-the-forest-review-a-powerful-environmental-documentary/",
     "https://glreview.org/?p=66976",
