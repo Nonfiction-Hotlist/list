@@ -138,6 +138,8 @@
   // under the pointer, lifting the far side and casting a shadow away from it. Off for reduced motion.
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // The Instagram button's gradient turns slowly; hold it still for reduced motion.
+  if (calm) document.querySelectorAll(".nfh-badge--insta svg").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   document.querySelectorAll(".nfh-badge").forEach(function (b) {
     var svg = b.querySelector(".nfh-badge__disc") || b.querySelector("svg"), ring = b.querySelector(".ring");
     if (calm || !svg) return;
