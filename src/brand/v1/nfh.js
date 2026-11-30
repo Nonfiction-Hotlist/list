@@ -140,9 +140,10 @@
   var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.querySelectorAll(".nfh-badge").forEach(function (b) {
     var svg = b.querySelector(".nfh-badge__disc") || b.querySelector("svg"), ring = b.querySelector(".ring");
-    if (calm || !svg || !ring) return;
+    if (calm || !svg) return;
     b.classList.add("is-live");
-    var MAX = 20, SLOW = 360 / 28, FAST = 360 / 9;
+    var turn = +b.getAttribute("data-spin") || 28;          // seconds a slow turn takes
+    var MAX = 20, SLOW = 360 / turn, FAST = 360 / (turn / 3);
     var cur = { rx: 0, ry: 0, up: 0, spd: SLOW }, aim = { rx: 0, ry: 0, up: 0, spd: SLOW };
     var angle = 0, last = 0, seen = true, running = false;
     function frame(now) {
@@ -151,7 +152,7 @@
       ["rx", "ry", "up"].forEach(function (p) { cur[p] += (aim[p] - cur[p]) * k; });
       cur.spd += (aim.spd - cur.spd) * (1 - Math.exp(-dt * 2.5));   // spin speeds up and slows gently
       angle = (angle + cur.spd * dt) % 360;
-      ring.style.transform = "rotate(" + angle.toFixed(2) + "deg)";   // turns about the centre set in the CSS
+      if (ring) ring.style.transform = "rotate(" + angle.toFixed(2) + "deg)";   // turns about the centre set in the CSS
       var u = cur.up;
       svg.style.transform = "perspective(560px) rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)";
       svg.style.filter = u < 0.01 ? "" : "drop-shadow(" + (-cur.ry * 0.6).toFixed(1) + "px " + (6 + 12 * u + cur.rx * 0.4).toFixed(1) + "px " + (8 + 16 * u).toFixed(1) + "px rgba(10,20,15," + (0.42 * u).toFixed(3) + "))";
