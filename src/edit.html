@@ -228,7 +228,8 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
     history.replaceState(null, "", "#" + P.slug);
     img = {};
     for (const s of ["key", "hero", "poster"]) {
-      const f = (P.images[s] || [])[0];
+      // A "Placeholder poster" means none yet, so the box offers Add.
+      const f = (P.images[s] || []).filter(x => !(s === "poster" && /^placeholder/i.test(x.name || "")))[0];
       img[s] = f ? { id: f.id, src: "", focus: focusOf(f.name), orig: focusOf(f.name).join() } : null;
     }
     img.gallery = (P.images.gallery || []).map(f => ({ id: f.id, src: "" }));

@@ -105,6 +105,8 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
   for (const r of rows || []) {
     if (!titles[r.slug] || !["key", "hero", "poster", "gallery"].includes(r.slot)) continue;
     const p = by[r.slug] || (by[r.slug] = { key: [], hero: [], poster: [], gallery: [] });
+    // A "Placeholder poster" from the kit's setup means no poster yet: the page shows none.
+    if (r.slot === "poster" && /^placeholder/i.test(r.name || "")) continue;
     p[r.slot].push(r);
   }
   // A project whose folders were emptied still needs a look, so a removed poster or gallery goes away.
