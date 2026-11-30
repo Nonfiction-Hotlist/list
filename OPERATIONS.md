@@ -4,12 +4,11 @@
 
 | Address | What | Built from | Edited in Drive (Nonfiction Hotlist CD) |
 |---|---|---|---|
-| nonfictionhotlist.com | Squarespace, until the switch-over below | | |
-| new.nonfictionhotlist.com | The rebuilt website (preview, hidden from search) | Nonfiction-Hotlist/website | NFH Website |
+| nonfictionhotlist.com | The website | Nonfiction-Hotlist/website | NFH Website |
 | list.nonfictionhotlist.com/2025, /2026 | The Hotlist, one list per year | Nonfiction-Hotlist/list | NFH 2025, NFH 2026 |
 | nfh2025.rdgnbl.com | Forwards every old link to the same page on the list site | matthewsmaglik/nonfictionhotlist (frozen) | |
 
-Team dashboards (unlisted): list.nonfictionhotlist.com/dashboard/ (one year at a time) and new.nonfictionhotlist.com/dashboard/.
+Team dashboards (unlisted): list.nonfictionhotlist.com/dashboard/ (one year at a time) and nonfictionhotlist.com/dashboard/.
 
 The website builds the top bar from its Menu tab; every list page shows that bar above its own controls.
 
