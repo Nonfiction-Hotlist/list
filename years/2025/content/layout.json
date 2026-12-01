@@ -446,8 +446,8 @@
   "walk-with-me": {
    "key": "img/walk-with-me-key.jpg",
    "hero": "img/walk-with-me-hero.jpg",
-   "focus": 50,
-   "focusY": 50,
+   "focus": 56.00000000000001,
+   "focusY": 45,
    "stills": [
     [
      "img/walk-with-me-1.jpg",
@@ -456,6 +456,19 @@
     ],
     [
      "img/walk-with-me-2.jpg",
+     1086,
+     1400
+    ]
+   ],
+   "poster": "img/walk-with-me-poster.jpg",
+   "gallery": [
+    [
+     "img/walk-with-me-g1.jpg",
+     933,
+     1400
+    ],
+    [
+     "img/walk-with-me-g2.jpg",
      1086,
      1400
     ]

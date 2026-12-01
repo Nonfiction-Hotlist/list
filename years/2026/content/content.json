@@ -204,28 +204,63 @@
     "captains-don-t-cry": {
       "title": "Captains Don’t Cry",
       "format": "Feature documentary",
-      "status": "In the edit, approaching a fine cut.",
-      "logline": "An 85-year-old basketball captain leads her team to the National Senior Games, then is suddenly benched.",
-      "summary": "At 85, Sheila Tunstall McKenna doesn't just play basketball. She lives it. For more than 25 years she has been the starting guard of the Connecticut High Fives, a women's team whose players are all in their 80s, with a legacy of competition, friendship and hard-won medals.\n\nWith time closing in, the team sets out for one last run at the National Senior Games. Then Sheila is unexpectedly benched, and the decision lands as more than strategy. For the first time in decades she is off the court, facing questions of identity, purpose and what remains.",
+      "status": "Picture lock early 2027",
+      "logline": "An 85-year-old basketball captain leads her team to the National Senior Games, only to be unexpectedly benched.",
+      "summary": "At 85, Sheila Tunstall McKenna doesn't just play basketball. She lives it. For more than 25 years she has been the starting guard of the Connecticut High Fives, a women's team whose players are all in their 80s, with a shared legacy of competition, friendship and hard-won medals.\n\nWith time closing in, the team sets out for one last run at the National Senior Games. Then But when Sheila, the team's captain, is unexpectedly benched, the very identity she has built over a lifetime is threatened.\n\nWith humor, grit, and an unrelenting competitive spirit, she and her High Fives teammates upend conventional notions of what it means to grow old.",
       "team": [
         [
           "Jenny Schweitzer Bell",
-          "Director and producer"
+          "Director, Producer, Cinematographer, Editor"
         ],
         [
-          "Brian Bell",
+          "Amy Hobby",
           "Producer"
         ],
         [
-          "Hannah Engleson",
-          "Co-cinematographer"
+          "Hannah Engelson",
+          "Cinematographer"
+        ],
+        [
+          "Fatimah Zeni",
+          "Associate Producer"
+        ],
+        [
+          "Ali Helnwein",
+          "Composer"
+        ],
+        [
+          "Rosalind Lichter",
+          "Executive Producer"
+        ],
+        [
+          "Brian Bell",
+          "Executive Producer"
+        ],
+        [
+          "Mary Lake Polan, MD, PhD",
+          "Executive Producer"
+        ],
+        [
+          "Frank A. Bennack, Jr.",
+          "Executive Producer"
         ]
       ],
       "help": [],
-      "links": [],
-      "onRequest": "",
+      "links": [
+        [
+          "Preview Trailer - 3 minutes",
+          "https://vimeo.com/1251454095"
+        ]
+      ],
+      "onRequest": "Deck",
       "contact": "jenny.schweitzer.bell@gmail.com",
-      "laurels": [],
+      "laurels": [
+        {
+          "event": "Mountainfilm Commitment Grant",
+          "year": 2024,
+          "source": "https://www.mountainfilm.org/press-releases/mountainfilm-announces-2024-commitment-grant-winners/"
+        }
+      ],
       "updates": []
     },
     "our-home-is-not-of-this-world": {
@@ -397,21 +432,21 @@
     "who-goes-fascist": {
       "title": "Who Goes Fascist",
       "format": "Documentary podcast, 6 parts",
-      "status": "Characters secured and pre-interviews done. Seeking funding.",
+      "status": "Seeking funding and distribution partner",
       "logline": "Not whether it could happen here, but whether it could happen to you.",
-      "summary": "In April 1967, high school history teacher Ron Jones was asked how ordinary Germans could have let the Holocaust happen. Rather than lecture, he decided to show his students.\n\nHe introduced a movement called The Third Wave, built on discipline, community and action. Within days his students were saluting, reporting on classmates who didn't comply and shutting out anyone who objected. The five-day experiment spiraled beyond anyone's control and left scars that persist nearly sixty years later.",
+      "summary": "In 1967, Ron Jones, a high school history teacher in California, began teaching his 10th graders about the Holocaust. After a student asked about the appeal and the rise of Nazis in Germany, Jones launched a social experiment to convey how quickly fascism can take hold. Within days, dozens of students were saluting, reporting on insubordinate classmates, and shutting out dissenters. Each episode of this narrative podcast chronicles a day in this week-long experiment as it grows larger and faster than Jones imagined. What started as a mock-movement results in real-life consequences that linger today. Sixty years later, more than a dozen former \"Third Wave\" participants help convey what this often overlooked classroom experiment can tell us about “The Great Experiment” of American democracy.",
       "team": [
         [
           "Jasmyn Morris",
-          "Director"
+          "Executive Producer and Host"
         ],
         [
           "Nate Tobey",
-          "Executive producer and co-host"
+          "Executive Producer"
         ],
         [
           "Gretta Cohn",
-          "Editorial advisor"
+          "Editorial Advisor and Strategy"
         ]
       ],
       "help": [],
@@ -424,8 +459,8 @@
     "the-vodou-project": {
       "title": "The Vodou Project",
       "format": "Documentary podcast, 9 parts",
-      "status": "In production. One final reporting trip to Haiti remains.",
-      "logline": "A Haitian-American journalist travels the African diaspora to learn why he was taught to fear Vodou.",
+      "status": "Actively in production, with two of nine episodes completed and one final reporting trip to Haiti remaining.",
+      "logline": "A Haitian-American journalist journeys across the African diaspora to uncover Vodou’s true history and why he was taught to fear his ancestral faith.",
       "summary": "The Vodou Project follows Haitian-American journalist Baudelaire Ceus as he investigates the spiritual tradition he grew up fearing. Reporting across Haiti, Benin, Cuba, New Orleans and the wider African diaspora, the series traces Vodou from its West African roots through slavery, the Haitian Revolution and migration.\n\nBaudelaire talks with practitioners, historians and his own family to understand how a tradition that helped enslaved people keep their identity and fight for liberation came to be feared.",
       "team": [
         [
@@ -434,22 +469,46 @@
         ],
         [
           "John DeLore",
-          "Editor and executive producer"
+          "Editor and Sound Designer"
+        ],
+        [
+          "Axel Kacoutie",
+          "Editor and Sound Designer"
         ]
       ],
-      "help": [],
+      "help": [
+        "Funding Support Distribution Partnerships Brand Sponsorships Grants Community and instituional partnerships"
+      ],
       "links": [],
-      "onRequest": "",
+      "onRequest": "Deck available on request.",
       "contact": "baudelaireceus@gmail.com",
-      "laurels": [],
-      "updates": []
+      "laurels": [
+        {
+          "event": "Tribeca Film Festival Showcase List",
+          "year": 2026,
+          "source": "https://tribecafilm.com/festival/archive/vodou-project-2026"
+        },
+        {
+          "event": "Resonate Podcast Festival Pitch Party",
+          "year": 2025,
+          "source": "https://tinkmedia.co/pitch-party"
+        }
+      ],
+      "updates": [
+        {
+          "date": "Dec 2025",
+          "text": "The Haitian Times Write Up",
+          "url": "https://haitiantimes.com/2025/12/09/haitian-podcaster-discovers-vodou/",
+          "source": "The Haitian Times"
+        }
+      ]
     },
     "border-hacker": {
       "title": "Border Hacker",
       "format": "Documentary podcast, 10 parts",
       "status": "Most reporting complete, from more than a decade following Axel. Episodes outlined.",
       "logline": "A deported New Yorker uses his hacking skills to get back to the US and is caught in a web of traffickers and corrupt priests.",
-      "summary": "In August 2026, Axel Kirschner told an immigration court that if he were deported again he would almost certainly be murdered, by a famous Catholic priest. The judge called his case not credible.\n\nLevi Vonk knows Axel, and knows the priest. Adapted from his book Border Hacker, this series follows Axel, an Afro-Latino stateless migrant and computer hacker, on a decade-long journey through Mexico, where his skills ensnare him with human traffickers, corrupt priests and guerrillas eager to use them.",
+      "summary": "After being deported for a minor traffic violation, lifelong New Yorker Axel joins a migrant caravan in Mexico to cross back into the US. But when he meets young anthropologist Levi, his biggest secret of all—that he’s a talented computer hacker—launches the unlikely friends on a dangerous adventure filled with drug cartels, corrupt priests, and covert government violence.\n\nBut questions about Axel’s shadowy past linger. How had he learned to hack? What did he want? And was he really who he said he was? Border Hacker is at once a high-octane odyssey—an account of a man who risks everything to return to his family, and the friend who would do anything to help him—and a fast-paced thriller about a mysterious migrant whose story keeps you guessing every step of the way.",
       "team": [
         [
           "Levi Vonk",
@@ -461,10 +520,27 @@
         ]
       ],
       "help": [],
-      "links": [],
-      "onRequest": "",
+      "links": [
+        [
+          "Website",
+          "https://www.levivonk.com/writing/borderhacker"
+        ]
+      ],
+      "onRequest": "Deck and sizzle available on request",
       "contact": "levivonk@gmail.com",
-      "laurels": [],
+      "laurels": [
+        {
+          "event": "Chautauqua Prize",
+          "year": 2023,
+          "note": "Finalist",
+          "source": "https://chautauquabookstore.com/2023-chautauqua-prize-shortlist"
+        },
+        {
+          "event": "Victor Turner Prize",
+          "year": 2023,
+          "note": "Finalist"
+        }
+      ],
       "updates": []
     },
     "power": {

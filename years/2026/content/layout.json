@@ -6,7 +6,7 @@
    "key": "img/my-first-phone-key.jpg",
    "hero": "img/my-first-phone-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 55.00000000000001,
    "gallery": [
     [
      "img/my-first-phone-g1.jpg",
@@ -77,20 +77,26 @@
   "captains-don-t-cry": {
    "key": "img/captains-don-t-cry-key.jpg",
    "hero": "img/captains-don-t-cry-hero.jpg",
-   "focus": 50,
-   "focusY": 50,
+   "focus": 46,
+   "focusY": 16,
    "gallery": [
     [
      "img/captains-don-t-cry-g1.jpg",
-     960,
-     640
+     1400,
+     934
     ],
     [
      "img/captains-don-t-cry-g2.jpg",
-     960,
-     640
+     1400,
+     739
+    ],
+    [
+     "img/captains-don-t-cry-g3.jpg",
+     1400,
+     934
     ]
-   ]
+   ],
+   "poster": "img/captains-don-t-cry-poster.jpg"
   },
   "our-home-is-not-of-this-world": {
    "key": "img/our-home-is-not-of-this-world-key.jpg",
@@ -114,7 +120,7 @@
    "key": "img/the-prison-outside-key.jpg",
    "hero": "img/the-prison-outside-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 55.00000000000001,
    "gallery": [
     [
      "img/the-prison-outside-g1.jpg",
@@ -195,7 +201,7 @@
    "key": "img/hares-on-the-mountain-key.jpg",
    "hero": "img/hares-on-the-mountain-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 55.00000000000001,
    "gallery": [
     [
      "img/hares-on-the-mountain-g1.jpg",
@@ -212,18 +218,18 @@
   "who-goes-fascist": {
    "key": "img/who-goes-fascist-key.jpg",
    "hero": "img/who-goes-fascist-hero.jpg",
-   "focus": 50,
-   "focusY": 50,
+   "focus": 49,
+   "focusY": 27,
    "gallery": [
     [
      "img/who-goes-fascist-g1.jpg",
-     960,
-     640
+     1400,
+     788
     ],
     [
      "img/who-goes-fascist-g2.jpg",
-     960,
-     640
+     1392,
+     1056
     ]
    ]
   },
@@ -231,35 +237,106 @@
    "key": "img/the-vodou-project-key.jpg",
    "hero": "img/the-vodou-project-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 98,
    "gallery": [
     [
      "img/the-vodou-project-g1.jpg",
-     960,
-     640
+     1400,
+     933
     ],
     [
      "img/the-vodou-project-g2.jpg",
-     480,
-     320
+     1400,
+     1050
+    ],
+    [
+     "img/the-vodou-project-g3.jpg",
+     1179,
+     670
+    ],
+    [
+     "img/the-vodou-project-g4.jpg",
+     1179,
+     1179
+    ],
+    [
+     "img/the-vodou-project-g5.jpg",
+     1400,
+     1050
+    ],
+    [
+     "img/the-vodou-project-g6.jpg",
+     1050,
+     1400
     ]
-   ]
+   ],
+   "poster": "img/the-vodou-project-poster.jpg"
   },
   "border-hacker": {
    "key": "img/border-hacker-key.jpg",
    "hero": "img/border-hacker-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 41,
    "gallery": [
     [
      "img/border-hacker-g1.jpg",
-     480,
-     320
+     1400,
+     933
     ],
     [
      "img/border-hacker-g2.jpg",
-     480,
-     320
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g3.jpg",
+     933,
+     1400
+    ],
+    [
+     "img/border-hacker-g4.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g5.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g6.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g7.jpg",
+     1400,
+     934
+    ],
+    [
+     "img/border-hacker-g8.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g9.jpg",
+     1400,
+     935
+    ],
+    [
+     "img/border-hacker-g10.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g11.jpg",
+     1400,
+     933
+    ],
+    [
+     "img/border-hacker-g12.jpg",
+     1400,
+     933
     ]
    ]
   },
@@ -267,7 +344,7 @@
    "key": "img/power-key.jpg",
    "hero": "img/power-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 45,
    "gallery": [
     [
      "img/power-g1.jpg",
@@ -285,7 +362,7 @@
    "key": "img/meant-to-be-maddie-key.jpg",
    "hero": "img/meant-to-be-maddie-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 60,
    "gallery": [
     [
      "img/meant-to-be-maddie-g1.jpg",
@@ -321,7 +398,7 @@
    "key": "img/a-tender-weapon-key.jpg",
    "hero": "img/a-tender-weapon-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 38,
    "gallery": [
     [
      "img/a-tender-weapon-g1.jpg",
@@ -358,7 +435,7 @@
    "key": "img/the-dead-zone-key.jpg",
    "hero": "img/the-dead-zone-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 35,
    "gallery": [
     [
      "img/the-dead-zone-g1.jpg",
@@ -394,7 +471,7 @@
    "key": "img/kamnop-a-treasure-is-waiting-for-you-key.jpg",
    "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 55.00000000000001,
    "gallery": [
     [
      "img/kamnop-a-treasure-is-waiting-for-you-g1.jpg",
@@ -412,7 +489,7 @@
    "key": "img/ski-the-wong-way-key.jpg",
    "hero": "img/ski-the-wong-way-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 45,
    "gallery": [
     [
      "img/ski-the-wong-way-g1.jpg",
@@ -430,7 +507,7 @@
    "key": "img/a-banner-year-key.jpg",
    "hero": "img/a-banner-year-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 40,
    "gallery": [
     [
      "img/a-banner-year-g1.jpg",
@@ -448,17 +525,22 @@
    "key": "img/ash-street-jail-key.jpg",
    "hero": "img/ash-street-jail-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 38,
    "gallery": [
     [
      "img/ash-street-jail-g1.jpg",
-     480,
-     320
+     1400,
+     788
     ],
     [
      "img/ash-street-jail-g2.jpg",
-     480,
-     320
+     1400,
+     788
+    ],
+    [
+     "img/ash-street-jail-g3.jpg",
+     1400,
+     788
     ]
    ]
   }
