@@ -233,7 +233,7 @@
       "format": "Feature documentary",
       "status": "In post-production and submitting to festivals.",
       "logline": "A Texas medical examiner who identifies people who die crossing the border wants to retire. No one will replace her.",
-      "summary": "Our Home Is Not Of This World follows the unseen work of a medical examiner's office in Texas that identifies people who die crossing the border. Dr. Corinne Stern has done this work for more than 20 years. Border Patrol agents lead her to bodies in the brush, and the phones ring with families searching for missing loved ones.\n\nThe office has never seen this many cases. It is at its breaking point, and so is Dr. Stern, whose plan to retire puts its future in doubt because the county can't find anyone to replace her.",
+      "summary": "Our Home Is Not Of This World follows the unseen work of a medical examiner's office in Texas that identifies people who die crossing the border. Dr. Corinne Stern has done this work for more than 25 years. Border Patrol agents lead her to bodies in the brush, and the phones ring with families searching for missing loved ones.\n\nThe office has never seen this many cases. It is at its breaking point, and so is Dr. Stern, whose plan to retire puts its future in doubt because the county can't find anyone to replace her.",
       "team": [
         [
           "Russ Finkelstein",
@@ -245,7 +245,7 @@
         ],
         [
           "Elaisha Stokes",
-          "Producer and editor"
+          "Producer"
         ],
         [
           "Phil Pinto",
@@ -273,7 +273,7 @@
           "https://www.instagram.com/ourhomeisnotofthisworld/"
         ]
       ],
-      "onRequest": "",
+      "onRequest": "Screener",
       "contact": "russfinkelstein@gmail.com",
       "laurels": [],
       "updates": []
@@ -333,28 +333,32 @@
       "format": "Feature documentary",
       "status": "First shoot complete. Fundraising to finish production.",
       "logline": "After nearly dying of cancer, a young woman sets out to learn from Japan's last shiitake masters before their craft disappears.",
-      "summary": "In the mountains of Japan, a dwindling community of aging farmers keeps alive a 2,000-year-old tradition: growing shiitake on felled oak logs. The slow, physical work sustains far more than mushrooms. The forests these farmers tend hold hillsides together, catch monsoon rains and feed a cycle of water from mountain canopy to sea.\n\nAs younger generations leave for the cities and the climate shifts, that balance is coming apart. After nearly dying of cancer, a young woman sets out to learn from the last shiitake masters while there is still time.",
+      "summary": "In the remote mountains of Japan, aging shiitake farmers struggle to maintain their way of life as climate change and cultural erosion unravel ecosystems once sustained in harmony for millennia.\n\nAfter nearly dying of cancer, a young woman named Mayu sets out to learn from the last shiitake masters, racing to preserve regenerative farming traditions before they disappear forever.\n\nUsing the shiitake mushroom as a connector, the film follows Mayu on her mission around the country to document, archive and maintain this fading lifestyle. Delving into questions of identity, conservation, and community, the film explores what is lost in an era of abundance.",
       "team": [
         [
           "Lewis Rapkin",
-          "Director and producer"
+          "Director / Producer"
         ],
         [
-          "Michael Sherman",
-          "Executive producer"
+          "Collin Hughes",
+          "Director of Photography"
         ],
         [
           "Adam DeMartino",
-          "Executive producer"
+          "Producer"
         ],
         [
           "Aya Ikeda",
+          "Producer"
+        ],
+        [
+          "Michael Sherman",
           "Producer"
         ]
       ],
       "help": [],
       "links": [],
-      "onRequest": "",
+      "onRequest": "Deck on request",
       "contact": "Lewis.Rapkin@oscillatormedia.com",
       "laurels": [],
       "updates": []
@@ -601,25 +605,50 @@
     "love-and-justice": {
       "title": "Love & Justice",
       "format": "Feature documentary",
-      "status": "22 interviews complete. Editing begins this fall.",
+      "status": "22 interviews complete. Editing began in September, 2026.",
       "logline": "A Baptist preacher and a Jewish secretary from the Bronx quietly broke the law to expand human dignity.",
       "summary": "A Southern Baptist preacher from Texas and a Jewish secretary from the Bronx gave each other permission to break the law in the name of conscience. Over 27 years at Judson Memorial Church in Greenwich Village, Rev. Howard Moody and Arlene Carmen connected 500,000 women to safe abortion care before Roe v. Wade.\n\nThey distributed illegal AIDS treatments before the government would act and fought to decriminalize prostitution before sex workers had advocates. Theirs was one of the most consequential and least known partnerships in American civil rights history.",
       "team": [
         [
           "Linda Goldstein Knowlton",
-          "Director and producer"
+          "Director/Producer"
         ],
         [
           "Tessa Carmen DeRoy",
-          "Director and producer"
+          "Director/Producer"
+        ],
+        [
+          "Julia Louis-Dreyfus",
+          "Executive Producer"
+        ],
+        [
+          "Katie McGrath",
+          "Executive Producer"
         ],
         [
           "Jessica Lee Salas",
-          "Editor"
+          ""
+        ],
+        [
+          "Consulting Editor",
+          "Kate Amend"
+        ],
+        [
+          "Associate Editor",
+          "Aliyah Bryant"
         ]
       ],
       "help": [],
-      "links": [],
+      "links": [
+        [
+          "Website",
+          "https://loveandjusticemovie.com/"
+        ],
+        [
+          "Donate...Thank You!",
+          "https://donate.mazlo.com/donate/love-justice"
+        ]
+      ],
       "onRequest": "",
       "contact": "lindagk@mac.com",
       "laurels": [],

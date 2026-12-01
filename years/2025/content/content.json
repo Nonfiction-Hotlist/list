@@ -142,8 +142,8 @@
     },
     "arrival-center": {
       "title": "The Arrival Center",
-      "format": "40 to 60 minutes",
-      "status": "In production",
+      "format": "Feature Documentary",
+      "status": "Post-production",
       "logline": "Inside the Roosevelt Hotel, New York's modern-day Ellis Island, as asylum seekers and the city workers who serve them face its closure.",
       "summary": "THE ARRIVAL CENTER is an immersive documentary filmed inside the epicenter of New York's migrant crisis. The Roosevelt Hotel in midtown Manhattan is a modern day Ellis Island, open 24/7 and staffed by hundreds of city workers. The operation manages intake, provides vital healthcare, and connects families to services. Hundreds of families also live at the hotel on a temporary basis. The film is a glimpse into the lives of these asylum-seekers and those of everyday New Yorkers who keep the place running.\n\nAgainst a backdrop of growing risk for immigrants and sanctuary cities once the new administration comes to power, City Hall decides to close the Arrival Center and families seeking security face difficult choices.",
       "team": [
@@ -163,7 +163,8 @@
       "help": [
         "Executive producers",
         "Production company partners",
-        "Legal services"
+        "Legal services",
+        "Post-production funding"
       ],
       "links": [],
       "onRequest": "",

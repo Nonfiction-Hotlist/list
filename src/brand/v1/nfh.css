@@ -226,14 +226,16 @@ html { scroll-behavior: smooth; }
 .nfh-badge:hover .ring, .nfh-badge:focus-visible .ring { animation-duration: 8s; }
 @keyframes nfh-spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .nfh-badge { width: 120px; height: 120px; top: 20px; right: 20px; } }
-/* Two smaller buttons tucked under the main badge, offset: the 2025 Hotlist (white, slow) below and to the left, Instagram (still) beside it. */
+/* Two smaller buttons under the main badge: the 2025 Hotlist (white, slow) below and to the left, and Instagram (still) to its right, the same gap from both. */
+/* Above the headline's text box, which reaches up under them, so clicks land on the buttons. */
+.nfh-badge--2025, .nfh-badge--insta { z-index: 3; }
 .nfh-badge--2025 { width: 104px; height: 104px; top: 160px; right: 156px; }
 .nfh-badge--2025 .ring { animation-duration: 90s; }
 .nfh-badge--2025:hover .ring, .nfh-badge--2025:focus-visible .ring { animation-duration: 30s; }
-.nfh-badge--insta { width: 64px; height: 64px; top: 200px; right: 70px; }
+.nfh-badge--insta { width: 64px; height: 64px; top: 204px; right: 83px; }
 @media (max-width: 760px) {
   .nfh-badge--2025 { width: 80px; height: 80px; top: 120px; right: 108px; }
-  .nfh-badge--insta { width: 48px; height: 48px; top: 152px; right: 50px; }
+  .nfh-badge--insta { width: 48px; height: 48px; top: 149px; right: 52px; }
 }
 
 /* ---------- top bar and menu ---------- */

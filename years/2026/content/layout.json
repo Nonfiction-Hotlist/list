@@ -96,7 +96,7 @@
    "key": "img/our-home-is-not-of-this-world-key.jpg",
    "hero": "img/our-home-is-not-of-this-world-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 28.999999999999996,
    "gallery": [
     [
      "img/our-home-is-not-of-this-world-g1.jpg",
@@ -132,17 +132,62 @@
    "key": "img/shiitake-key.jpg",
    "hero": "img/shiitake-hero.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 32,
    "gallery": [
     [
      "img/shiitake-g1.jpg",
-     960,
-     640
+     1400,
+     788
     ],
     [
      "img/shiitake-g2.jpg",
-     960,
-     640
+     1400,
+     788
+    ],
+    [
+     "img/shiitake-g3.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/shiitake-g4.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/shiitake-g5.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/shiitake-g6.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/shiitake-g7.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/shiitake-g8.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/shiitake-g9.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/shiitake-g10.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/shiitake-g11.jpg",
+     1400,
+     739
     ]
    ]
   },
@@ -306,7 +351,8 @@
      480,
      320
     ]
-   ]
+   ],
+   "poster": "img/love-and-justice-poster.jpg"
   },
   "the-dead-zone": {
    "key": "img/the-dead-zone-key.jpg",
