@@ -151,10 +151,12 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
         if (slot === "hero") { L.focus = a.x * 100; L.focusY = a.y * 100; }
       };
 
-      await run("key", slots.key, single("key"));
+      // A deleted key leaves the green title card; with no key either, the project page has no hero.
+      await run("key", slots.key, single("key"), () => { delete L.key; });
       // Hero falls back to the key image ("key:" in the signature tells the two apart).
-      if (slots.hero.length) await run("hero", slots.hero, single("hero"));
-      else await run("hero", slots.key, single("hero"), null, "key:");
+      const noHero = () => { delete L.hero; delete L.focus; delete L.focusY; };
+      if (slots.hero.length) await run("hero", slots.hero, single("hero"), noHero);
+      else await run("hero", slots.key, single("hero"), noHero, "key:");
       await run("poster", slots.poster, single("poster"), () => { delete L.poster; });
       await run("gallery", slots.gallery.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).slice(0, MAX_GALLERY),
         async list => {

@@ -1076,6 +1076,7 @@ function editor_(req) {
   try {
     if (req.action === "image") return saveImage_(r, req);
     if (req.action === "focus") return refocus_(r, req);
+    if (req.action === "remove") return removeImage_(r, req.slot);
     if (req.action === "gallery") return orderGallery_(r, req.ids || []);
     if (req.action === "save") { saveText_(r, req); if (req.images) listImages(); ping_(); return { ok: true }; }
   } finally { lock.releaseLock(); }
@@ -1159,6 +1160,14 @@ function saveImage_(r, req) {
   const f = folder.createFile(Utilities.newBlob(bytes, "image/jpeg", name));
   try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
   return { id: f.getId(), name };
+}
+
+// Takes the Key, Hero or Poster image off the page. The file moves to Media/Replaced, like a replaced one.
+function removeImage_(r, slot) {
+  if (!SLOT_NAMES[slot] || slot === "gallery") throw new Error("Unknown image slot.");
+  const it = DriveApp.getFolderById(r.slots[SLOT_NAMES[slot]]).getFiles();
+  while (it.hasNext()) it.next().moveTo(replaced_(r));
+  return { ok: true };
 }
 
 function refocus_(r, req) {
