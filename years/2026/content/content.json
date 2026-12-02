@@ -893,15 +893,15 @@
       "team": [
         [
           "Kanitha Heng Snow",
-          "Director and producer"
+          "Director"
         ],
         [
           "Guillermo Roqués",
-          "Director and producer"
+          "Director"
         ],
         [
           "Christian Popp",
-          "Co-Producer"
+          "Producer"
         ],
         [
           "Diane Quon",
@@ -938,7 +938,7 @@
           "https://www.instagram.com/kamnopfilm"
         ]
       ],
-      "onRequest": "Teaser provided upon request. Deck: https://canva.link/w1piku4jchf2tmh",
+      "onRequest": "Teaser provided upon request.",
       "contact": "kanitha@kanithaheng.com",
       "laurels": [
         {
@@ -996,8 +996,8 @@
         }
       ],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://canva.link/w1piku4jchf2tmh",
+      "watchLabel": "View pitch deck"
     },
     "ski-the-wong-way": {
       "title": "Ski The Wong Way",
