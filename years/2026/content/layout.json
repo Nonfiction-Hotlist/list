@@ -480,9 +480,9 @@
   },
   "kamnop-a-treasure-is-waiting-for-you": {
    "key": "img/kamnop-a-treasure-is-waiting-for-you-key.jpg",
-   "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero.jpg",
+   "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero-78e87025.jpg",
    "focus": 50,
-   "focusY": 18,
+   "focusY": 51,
    "gallery": [
     [
      "img/kamnop-a-treasure-is-waiting-for-you-g1-d76015f8.jpg",
@@ -508,9 +508,14 @@
      "img/kamnop-a-treasure-is-waiting-for-you-g5-7fa608fa.jpg",
      1400,
      788
+    ],
+    [
+     "img/kamnop-a-treasure-is-waiting-for-you-g6-98ea8c07.jpg",
+     1400,
+     788
     ]
    ],
-   "poster": "img/kamnop-a-treasure-is-waiting-for-you-poster.jpg"
+   "poster": "img/kamnop-a-treasure-is-waiting-for-you-poster-c421f450.jpg"
   },
   "ski-the-wong-way": {
    "key": "img/ski-the-wong-way-key.jpg",
