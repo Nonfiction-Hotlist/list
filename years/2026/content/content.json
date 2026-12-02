@@ -80,8 +80,8 @@
       "title": "My First Phone",
       "format": "Feature documentary",
       "status": "In the final stages of production, with an editor on board and the film set to finish by the end of 2027.",
-      "logline": "Four kids, their first year with a smartphone, told from inside the phones themselves.",
-      "summary": "For kids today, the defining coming-of-age milestone is no longer a driver's license. It's a phone. My First Phone follows four kids across the United States before, during and after they get their first smartphones.\n\nWith every family's full consent and a strict set of safeguards, a custom app records each kid's screen and selfie camera for their entire first year. Nothing is opened until the parents have reviewed it. The four families differ in almost every way that matters.",
+      "logline": "My First Phone is a feature documentary following four kids across the United States before, during, and after they receive their first smartphones.",
+      "summary": "Getting a first phone is the defining rite of passage of modern childhood, and every family has to decide for itself when and how it happens. My First Phone goes inside that milestone with four families who differ in almost every way: background, family structure, parenting philosophy, and relationship to technology.\n\nAlongside observational filming, and with every family's full knowledge and consent, a proprietary app recorded everything each kid did on their phone - the screen and the selfie camera, simultaneously - for the entire first year of use. The result is a first-hand view of what it's really like to come online as a kid today. The film explores what it means to come of age and reach for independence, and what it takes for parents today to let their kid come into their own.",
       "team": [
         [
           "Zach Wechter",
@@ -110,7 +110,14 @@
       "onRequest": "",
       "contact": "myfirstphonefilm@gmail.com",
       "laurels": [],
-      "updates": [],
+      "updates": [
+        {
+          "date": "November 2026",
+          "text": "Selected for Film Independent's Fast Track Program",
+          "url": "https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/",
+          "source": "Film Independent"
+        }
+      ],
       "watch": "",
       "watchLabel": ""
     },
