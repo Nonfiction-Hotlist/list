@@ -384,20 +384,14 @@
         ]
       ],
       "help": [
-        "An experienced producer to help with festivals and distribution",
-        "A supervising editor",
-        "Advice on festival strategy",
-        "Color grading, sound design and mixing",
-        "Royalty-free music from artists"
+        "Producers",
+        "Advice on festival strategy and distribution",
+        "Color grading, sound design and mixing"
       ],
       "links": [
         [
           "Donate",
           "https://www.wmm.com/sponsored-project/the-prison-outside/"
-        ],
-        [
-          "Website",
-          "https://grahamvfloridafilm.xyz"
         ],
         [
           "Instagram",
@@ -410,12 +404,22 @@
         {
           "event": "San Quentin Film Festival",
           "year": 2025,
-          "source": "https://www.sanquentinfilmfestival.com"
+          "source": "https://watch.eventive.org/sqff/play/68ff085610cf77e6b4887311/68f3fb79605d6e5dd4fc276a"
         },
         {
           "event": "Emeryville Film Festival",
           "year": 2025,
           "note": "Best Documentary"
+        },
+        {
+          "event": "Big Sky Pitch",
+          "year": 2025
+        },
+        {
+          "event": "Berkeley Film Foundation",
+          "year": 2026,
+          "note": "Saul Zaentz Award",
+          "source": "https://berkeleyfilmfoundation.org"
         }
       ],
       "updates": [],
