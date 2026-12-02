@@ -93,7 +93,7 @@
     [
      "img/captains-don-t-cry-g3.jpg",
      1400,
-     934
+     739
     ]
    ],
    "poster": "img/captains-don-t-cry-poster.jpg"
@@ -120,25 +120,41 @@
    "key": "img/the-prison-outside-key.jpg",
    "hero": "img/the-prison-outside-hero.jpg",
    "focus": 50,
-   "focusY": 55.00000000000001,
+   "focusY": 72,
    "gallery": [
     [
      "img/the-prison-outside-g1.jpg",
-     960,
-     640
+     1400,
+     1050
     ],
     [
      "img/the-prison-outside-g2.jpg",
-     960,
-     640
+     1400,
+     1050
+    ],
+    [
+     "img/the-prison-outside-g3.jpg",
+     1400,
+     1050
+    ],
+    [
+     "img/the-prison-outside-g4.jpg",
+     1400,
+     1050
+    ],
+    [
+     "img/the-prison-outside-g5.jpg",
+     1400,
+     1050
     ]
-   ]
+   ],
+   "poster": "img/the-prison-outside-poster.jpg"
   },
   "shiitake": {
    "key": "img/shiitake-key.jpg",
    "hero": "img/shiitake-hero.jpg",
    "focus": 50,
-   "focusY": 32,
+   "focusY": 21,
    "gallery": [
     [
      "img/shiitake-g1.jpg",
@@ -420,13 +436,8 @@
    "gallery": [
     [
      "img/love-and-justice-g1.jpg",
-     480,
-     320
-    ],
-    [
-     "img/love-and-justice-g2.jpg",
-     480,
-     320
+     320,
+     217
     ]
    ],
    "poster": "img/love-and-justice-poster.jpg"
@@ -471,19 +482,40 @@
    "key": "img/kamnop-a-treasure-is-waiting-for-you-key.jpg",
    "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero.jpg",
    "focus": 50,
-   "focusY": 55.00000000000001,
+   "focusY": 18,
    "gallery": [
     [
      "img/kamnop-a-treasure-is-waiting-for-you-g1.jpg",
-     480,
-     320
+     1400,
+     788
     ],
     [
      "img/kamnop-a-treasure-is-waiting-for-you-g2.jpg",
-     480,
-     320
+     1400,
+     788
+    ],
+    [
+     "img/kamnop-a-treasure-is-waiting-for-you-g3.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/kamnop-a-treasure-is-waiting-for-you-g4.jpg",
+     1313,
+     735
+    ],
+    [
+     "img/kamnop-a-treasure-is-waiting-for-you-g5.jpg",
+     1280,
+     720
+    ],
+    [
+     "img/kamnop-a-treasure-is-waiting-for-you-g6.jpg",
+     1400,
+     780
     ]
-   ]
+   ],
+   "poster": "img/kamnop-a-treasure-is-waiting-for-you-poster.jpg"
   },
   "ski-the-wong-way": {
    "key": "img/ski-the-wong-way-key.jpg",
@@ -506,20 +538,71 @@
   "a-banner-year": {
    "key": "img/a-banner-year-key.jpg",
    "hero": "img/a-banner-year-hero.jpg",
-   "focus": 50,
-   "focusY": 40,
+   "focus": 51,
+   "focusY": 25,
    "gallery": [
     [
      "img/a-banner-year-g1.jpg",
-     480,
-     320
+     1400,
+     739
     ],
     [
      "img/a-banner-year-g2.jpg",
-     480,
-     320
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g3.jpg",
+     1400,
+     738
+    ],
+    [
+     "img/a-banner-year-g4.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g5.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/a-banner-year-g6.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g7.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/a-banner-year-g8.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g9.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g10.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g11.jpg",
+     1400,
+     739
+    ],
+    [
+     "img/a-banner-year-g12.jpg",
+     1400,
+     739
     ]
-   ]
+   ],
+   "poster": "img/a-banner-year-poster.jpg"
   },
   "ash-street-jail": {
    "key": "img/ash-street-jail-key.jpg",
@@ -530,7 +613,7 @@
     [
      "img/ash-street-jail-g1.jpg",
      1400,
-     788
+     933
     ],
     [
      "img/ash-street-jail-g2.jpg",
@@ -540,7 +623,7 @@
     [
      "img/ash-street-jail-g3.jpg",
      1400,
-     788
+     933
     ]
    ]
   }
