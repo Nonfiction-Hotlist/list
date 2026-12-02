@@ -362,7 +362,7 @@
     "the-prison-outside": {
       "title": "The Prison Outside",
       "format": "Feature documentary",
-      "status": "In post-production, finishing a rough cut of Act 1, and aiming to finish the film in 2027.",
+      "status": "Post-production",
       "logline": "Sentenced to life without parole as a kid, Terrence Graham fought all the way to the Supreme Court and won. After 20 years, he’s finally getting out.",
       "summary": "In the early 2000s, a landmark Supreme Court decision ended life without parole for children convicted of crimes other than murder. The child at the center of that case was Terrence Graham, a kid from Jacksonville sentenced to life without parole for a robbery.\n\nAfter 20 years of incarceration, THE PRISON OUTSIDE is an autobiographical film about Terrence’s next chapter. It’s about the freedom he won in Graham v. Florida and the freedom he still doesn't have. On strict probation, Terrence has to find his footing in a world he's never experienced as an adult. Any mistake could send him back for life. Meanwhile, just underneath Terrence’s quest to make it through probation is a deeper, more personal struggle to build the life he's been imagining for decades.",
       "team": [
@@ -380,7 +380,7 @@
         ],
         [
           "Terrence Graham",
-          "oroducer and writer"
+          "producer and writer"
         ]
       ],
       "help": [
@@ -404,7 +404,7 @@
           "https://www.instagram.com/theprisonoutside/"
         ]
       ],
-      "onRequest": "",
+      "onRequest": "Deck and scene samples",
       "contact": "meg@wearefamilypictures.com",
       "laurels": [
         {
@@ -419,8 +419,8 @@
         }
       ],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://vimeo.com/1007088403/3581266c67?fl=tl&fe=ec&share=copy",
+      "watchLabel": "Watch the trailer"
     },
     "shiitake": {
       "title": "Shiitake",
