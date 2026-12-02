@@ -88,7 +88,7 @@ function bodyRows(rows, first) {
 /* ---------- projects ---------- */
 async function readProject(m, prev) {
   const name = prev ? prev.title : m.label;
-  const out = prev ? JSON.parse(JSON.stringify(prev)) : { title: "", format: "", status: "", logline: "", summary: "", team: [], help: [], links: [], onRequest: "", contact: "", laurels: [], updates: [] };
+  const out = prev ? JSON.parse(JSON.stringify(prev)) : { title: "", format: "", status: "", logline: "", summary: "", team: [], help: [], links: [], onRequest: "", contact: "", watch: "", watchLabel: "", laurels: [], updates: [] };
   const tabs = m.tabs;
 
   // Page tab
@@ -96,7 +96,8 @@ async function readProject(m, prev) {
     const rows = bodyRows(parseCsv(await sheetCsv(m.fileId, tabs.Page)), "Field");
     for (const f of PROJECT.page) {
       const r = rows.find(r => clean(r[0]) === f.label);
-      if (!r) { warn(name, `the "${f.label}" row is missing`); continue; }
+      // A field added after the kit was made may not have its row yet: it just stays empty.
+      if (!r) { if (!f.added) warn(name, `the "${f.label}" row is missing`); continue; }
       const v = f.multiline ? paragraphs(r[1]) : clean(r[1]).replace(/\s*\n\s*/g, " ");
       // A field never filled in (a new or placeholder project) just stays empty; emptying one that had text is a problem.
       if (f.required && !v) { if (out[f.key]) warn(`${name}, ${f.label}`, "is empty, kept the previous text"); continue; }

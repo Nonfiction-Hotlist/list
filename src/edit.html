@@ -113,6 +113,8 @@ textarea.box{resize:vertical;field-sizing:content;min-height:2.6em}
 aside{display:grid;gap:22px;align-content:start}
 .poster{aspect-ratio:2/3;border-radius:6px}
 .facts{display:grid;gap:14px}
+.watchbox{padding:14px;border:2px solid var(--green);border-radius:10px}
+.watchbox h4{margin:0}
 .facts label{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:lowercase;color:var(--muted)}
 .cardprev{border:1.5px solid var(--rule);border-radius:8px;overflow:hidden}
 .cardprev .slot{aspect-ratio:3/2}
@@ -343,6 +345,10 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
             </div>
           </div>
           <aside>
+            ${fields.includes("watch") ? `<div class="facts watchbox"><h4>VIP button</h4>
+              <div><label for="f-watchLabel">Button text</label>${textField("watchLabel", "", 0, "For example: Watch the trailer, Read the prospectus")}</div>
+              <div><label for="f-watch">Link</label>${textField("watch", "", 0, "A sizzle, trailer, deck or anything you want people to see first. Leave empty for no button.")}</div>
+            </div>` : ""}
             ${slotHTML("poster", "poster")}
             <div class="facts">
               ${["format", "status", "contact", "onRequest"].filter(k => fields.includes(k)).map(k =>

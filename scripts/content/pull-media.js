@@ -71,6 +71,16 @@ function cropTo(src, dest, ratio, width, a) {
   ffmpeg(["-i", src, "-frames:v", "1", "-update", "1", "-q:v", "3", "-vf",
     `crop=w='min(iw,ih*${r})':h='min(ih,iw/${r})':x='(iw-ow)*${a.x}':y='(ih-oh)*${a.y}',scale=w='min(${width},iw)':h=-2`, dest]);
 }
+// Gives a finished image a name with a fingerprint of its contents ("slug-key-1a2b3c4d.jpg"), so a changed
+// image gets a new address and browsers don't keep showing their saved copy. Older versions are removed.
+function stamp(file) {
+  const abs = path.join(Y.OUT, file), dir = path.dirname(abs), base = path.basename(abs, ".jpg");
+  const h = require("crypto").createHash("md5").update(fs.readFileSync(abs)).digest("hex").slice(0, 8);
+  const out = `${base}-${h}.jpg`;
+  for (const f of fs.readdirSync(dir)) if (f !== out && new RegExp(`^${base}-[0-9a-f]{8}\\.jpg$`).test(f)) fs.rmSync(path.join(dir, f));
+  fs.renameSync(abs, path.join(dir, out));
+  return path.join(path.dirname(file), out);
+}
 function fitTo(src, dest, max) {
   ffmpeg(["-i", src, "-frames:v", "1", "-update", "1", "-q:v", "3", "-vf",
     `scale=w='min(${max},iw)':h='min(${max},ih)':force_original_aspect_ratio=decrease`, dest]);
@@ -97,7 +107,7 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
   const img0 = path.join(Y.OUT, "img");
   for (const slug of removed) {
     delete layout.projects[slug]; delete sources[slug];
-    if (fs.existsSync(img0)) for (const f of fs.readdirSync(img0)) if (f.startsWith(slug + "-") && /^(key|hero|poster|g\d+)\.jpg$/.test(f.slice(slug.length + 1))) fs.rmSync(path.join(img0, f));
+    if (fs.existsSync(img0)) for (const f of fs.readdirSync(img0)) if (f.startsWith(slug + "-") && /^(key|hero|poster|g\d+)(-[0-9a-f]{8})?\.jpg$/.test(f.slice(slug.length + 1))) fs.rmSync(path.join(img0, f));
   }
 
   // rows null: the image list couldn't be read, so only carry renames over.
@@ -147,7 +157,7 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
       const single = slot => async list => {
         const f = largest(list), file = `img/${slug}-${slot}.jpg`, a = anchor(f.name);
         cropTo(f.path, path.join(Y.OUT, file), CROP[slot].ratio, CROP[slot].w, a);
-        L[slot] = file;
+        L[slot] = stamp(file);
         if (slot === "hero") { L.focus = a.x * 100; L.focusY = a.y * 100; }
       };
 
@@ -163,7 +173,7 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
           L.gallery = list.map((f, i) => {
             const file = `img/${slug}-g${i + 1}.jpg`;
             const [w, h] = fitTo(f.path, path.join(Y.OUT, file), 1400);
-            return [file, w, h];
+            return [stamp(file), w, h];
           });
         }, () => { delete L.gallery; });
     }

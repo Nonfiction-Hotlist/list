@@ -34,6 +34,7 @@ const projectLines = order.map(slug => {
   const l = (layout.projects || {})[slug] || {};
   const p = { slug, ...l, title: t.title, format: t.format, status: t.status, logline: t.logline, summary: t.summary,
     team: t.team || [], help: t.help || [], links: t.links || [], onRequest: t.onRequest || "", contact: t.contact || "",
+    ...(t.watch ? { watch: t.watch, watchLabel: t.watchLabel || "" } : {}),
     laurels: t.laurels || [], updates: t.updates || [] };
   return js(p);
 });

@@ -11,7 +11,10 @@ const PROJECT = {
     { key: "logline", label: "Logline", max: 150, required: true, hint: "One sentence. Shown on the index cards." },
     { key: "summary", label: "Summary", max: 800, required: true, multiline: true, hint: "Up to two short paragraphs. Use a blank line between paragraphs." },
     { key: "contact", label: "Contact email", max: 80, type: "email" },
-    { key: "onRequest", label: "Available on request", max: 80, hint: "For example: Deck and sizzle on request" }
+    { key: "onRequest", label: "Available on request", max: 80, hint: "For example: Deck and sizzle on request" },
+    // Added in December 2026: older Copysheets get these rows the first time they're saved from the edit page.
+    { key: "watch", label: "VIP button link", max: 300, type: "url", added: true, hint: "A sizzle, trailer, deck or prospectus. Shown as a button at the top of your page. A full link starting with https://" },
+    { key: "watchLabel", label: "VIP button text", max: 30, added: true, hint: "What the button says, for example: Watch the trailer, Read the prospectus" }
   ],
   // List tabs: a header row, then a fixed number of rows.
   lists: [

@@ -748,6 +748,7 @@ function editor_(req) {
   try {
     if (req.action === "image") return saveImage_(r, req);
     if (req.action === "focus") return refocus_(r, req);
+    if (req.action === "addrows" && team) return addPageRowsEverywhere_();
     if (req.action === "remove") return removeImage_(r, req.slot);
     if (req.action === "gallery") return orderGallery_(r, req.ids || []);
     if (req.action === "save") { saveText_(r, req); if (req.images) listImages(); ping_(); return { ok: true }; }
@@ -777,13 +778,15 @@ function loadProject_(slug, r) {
 function saveText_(r, req) {
   const P = KIT.spec.PROJECT, ss = SpreadsheetApp.openById(r.fileId), fields = req.fields || {}, lists = req.lists || {};
   const tooLong = (v, max, label) => { if (max && String(v).length > max) throw new Error(`${label} is over ${max} characters.`); };
-  const page = ss.getSheetByName("Page");
+  const page = addPageRows_(ss);
   P.page.forEach((f, i) => {
     if (f.key === "title" || fields[f.key] === undefined) return;   // the title is locked
     const v = String(fields[f.key]).trim();
     tooLong(v, f.max, f.label);
     if (f.required && !v) throw new Error(`${f.label} can't be empty.`);
     if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Error(`${f.label} doesn't look like an email address.`);
+    if (f.type === "url" && v && !/^https?:\/\//i.test(v)) throw new Error(`${f.label} needs to start with https://`);
+    if (f.key === "watch" && v && !String(fields.watchLabel || "").trim()) throw new Error("Add the VIP button text, or clear the link.");
     page.getRange(FIRST_ROW + i, 2).setValue(v);
   });
   P.lists.forEach(l => {
@@ -798,6 +801,38 @@ function saveText_(r, req) {
     sh.getRange(FIRST_ROW, 1, l.rows, l.cols.length).clearContent();
     if (rows.length) sh.getRange(FIRST_ROW, 1, rows.length, l.cols.length).setValues(rows);
   });
+}
+
+// Fields added to the spec after a Copysheet was made get their rows here, at the end of the Page tab,
+// set up like the others (editable, with a character count and a check).
+function addPageRows_(ss) {
+  const fields = KIT.spec.PROJECT.page, page = ss.getSheetByName("Page");
+  const have = page.getRange(FIRST_ROW, 1, Math.max(1, page.getLastRow() - FIRST_ROW + 1), 1).getValues().map(r => r[0]);
+  const missing = fields.map((f, i) => i).filter(i => have[i] !== fields[i].label);
+  if (!missing.length) return page;
+  if (missing.some(i => have[i])) throw new Error("This project's sheet has an unexpected layout. Ask the Hotlist team to check it.");
+  const last = FIRST_ROW + fields.length - 1;
+  if (page.getMaxRows() < last) page.insertRowsAfter(page.getMaxRows(), last - page.getMaxRows());
+  const added = [];
+  missing.forEach(i => {
+    const f = fields[i], r = FIRST_ROW + i;
+    page.getRange(r, 1, 1, 4).setValues([[f.label, "", f.max ? `=IF(LEN(B${r})=0,"",LEN(B${r})&" / ${f.max}")` : "", f.hint || ""]]);
+    page.getRange(r, 1, 1, 4).setBackground(C.locked).setVerticalAlignment("top").setFontColor(C.ink).setFontFamily("Arial");
+    const cell = page.getRange(r, 2).setNumberFormat("@").setBackground(C.edit).setWrap(true);
+    cell.setDataValidation(rule_(f, `B${r}`));
+    if (f.max) warnFormat_(page, page.getRange(r, 3), `=LEN($B${r})>${Math.floor(f.max * 0.9)}`);
+    added.push(cell);
+  });
+  const p = page.getProtections(SpreadsheetApp.ProtectionType.SHEET)[0];
+  if (p) p.setUnprotectedRanges(p.getUnprotectedRanges().concat(added));
+  return page;
+}
+
+// Team only: adds any new fields' rows to every project's Copysheet now, so they show in the sheets too.
+function addPageRowsEverywhere_() {
+  const done = [];
+  Object.values(loadState_().projects).forEach(r => { addPageRows_(SpreadsheetApp.openById(r.fileId)); done.push(r.title); });
+  return { ok: true, sheets: done.length };
 }
 
 function focusName_(slot, focus, extra) {

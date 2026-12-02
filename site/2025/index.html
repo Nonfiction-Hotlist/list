@@ -206,6 +206,7 @@ main { padding-bottom: 0; }
 .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px clamp(32px, 6vw, 96px); padding-block: clamp(40px, 5vw, 72px); }
 .project aside { display: grid; gap: 16px; align-content: start; position: sticky; top: 84px; align-self: start; }
 .project aside .poster { display: block; width: 100%; max-width: 320px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; }
+.project aside .watch { width: 100%; max-width: 320px; text-align: center; line-height: 1.2; padding-block: 10px; }
 .facts { display: grid; gap: 18px; margin: 0; }
 .facts div { display: grid; gap: 6px; }
 .facts dt { font: 700 14px/18px var(--font-display); letter-spacing: .12em; text-transform: lowercase; color: var(--forest); }
@@ -672,6 +673,7 @@ function renderProject(idx, tab) {
         <div class="panel">${panel}</div>
       </div>
       <aside>
+        ${p.watch && p.watchLabel ? `<a class="btn solid big watch" href="${esc(p.watch)}" target="_blank" rel="noopener">${esc(p.watchLabel)} &nearr;</a>` : ""}
         ${p.poster ? `<img class="poster" src="${esc(p.poster)}" alt="Poster for ${esc(p.title)}" loading="lazy">` : ""}
         <dl class="facts">
           <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
