@@ -519,16 +519,22 @@
    "focusY": 45,
    "gallery": [
     [
-     "img/ski-the-wong-way-g1.jpg",
-     480,
-     320
+     "img/ski-the-wong-way-g1-ad4ea623.jpg",
+     1400,
+     788
     ],
     [
-     "img/ski-the-wong-way-g2.jpg",
-     480,
-     320
+     "img/ski-the-wong-way-g2-a091927b.jpg",
+     1400,
+     748
+    ],
+    [
+     "img/ski-the-wong-way-g3-48c7a78e.jpg",
+     1400,
+     788
     ]
-   ]
+   ],
+   "poster": "img/ski-the-wong-way-poster-98cbd792.jpg"
   },
   "a-banner-year": {
    "key": "img/a-banner-year-key.jpg",

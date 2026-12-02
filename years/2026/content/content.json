@@ -1006,7 +1006,7 @@
     "ski-the-wong-way": {
       "title": "Ski The Wong Way",
       "format": "Feature documentary",
-      "status": "Late development. About three quarters financed, with Telefilm and Creative BC funding in place.",
+      "status": "In production. Fully financed with support from Telefilm, Creative BC and CBC. Canadian theatrical distribution by Game Theory Films.",
       "logline": "Freestyle skiing icon Wayne Wong, grieving the loss of his wife, sets out for his 65th ski season in Park City, Utah.",
       "summary": "Ski the Wong Way is the untold story of Wayne Wong, the Chinese Canadian from Vancouver who became the unlikely face of hot-dog skiing in the 1970s and 80s. His signature move, the Wongbanger, hung on bedroom walls across the era, and Powder Magazine named him one of the most influential skiers of all time.\n\nNow, still grieving the sudden loss of his wife Karen, Wayne sets out from Reno for his 65th season as ambassador for Deer Valley Resort, despite worries from his doctor, his daughters and his 90-something mother.\n\nWith rare access to Wayne, his family and the ski world, and a trove of archival footage, the film is a romp through the roots of the sport and a love story about a man who dared to be himself.",
       "team": [
@@ -1019,18 +1019,124 @@
           "Producer"
         ],
         [
-          "Joanna Wong",
+          "Ryan Mah",
           "Producer"
+        ],
+        [
+          "Joanna Wong",
+          "Executive Producer"
+        ],
+        [
+          "Brian Yang",
+          "Executive Producer"
+        ],
+        [
+          "Sung Kang",
+          "Executive Producer"
         ]
       ],
-      "help": [],
-      "links": [],
-      "onRequest": "",
+      "help": [
+        "Seeking U.S. and international theatrical distribution partners. Canadian distribution is secured.",
+        "Introductions to festival programmers at TIFF, Telluride, Sundance, SXSW, Tribeca, IDFA and DOC NYC.",
+        "Seeking international sales agents, streaming acquisitions executives and sports documentary buyers.",
+        "Seeking partnerships with global ski brands, resorts and cultural organizations to support our theatrical release."
+      ],
+      "links": [
+        [
+          "Instagram",
+          "https://www.instagram.com/skithewongwaymovie/"
+        ],
+        [
+          "Website",
+          "https://www.skithewongwaymovie.com/"
+        ]
+      ],
+      "onRequest": "Deck on request",
       "contact": "daniel@blackrhinocreative.com",
-      "laurels": [],
-      "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "laurels": [
+        {
+          "event": "IDFA / Documentary Organization of Canada",
+          "year": 2026,
+          "note": "Canadian and Indigenous Delegation Pitch Showcase",
+          "source": "https://festival.idfa.nl/en/composition/6b8cd8f9-f534-47b8-89eb-58a7447c617a/delegation-showcase:-canadian-and-indigenous/"
+        },
+        {
+          "event": "Creative BC",
+          "year": 2026,
+          "note": "Documentary Production Funding ($120,000)",
+          "source": "https://creativebc.com/2026/10/fourteen-b-c-film-and-tv-projects-receive-1-4m-in-latest-round-of-creative-bc-production-funding/"
+        },
+        {
+          "event": "Gold House / TIFF",
+          "year": 2026,
+          "note": "Gold Pitch Filmmaker Showcase: Official Selection",
+          "source": "https://www.linkedin.com/posts/goldhouseco_11-indie-filmmaking-teams-11-new-stories-activity-7506442099504963584-3J_9"
+        },
+        {
+          "event": "Telefilm Canada",
+          "year": 2026,
+          "note": "Theatrical Documentary Program: Production Fundingz",
+          "source": "https://telefilm.ca/en/telefilm-canada-invests-in-21-feature-length-documentaries"
+        },
+        {
+          "event": "Hot Docs Deal Maker",
+          "year": 2026,
+          "note": "Deal Maker: Official Project Selection",
+          "source": "https://hotdocs.ca/industry/conference/selected-projects"
+        },
+        {
+          "event": "Kickstarter",
+          "year": 2026,
+          "note": "Successful Crowdfunding Campaign: $100K+ CAD Raised",
+          "source": "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way"
+        },
+        {
+          "event": "Telefilm Canada",
+          "year": 2024,
+          "note": "Pre-development Funding",
+          "source": "https://www.instagram.com/skithewongwaymovie/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "December 2, 2026",
+          "text": "Principal photography begins on Ski the Wong Way, following freestyle skiing pioneer Wayne Wong throughout the ski season.",
+          "url": "https://www.instagram.com/skithewongwaymovie/",
+          "source": "Ski the Wong Way"
+        },
+        {
+          "date": "November 25, 2026",
+          "text": "Ski the Wong Way is fully financed, with CBC as Canadian broadcaster and production support from Telefilm Canada and Creative BC.",
+          "url": "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way/updates",
+          "source": "Kickstarter   Copy"
+        },
+        {
+          "date": "August 10, 2026",
+          "text": "Game Theory Films joins Ski the Wong Way as its Canadian theatrical distributor.",
+          "url": "https://telefilm.ca/en/telefilm-canada-invests-in-21-feature-length-documentaries",
+          "source": "Telefilm Canada"
+        },
+        {
+          "date": "March 1, 2026",
+          "text": "Raised over $100,000 CAD through a successful Kickstarter campaign, demonstrating a dedicated international audience for the feature documentary.",
+          "url": "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way",
+          "source": "Kickstarter"
+        },
+        {
+          "date": "February 24, 2026",
+          "text": "Featured in Unofficial Networks, highlighting the upcoming feature documentary celebrating the life and legacy of freestyle skiing pioneer Wayne Wong.",
+          "url": "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
+          "source": "Unofficial Networks"
+        },
+        {
+          "date": "August 30, 2025",
+          "text": "Following a meeting at East by Northwest (EXNW), Brian Yang (Linsanity, Late Life) and Sung Kang (Fast & Furious) join Ski the Wong Way as executive producers.",
+          "url": "https://www.instagram.com/skithewongwaymovie/",
+          "source": "Ski the Wong Way"
+        }
+      ],
+      "watch": "https://vimeo.com/1090675500/4ddec4073c?fl=ip&fe=ec&share=copy",
+      "watchLabel": "Watch the sizzle"
     },
     "a-banner-year": {
       "title": "A Banner Year",
