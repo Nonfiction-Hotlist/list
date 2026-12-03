@@ -319,6 +319,9 @@
       // First in the section, in order, so each paints over the one before and all sit under the words.
       if (momSec) BURSTS.slice().reverse().forEach(function (b) { momSec.insertBefore(b.el, momSec.firstChild); });
       document.body.appendChild(dot);
+      // A copy of the "next" button's arrow rides inside the dot, seen only as it slides out of the button.
+      var nextBtn = $(".stories__btn--next"), arrowEl = null;
+      if (nextBtn) { arrowEl = document.createElement("span"); arrowEl.className = "nfh-dot__arrow"; arrowEl.innerHTML = nextBtn.innerHTML; dot.appendChild(arrowEl); }
 
       // The dot's colour in each section: the colour of that section's headline period, except "what
       // we do" (brand green) and the storytellers (white while it's the arrow button, gold once it
@@ -374,8 +377,9 @@
         P("values", { front: true, at: 0.62, off: 0.5, hold: 0.12, min: 0.12, go: "loop" });
       }
       // A loop-the-loop on the way to the white "next" button in the storytellers, which it becomes (same
-      // centre, same size, just behind it); then it slides straight down out from behind it as a gold
-      // disc and flies on.
+      // centre, same size, just behind it). Then the button itself seems to slide away: the dot comes
+      // out in front with the arrow on it, turning gold as it slides straight down while the arrow fades,
+      // and leaves the button behind as a hollow outline. Then it flies on.
       var next = $(".stories__btn--next");
       if (next) at(next, function () { var r = rect(next); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: r.width, button: true }; }, { at: 0.48, off: 0.3, min: 0.2, hold: 0.15, go: "slideout" });
       P("programs", { go: "fly", bend: -1 });                      // behind the program photos
@@ -464,7 +468,7 @@
           var first = tops.length ? tops[0] : B;
           if ((t < 0.48 || !tops.length) && vw() < 700) {          // phones: no room for loops, a simple arc
             var w1 = tops.length ? part(t, 0, 0.48) : t, e1 = smooth(w1);
-            return { x: lerp(A.x, first.x, e1), y: lerp(A.y, first.y, e1) - Math.sin(Math.PI * e1) * 60 };
+            return { x: lerp(A.x, first.x, e1), y: lerp(A.y, first.y, e1) - Math.sin(Math.PI * e1) * 60, mt: w1 };
           }
           if (t < 0.48 || !tops.length) {
             // Two cursive loops on the way down to "reality", curling up above its path, like a
@@ -502,10 +506,13 @@
         },
         rollout: function (A, B, t) { var u = smooth(t), l = lastLetter(T.values); return { x: lerp(A.x, B.x, u), y: lerp(A.y, B.y, u), clipLeft: l.right - 1, front: true }; },
         slideout: function (A, B, t, L) {
-          var s = A.d * 1.25;
-          if (t < 0.3) { var u = smooth(t / 0.3); return { x: A.x, y: A.y + s * u, d: A.d, gold: true, back: true }; }  // straight down from behind the button
-          var v = (t - 0.3) / 0.7, S2 = { x: A.x, y: A.y + s };
-          var p = MOVES.fly(S2, B, v, { bend: -1 }); p.d = lerp(A.d, B.d, smooth(v)); p.gold = true; return p;
+          var s = A.d * 1.7, c = 0.35;
+          if (t < c) {                                  // straight down out of the button, in front of it
+            var u = t / c;
+            return { x: A.x, y: A.y + s * smooth(u), d: A.d, goldMix: smooth(part(u, 0.1, 0.8)), arrow: 1 - smooth(part(u, 0, 0.6)), front: true, calm: true };
+          }
+          var v = (t - c) / (1 - c), S2 = { x: A.x, y: A.y + s };
+          var p = MOVES.fly(S2, B, v, { bend: -1 }); p.d = lerp(A.d, B.d, smooth(v)); p.gold = true; p.mt = v; return p;
         },
         knock: function (A, B, t) { var k = Math.abs(Math.sin(Math.PI * 2 * t)) * 16; return A.down ? { x: A.x, y: A.y - k, nudge: k } : { x: A.x - k, y: A.y, nudge: k }; }
       };
@@ -522,7 +529,7 @@
         });
         var i = 0;
         while (i < R.length - 1 && sy >= legs[i].off) i++;
-        var p, front, gold = false, goNow = null;
+        var p, front, gold = 0, goNow = null;
         if (i === 0 || sy >= legs[i].at) { p = R[i].pos(); front = R[i].front; }
         else {
           var j = i - 1, t = clamp01((sy - legs[j].off) / Math.max(1, legs[i].at - legs[j].off));
@@ -530,7 +537,15 @@
           goNow = R[j].go;
           p = MOVES[R[j].go || "line"](A, B, t, R[j]);
           if (p.d == null) p.d = lerp(A.d, B.d, smooth(t));
-          gold = !!p.gold;
+          gold = p.goldMix != null ? p.goldMix : p.gold ? 1 : 0;
+          // Phones: periods sit near the right edge, so mid-flight the dot is drawn toward the middle of
+          // the screen and weaves across it, landing exactly on the next period as before. Moves that
+          // need their exact path (knocks, the fall, the roll-out, the chips) keep it.
+          var go = R[j].go || "line";
+          if (vw() < 700 && !p.hidden && !p.calm && p.clipBelow == null && p.clipLeft == null && ["knock", "tumble", "rollout", "burst"].indexOf(go) < 0 && (p.mt != null || ["pinball", "slideout"].indexOf(go) < 0)) {
+            var mt = p.mt != null ? p.mt : t, wgt = Math.pow(Math.sin(Math.PI * mt), 1.4) * 0.85;
+            p.x = lerp(p.x, vw() / 2 + Math.sin(mt * Math.PI * 3) * vw() * 0.22, wgt);
+          }
           front = p.front || (!p.back && (R[j].go === "hops" || (t < 0.5 ? R[j].front : R[i].front)));
           // While travelling (and visible) it stays on screen, below the bar.
           if (!p.hidden && !p.free && p.clipBelow == null && p.clipLeft == null && R[j].go !== "knock") {
@@ -545,7 +560,7 @@
         secs.forEach(function (sec, k) {
           var r = rect(sec);
           if (r.bottom <= y0 || r.top >= y1) return;
-          var c = colorOf[k] === "stories" ? (gold ? SPARK : WHITE) : colorOf[k];
+          var c = colorOf[k] !== "stories" ? colorOf[k] : gold >= 1 ? SPARK : gold <= 0 ? WHITE : "color-mix(in srgb, " + SPARK + " " + (gold * 100).toFixed(1) + "%, " + WHITE + ")";
           stops.push(c + " " + Math.max(0, r.top - y0).toFixed(1) + "px " + Math.min(d, r.bottom - y0).toFixed(1) + "px");
           cur = c;
         });
@@ -558,6 +573,10 @@
         dot.style.transform = "translate3d(" + x0.toFixed(2) + "px," + (y0 + sy).toFixed(2) + "px,0)";
         dot.style.background = stops.length > 1 ? "linear-gradient(to bottom, " + stops.join(", ") + ")" : (cur || WHITE);
         dot.classList.toggle("is-front", !!front);
+        if (arrowEl) arrowEl.style.opacity = p.arrow ? p.arrow.toFixed(3) : "0";
+        // Once the dot has slid out of the "next" button, the button stays behind as a hollow outline.
+        var si = R.findIndex(function (L) { return L.go === "slideout"; });
+        if (nextBtn && si >= 0) nextBtn.classList.toggle("is-hollow", sy >= legs[si].off);
         // The bursts start while the period is still sitting in "momentum." and run into the first part
         // of the trip to "here."; each then stays put inside the section.
         var bi = R.findIndex(function (L) { return L.go === "burst"; });
