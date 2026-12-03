@@ -320,10 +320,10 @@
    "poster": "img/manhood-poster.jpg"
   },
   "movement": {
-   "key": "img/movement-key.jpg",
-   "hero": "img/movement-hero.jpg",
-   "focus": 30,
-   "focusY": 50,
+   "key": "img/movement-key-b257f4de.jpg",
+   "hero": "img/movement-hero-70cb3c31.jpg",
+   "focus": 47,
+   "focusY": 93,
    "stills": [
     [
      "img/movement-1.jpg",
@@ -337,6 +337,18 @@
     ],
     [
      "img/movement-3.jpg",
+     980,
+     653
+    ]
+   ],
+   "gallery": [
+    [
+     "img/movement-g1-fba86962.jpg",
+     1290,
+     929
+    ],
+    [
+     "img/movement-g2-f7aa21c1.jpg",
      980,
      653
     ]
