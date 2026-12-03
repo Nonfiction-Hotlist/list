@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T08:06:14.381Z",
+  "checkedAt": "2026-12-03T12:44:09.767Z",
   "total": 85,
   "broken": [
     {
@@ -13,10 +13,21 @@
           "field": "Laurel source: Big Sky Pitch"
         }
       ]
+    },
+    {
+      "url": "https://www.nlgja.org/blog/2026/06/eij2026/",
+      "status": null,
+      "error": "Timed out",
+      "where": [
+        {
+          "slug": "when-we-all-get-to-heaven",
+          "title": "When We All Get to Heaven",
+          "field": "News source: NLGJA"
+        }
+      ]
     }
   ],
   "unchecked": [
-    "http://instagram.com/marypilon/",
     "https://filmotomy.com/sheffield-docfest-a-city-in-the-forest-review-a-powerful-environmental-documentary/",
     "https://glreview.org/?p=66976",
     "https://history.sundance.org/films/14171/father_figures",
@@ -24,18 +35,6 @@
     "https://sffilm.org/press-releases/sffilm-announces-543k-in-grants-for-filmmakers/",
     "https://www.broadwayworld.com/article/DOC-NYC-Reveals-2026-Main-Slate-Lineup-20261008",
     "https://www.facebook.com/TheAnimatedMindofOliverSacks/",
-    "https://www.instagram.com/acityintheforest",
-    "https://www.instagram.com/earthtomichael.film/",
-    "https://www.instagram.com/erins_law_film/",
-    "https://www.instagram.com/eureka.street",
-    "https://www.instagram.com/fatherfiguresdoc/",
-    "https://www.instagram.com/makingthelinefilm/",
-    "https://www.instagram.com/manhood.film/",
-    "https://www.instagram.com/movement_documentary",
-    "https://www.instagram.com/oliversacksfilm/",
-    "https://www.instagram.com/thankyouforlisteningfilm/",
-    "https://www.instagram.com/vestibulefilm/",
-    "https://www.instagram.com/whalelikememovie/",
     "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
     "https://www.themovieblog.com/2026/10/lauded-documentary-manhood-gets-theatrical-release-new-trailer-debuts/"
   ]
