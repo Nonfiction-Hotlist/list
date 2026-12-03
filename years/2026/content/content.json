@@ -711,12 +711,43 @@
           "Co-Editor"
         ]
       ],
-      "help": [],
-      "links": [],
+      "help": [
+        "Fundraising Event Hosts",
+        "Impact Partnerships",
+        "Finishing Funds",
+        "Social Media Strategy"
+      ],
+      "links": [
+        [
+          "Donate",
+          "https://southerndocumentaryfund.networkforgood.com/projects/239636-meant-to-be-maddie"
+        ],
+        [
+          "Website",
+          "https://www.meanttobemaddie.com"
+        ],
+        [
+          "Instagram",
+          "https://www.instagram.com/meanttobemaddie/"
+        ]
+      ],
       "onRequest": "Deck available on request",
       "contact": "acspelman@gmail.com",
       "laurels": [],
-      "updates": [],
+      "updates": [
+        {
+          "date": "April 2025",
+          "text": "BAVC 2025 MediaMaker Fellows Announced",
+          "url": "https://www.documentary.org/exclusive-news/bavc-media-announces-six-2025-mediamaker-fellows",
+          "source": "IDA"
+        },
+        {
+          "date": "August 2025",
+          "text": "Gotham Week 2025 Lineup",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/2025-gotham-week-lineup-margaret-cho-sean-baker-andrew-ahn-1236337713/",
+          "source": "Hollywood Reporter"
+        }
+      ],
       "watch": "https://vimeo.com/annaclarespelman/mtbmtrailer?fl=ls&fe=ec&share=copy",
       "watchLabel": "watch the trailer"
     },
