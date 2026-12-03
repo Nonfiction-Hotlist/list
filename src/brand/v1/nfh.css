@@ -312,5 +312,7 @@ select.nfh-input { appearance: none; padding-right: 48px; cursor: pointer;
 .nfh-footer__links a { display: inline-block; padding-block: 12px; margin-block: -12px; }
 .nfh-footer__bottom { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; border-top: 1px solid var(--rule-dark); padding-top: 24px; font-size: 14px; line-height: 20px; color: var(--sage); }
 .nfh-footer__bottom a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+.nfh-footer__cookies { padding: 12px 0; margin-block: -12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.nfh-footer__cookies:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nfh-footer a { color: var(--white); text-decoration: none; }
 .nfh-footer a:hover { color: var(--sage); }
