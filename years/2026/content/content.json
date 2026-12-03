@@ -689,21 +689,33 @@
       "team": [
         [
           "Anna Clare Spelman",
-          "Director, producer and DP"
+          "Director, Producer and DP"
         ],
         [
           "Bridgette Cyr",
           "Producer and DP"
+        ],
+        [
+          "Luchina Fisher",
+          "Producer"
+        ],
+        [
+          "Miles Château Hill",
+          "Editor"
+        ],
+        [
+          "Andrea Patiño Contreras",
+          "Co-Editor"
         ]
       ],
       "help": [],
       "links": [],
-      "onRequest": "",
+      "onRequest": "Deck available on request",
       "contact": "acspelman@gmail.com",
       "laurels": [],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://vimeo.com/annaclarespelman/mtbmtrailer?fl=ls&fe=ec&share=copy",
+      "watchLabel": "watch the trailer"
     },
     "young-lions": {
       "title": "Young Lions",
