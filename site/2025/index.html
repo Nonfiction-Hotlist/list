@@ -327,17 +327,13 @@ window.nfhTrack = function (path, title, event) {
   if (window.goatcounter && window.goatcounter.count) go(); else (window.nfhQueue = window.nfhQueue || []).push(go);
   if (window.gtag) event ? gtag("event", "pdf_download", { file_name: path }) : gtag("event", "page_view", { page_path: path, page_title: title || path, page_location: location.href });
 };
-// Google Analytics too, the website's "Hotlist Website" stream (reports can split by hostname). Page views
-// are sent by nfhTrack above, since the site routes with the URL hash.
-(function () {
-  try { if (localStorage.getItem("skipgc") === "t") return; } catch (e) {}
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag("js", new Date()); gtag("config", "G-2FJ3G18RCK", { send_page_view: false });
-  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + "G-2FJ3G18RCK";
-  document.head.appendChild(s);
-})();
 </script>
+<script>
+  window.nfhGA = "G-2FJ3G18RCK"; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  gtag("js", new Date()); gtag("config", "G-2FJ3G18RCK", { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false });
+</script>
+<script src="/brand/v1/consent.js" defer></script>
 <script data-goatcounter="https://nonfictionhotlist.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"
   onload="(window.nfhQueue || []).forEach(function (f) { f(); }); window.nfhQueue = [];"></script>
 </head>
@@ -883,7 +879,7 @@ showPdfButtons();
     </div>
     <div class="nfh-footer__bottom">
       <span><a href="mailto:info@nonfictionhotlist.com">info@nonfictionhotlist.com</a> &#160;·&#160; <a href="https://www.instagram.com/nonfictionhotlist/?hl=en">Instagram</a> &#160;·&#160; <a href="https://www.linkedin.com/company/nonfictionhotlist">LinkedIn</a></span>
-      <span>© 2026 Nonfiction Hotlist &#160;·&#160; <a href="https://nonfictionhotlist.com/terms-of-use/">Terms of use</a> &#160;·&#160; <a href="https://nonfictionhotlist.com/privacy-policy/">Privacy policy</a></span>
+      <span>© 2026 Nonfiction Hotlist &#160;·&#160; <a href="https://nonfictionhotlist.com/terms-of-use/">Terms of use</a> &#160;·&#160; <a href="https://nonfictionhotlist.com/privacy-policy/">Privacy policy</a> &#160;·&#160; <button type="button" class="nfh-footer__cookies" data-cookie-settings>Cookie settings</button></span>
     </div>
   </div>
 </footer>
