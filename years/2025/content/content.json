@@ -246,13 +246,37 @@
         [
           "Emily Yue",
           "Editor"
+        ],
+        [
+          "Robert Aiki Aubrey Lowe",
+          "Composter"
+        ],
+        [
+          "Jaime Chew",
+          "Producer"
+        ],
+        [
+          "Annie Woods",
+          "Producer"
+        ],
+        [
+          "Nicholas Weissman",
+          "Executive Producer"
+        ],
+        [
+          "Rev Lennox Yearwood",
+          "Executive Producer"
+        ],
+        [
+          "Gisela Fula-Silvestre",
+          "Sound Designer"
         ]
       ],
       "help": [
-        "Finishing funds from like-minded grantors and investors",
-        "National and international outreach partners for the impact campaign",
-        "Sound designer with an ear for nature",
-        "In-kind finishing services",
+        "Financial Support for Impact Campaign",
+        "Set up screenings in your community",
+        "Press, Reviews, Interviews",
+        "Follow our newsletter: https://acityintheforest.substack.com/",
         "Follow on Instagram @acityintheforest"
       ],
       "links": [
@@ -267,20 +291,19 @@
         [
           "Website",
           "https://www.acityintheforest.com"
+        ],
+        [
+          "Newsletter",
+          "https://acityintheforest.substack.com/"
         ]
       ],
-      "onRequest": "Deck and sizzle on request",
+      "onRequest": "Trailer on request",
       "contact": "acityintheforestfilm@gmail.com",
       "laurels": [
         {
           "event": "Sheffield DocFest",
           "year": 2026,
-          "note": "World Premiere"
-        },
-        {
-          "event": "Sheffield DocFest",
-          "year": 2026,
-          "note": "Special Mention, International First Feature"
+          "note": "Special Mention International First Feature, World Premiere"
         },
         {
           "event": "Nashville Film Festival",
@@ -325,6 +348,21 @@
           "year": 2026,
           "note": "Official Selection",
           "source": "https://thefilmcollaborative.org/films/acityintheforest"
+        },
+        {
+          "event": "Tacoma Film Festival",
+          "year": 2026,
+          "note": "Best Feature, Audience Award"
+        },
+        {
+          "event": "Green Film Festival of San Francisco",
+          "year": 2026,
+          "note": "Best Feature, Audience Award"
+        },
+        {
+          "event": "Indie Memphis",
+          "year": 2026,
+          "note": "Best Feature, Audience Award"
         }
       ],
       "updates": [
