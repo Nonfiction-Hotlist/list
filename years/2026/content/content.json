@@ -353,11 +353,35 @@
           "year": 2026,
           "note": "Jonathan Logan Family Foundation Tikkun Olam Award",
           "source": "https://jfi.org/artist-development/grants/signature-awards"
+        },
+        {
+          "event": "Catapult Film Fund",
+          "year": 2023,
+          "note": "Development Grant",
+          "source": "https://catapultfilmfund.org/films/OurHomeIsNotOfThisWorldworkingtitle/"
+        },
+        {
+          "event": "Jewish Story Partners",
+          "year": 2023,
+          "note": "Grant",
+          "source": "https://jewishstorypartners.org/project/our-home-is-not-of-this-world/"
+        },
+        {
+          "event": "Ford Foundation / JustFilms",
+          "year": 2025,
+          "note": "Grant",
+          "source": "https://www.fordfoundation.org/news-and-stories/news-and-press/news/ford-foundations-justfilms-allocates-4-8-million-to-advance-documentary-films-championing-social-justice/"
+        },
+        {
+          "event": "Jewish Film Institute",
+          "year": 2026,
+          "note": "Residency Program",
+          "source": "https://sfjewishfilm.medium.com/an-interview-with-russ-finkelstein-jfi-filmmaker-in-residence-70d1608f0969"
         }
       ],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://donate.uniondocs.org/campaigns/our-home-is-not-of-this-world/",
+      "watchLabel": "DONAATE"
     },
     "the-prison-outside": {
       "title": "The Prison Outside",
