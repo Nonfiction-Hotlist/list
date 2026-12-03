@@ -324,12 +324,11 @@
       if (nextBtn) { arrowEl = document.createElement("span"); arrowEl.className = "nfh-dot__arrow"; arrowEl.innerHTML = nextBtn.innerHTML; dot.appendChild(arrowEl); }
 
       // The dot's colour in each section: the colour of that section's headline period, except "what
-      // we do" (brand green) and the storytellers (white while it's the arrow button, gold once it
-      // slides out from behind it).
+      // we do" (brand green) and the storytellers (white, like the arrow button it becomes).
       var secs = all("main > section, .nfh-footer");
       var colorOf = secs.map(function (sec) {
         if (sec.classList.contains("wwd")) return GLOW;
-        if (sec.classList.contains("stories")) return "stories";
+        if (sec.classList.contains("stories")) return WHITE;
         if (sec.classList.contains("nfh-footer")) return WHITE;
         for (var k in T) if (T[k] && sec.contains(T[k].el)) return T[k].color;
         return WHITE;
@@ -378,11 +377,11 @@
       }
       // A loop-the-loop on the way to the white "next" button in the storytellers, which it becomes (same
       // centre, same size, just behind it). Then the button itself seems to slide away: the dot comes
-      // out in front with the arrow on it, turning gold as it slides straight down while the arrow fades,
-      // and leaves the button behind as a hollow outline. Then it flies on.
+      // out in front with the arrow on it, heading down as the arrow fades and leaving the button behind
+      // as a hollow outline, and draws one clean loop on its way on.
       var next = $(".stories__btn--next");
-      if (next) at(next, function () { var r = rect(next); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: r.width, button: true }; }, { at: 0.48, off: 0.3, min: 0.2, hold: 0.15, go: "slideout" });
-      P("programs", { go: "fly", bend: -1 });                      // behind the program photos
+      if (next) at(next, function () { var r = rect(next); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: r.width, button: true }; }, { at: 0.62, off: 0.44, min: 0.2, hold: 0.15, go: "slideout" });
+      P("programs", { go: "fly", bend: -1, at: 0.5 });                      // behind the program photos
       var readBtn = $("#list2025 .edition__aside .nfh-btn");
       if (readBtn) {
         // Slides over to "read the list", knocks on it twice, then drops down to "subscribe."
@@ -398,6 +397,8 @@
       } else P("y2025", { go: "bounce" });
       P("subscribe", { at: 0.62, off: 99, go: null });
 
+      // Where the second half of the route starts (the values section), for the phone flight above.
+      var lateFrom = Math.max(0, R.findIndex(function (L) { return L.go === "rollout"; }));
       var lerp = function (a, b, t) { return a + (b - a) * t; };
       var clamp01 = function (t) { return Math.max(0, Math.min(1, t)); };
       var smooth = function (t) { return t * t * (3 - 2 * t); };
@@ -505,14 +506,45 @@
           return { x: B.x, y: B.y, hidden: true };
         },
         rollout: function (A, B, t) { var u = smooth(t), l = lastLetter(T.values); return { x: lerp(A.x, B.x, u), y: lerp(A.y, B.y, u), clipLeft: l.right - 1, front: true }; },
+        // One continuous stroke, like a handwritten loop: down out of the button (the arrow fading), a
+        // curve round to the left, up the left side of a loop, over the top, down through its own path,
+        // and on down to the programs. Drawn as a smooth spline through these points, at an even pace.
         slideout: function (A, B, t, L) {
-          var s = A.d * 1.7, c = 0.35;
-          if (t < c) {                                  // straight down out of the button, in front of it
-            var u = t / c;
-            return { x: A.x, y: A.y + s * smooth(u), d: A.d, goldMix: smooth(part(u, 0.1, 0.8)), arrow: 1 - smooth(part(u, 0, 0.6)), front: true, calm: true };
+          var R = vw() < 700 ? Math.min(58, vw() * 0.15) : 80;
+          // The loop is drawn in place on the screen, from where the button was when the dot left it,
+          // so it reads as one clean stroke while the page scrolls under it.
+          var F = { x: A.x, y: A.y + (L.scrolled || 0) };
+          // Down out of the button, under the loop to the left, up round it (left side, over the top, down
+          // the right side), down across its own path, and away to the programs.
+          // Drawn heading left; mirrored when the programs' period is to the right (as on phones).
+          var k = B.x < F.x ? 1 : -1;
+          var C = { x: F.x - k * 1.5 * R, y: F.y + 1.0 * R }, c = function (deg) { var a = deg * Math.PI / 180; return { x: C.x + k * R * Math.cos(a), y: C.y + R * Math.sin(a) }; };
+          var pts = [{ x: F.x, y: F.y }, { x: F.x, y: F.y + 0.8 * R }, { x: C.x + k * 0.55 * R, y: C.y + 1.45 * R },
+            c(135), c(180), c(225), c(270), c(315), c(360), c(405)];
+          // Out of the loop: between the loop's own heading (down and away) and the way to the programs.
+          var e = pts[pts.length - 1], bx = B.x - e.x, by = B.y - e.y, bl = Math.hypot(bx, by) || 1;
+          var hx = -0.71 * k + bx / bl, hy = 0.71 + by / bl, hl = Math.hypot(hx, hy) || 1;
+          pts.push({ x: e.x + 1.3 * R * hx / hl, y: e.y + 1.3 * R * hy / hl }, { x: B.x, y: B.y });
+          // A centripetal Catmull-Rom spline through the points (no kinks where they're unevenly spaced),
+          // sampled finely, then followed at an even pace.
+          var line = [], P = [pts[0]].concat(pts, [pts[pts.length - 1]]);
+          var kn = function (a, b, ti) { return ti + Math.max(1e-3, Math.sqrt(Math.hypot(b.x - a.x, b.y - a.y))); };
+          var mix = function (a, b, ta, tb, tt) { var f = (tt - ta) / (tb - ta || 1); return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; };
+          for (var i = 1; i < P.length - 2; i++) {
+            var p0 = P[i - 1], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2];
+            var t0 = 0, t1 = kn(p0, p1, t0), t2 = kn(p1, p2, t1), t3 = kn(p2, p3, t2);
+            for (var k2 = 0; k2 < 16; k2++) {
+              var tt = t1 + (t2 - t1) * k2 / 16;
+              var A1 = mix(p0, p1, t0, t1, tt), A2 = mix(p1, p2, t1, t2, tt), A3 = mix(p2, p3, t2, t3, tt);
+              var B1 = mix(A1, A2, t0, t2, tt), B2 = mix(A2, A3, t1, t3, tt);
+              line.push(mix(B1, B2, t1, t2, tt));
+            }
           }
-          var v = (t - c) / (1 - c), S2 = { x: A.x, y: A.y + s };
-          var p = MOVES.fly(S2, B, v, { bend: -1 }); p.d = lerp(A.d, B.d, smooth(v)); p.gold = true; p.mt = v; return p;
+          line.push(pts[pts.length - 1]);
+          var q = along(line, smooth(t)), w = smooth(part(t, 0, 0.12));
+          q = { x: q.x, y: q.y + (A.y - F.y) * (1 - w) };     // leaves from the button itself
+          return { x: q.x, y: q.y, d: lerp(A.d, B.d, smooth(part(t, 0.05, 0.8))), arrow: 1 - smooth(part(t, 0, 0.1)),
+            calm: true, free: true, front: t < 0.9, back: t >= 0.9 };
         },
         knock: function (A, B, t) { var k = Math.abs(Math.sin(Math.PI * 2 * t)) * 16; return A.down ? { x: A.x, y: A.y - k, nudge: k } : { x: A.x - k, y: A.y, nudge: k }; }
       };
@@ -529,22 +561,23 @@
         });
         var i = 0;
         while (i < R.length - 1 && sy >= legs[i].off) i++;
-        var p, front, gold = 0, goNow = null;
+        var p, front, goNow = null;
         if (i === 0 || sy >= legs[i].at) { p = R[i].pos(); front = R[i].front; }
         else {
           var j = i - 1, t = clamp01((sy - legs[j].off) / Math.max(1, legs[i].at - legs[j].off));
           var A = R[j].pos(), B = R[i].pos();
           goNow = R[j].go;
+          R[j].scrolled = sy - legs[j].off;      // how far the page has scrolled since this leg began
           p = MOVES[R[j].go || "line"](A, B, t, R[j]);
           if (p.d == null) p.d = lerp(A.d, B.d, smooth(t));
-          gold = p.goldMix != null ? p.goldMix : p.gold ? 1 : 0;
           // Phones: periods sit near the right edge, so mid-flight the dot is drawn toward the middle of
-          // the screen and weaves across it, landing exactly on the next period as before. Moves that
-          // need their exact path (knocks, the fall, the roll-out, the chips) keep it.
+          // the screen, landing exactly on the next period as before. In the first half of the route it
+          // just leans in; from the values section on it also weaves across. Moves that need their exact
+          // path (knocks, the fall, the roll-out, the chips, the loops) keep it.
           var go = R[j].go || "line";
           if (vw() < 700 && !p.hidden && !p.calm && p.clipBelow == null && p.clipLeft == null && ["knock", "tumble", "rollout", "burst"].indexOf(go) < 0 && (p.mt != null || ["pinball", "slideout"].indexOf(go) < 0)) {
-            var mt = p.mt != null ? p.mt : t, wgt = Math.pow(Math.sin(Math.PI * mt), 1.4) * 0.85;
-            p.x = lerp(p.x, vw() / 2 + Math.sin(mt * Math.PI * 3) * vw() * 0.22, wgt);
+            var mt = p.mt != null ? p.mt : t, late = j >= lateFrom, wgt = Math.pow(Math.sin(Math.PI * mt), 1.4) * (late ? 0.85 : 0.5);
+            p.x = lerp(p.x, vw() / 2 + (late ? Math.sin(mt * Math.PI * 3) * vw() * 0.22 : 0), wgt);
           }
           front = p.front || (!p.back && (R[j].go === "hops" || (t < 0.5 ? R[j].front : R[i].front)));
           // While travelling (and visible) it stays on screen, below the bar.
@@ -560,7 +593,7 @@
         secs.forEach(function (sec, k) {
           var r = rect(sec);
           if (r.bottom <= y0 || r.top >= y1) return;
-          var c = colorOf[k] !== "stories" ? colorOf[k] : gold >= 1 ? SPARK : gold <= 0 ? WHITE : "color-mix(in srgb, " + SPARK + " " + (gold * 100).toFixed(1) + "%, " + WHITE + ")";
+          var c = colorOf[k];
           stops.push(c + " " + Math.max(0, r.top - y0).toFixed(1) + "px " + Math.min(d, r.bottom - y0).toFixed(1) + "px");
           cur = c;
         });
