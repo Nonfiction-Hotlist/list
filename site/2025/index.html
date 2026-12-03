@@ -647,7 +647,7 @@ function renderProject(idx, tab) {
     const updates = p.updates.length
       ? `<ul class="updates">${p.updates.map(u => `<li><time>${esc(u.date)}</time><div><span>${esc(u.text)}</span>${srcLink(u)}</div></li>`).join("")}</ul>`
       : `<div class="empty">No updates yet. Screenings, press, funding news, and festival selections will appear here as they happen.</div>`;
-    panel = `<h4>Links</h4>${links}${p.onRequest ? `<p class="note">${esc(p.onRequest)}.</p>` : ""}<h4>Updates</h4>${updates}`;
+    panel = `<h4>Links</h4>${links}${p.onRequest ? `<p class="note">${esc(p.onRequest)}${/[.!?]$/.test(p.onRequest.trim()) ? "" : "."}</p>` : ""}<h4>Updates</h4>${updates}`;
   } else {
     // Gallery folder images in name order; older projects show their stills with the key image last.
     const st = p.stills || [];
@@ -684,6 +684,7 @@ function renderProject(idx, tab) {
         <dl class="facts">
           <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
           <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
+          ${p.onRequest ? `<div><dt>Available on request</dt><dd>${esc(p.onRequest)}</dd></div>` : ""}
           <div><dt>Contact</dt><dd class="copy-row"><code>${esc(p.contact)}</code><button class="btn copy-btn" type="button" data-copy="${esc(p.contact)}">Copy</button></dd></div>
         </dl>
       </aside>
