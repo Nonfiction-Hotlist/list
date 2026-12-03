@@ -38,20 +38,32 @@ const description = count
   ? `The ${Y.Y} Nonfiction Hotlist: ${count} exceptional unproduced nonfiction projects, what each needs, and how to help.`
   : `The ${Y.Y} Nonfiction Hotlist.`;
 
-// Visit counting for the website only (the Claude version has no window.nfhTrack, so it counts nothing).
+// Visit counting (GoatCounter and Google Analytics) for the website only (the Claude version has no window.nfhTrack, so it counts nothing).
 // GoatCounter: no cookies, no personal data. Automatic counting is off because the site routes with the
 // URL hash; page.html calls nfhTrack(path, title[, event]) itself. Calls made before the script loads queue up.
 // A browser with localStorage "skipgc" set (the dashboard's "don't count me" switch, and the smoke tests) is skipped.
 // Each year counts under its own prefix ("/2026/manhood", "pdf-download-2026"); 2025 keeps its original paths.
 // A draft year counts nothing.
 const GOATCOUNTER = `${Y.config.goatcounter}/count`;
+const GA = "G-2FJ3G18RCK";
 const ANALYTICS = Y.isDraft ? "" : `<script>
 window.nfhTrack = function (path, title, event) {
   try { if (localStorage.getItem("skipgc") === "t") return; } catch (e) {}
   path = event ? (path === "pdf-download" ? ${JSON.stringify(Y.pdfEvent)} : path) : ${JSON.stringify(Y.info.trackPrefix)} + path;
   var go = function () { window.goatcounter.count({ path: path, title: title || path, event: !!event }); };
   if (window.goatcounter && window.goatcounter.count) go(); else (window.nfhQueue = window.nfhQueue || []).push(go);
+  if (window.gtag) event ? gtag("event", "pdf_download", { file_name: path }) : gtag("event", "page_view", { page_path: path, page_title: title || path, page_location: location.href });
 };
+// Google Analytics too, the website's "Hotlist Website" stream (reports can split by hostname). Page views
+// are sent by nfhTrack above, since the site routes with the URL hash.
+(function () {
+  try { if (localStorage.getItem("skipgc") === "t") return; } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", ${JSON.stringify(GA)}, { send_page_view: false });
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ${JSON.stringify(GA)};
+  document.head.appendChild(s);
+})();
 </script>
 <script data-goatcounter="${GOATCOUNTER}" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"
   onload="(window.nfhQueue || []).forEach(function (f) { f(); }); window.nfhQueue = [];"></script>`;
