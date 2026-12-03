@@ -181,7 +181,13 @@ main { padding-bottom: 0; }
 .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px clamp(32px, 6vw, 96px); padding-block: clamp(40px, 5vw, 72px); }
 .project aside { display: grid; gap: 16px; align-content: start; position: sticky; top: 84px; align-self: start; }
 .project aside .poster { display: block; width: 100%; max-width: 320px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; }
-.project aside .watch { width: 100%; max-width: 320px; text-align: center; line-height: 1.2; padding-block: 10px; }
+.project aside .watch { width: 100%; max-width: 320px; text-align: center; line-height: 1.2; padding-block: 10px; white-space: normal;
+  background: var(--green-glow); border-color: var(--green-glow); color: var(--white); box-shadow: 0 2px 0 var(--green-shade);
+  transition: background-color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.project aside .watch:hover, .project aside .watch:focus-visible { background: var(--green); border-color: var(--green); color: var(--white);
+  transform: translateY(-2px); box-shadow: 0 10px 22px rgba(26, 40, 33, .28); }
+.project aside .watch:active { transform: translateY(0); box-shadow: 0 2px 0 var(--green-shade); }
+@media (prefers-reduced-motion: reduce) { .project aside .watch, .project aside .watch:hover { transform: none; transition: none; } }
 .facts { display: grid; gap: 18px; margin: 0; }
 .facts div { display: grid; gap: 6px; }
 .facts dt { font: 700 14px/18px var(--font-display); letter-spacing: .12em; text-transform: lowercase; color: var(--forest); }
