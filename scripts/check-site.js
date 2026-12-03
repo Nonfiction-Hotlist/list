@@ -43,6 +43,9 @@ function serve() {
     // Visit counting is stubbed: nothing reaches GoatCounter, and the calls are recorded so they can be checked.
     await page.route("**/gc.zgo.at/**", r => r.fulfill({ contentType: "text/javascript",
       body: "window.goatcounter = { count: function (o) { (window.__gc = window.__gc || []).push(o); } };" }));
+    // Google Analytics is stubbed too: the test never sends hits to Google (its hits are cut off as the
+    // page moves on, which used to fail the run).
+    await page.route(/googletagmanager\.com|google-analytics\.com/, r => r.fulfill({ contentType: "text/javascript", body: "" }));
     // Failed loads are reported with their URL by the request handlers below, so skip the generic console line.
     page.on("console", m => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) note(label, "console error: " + m.text()); });
     page.on("pageerror", e => note(label, "script error: " + e.message));
