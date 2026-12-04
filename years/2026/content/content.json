@@ -170,8 +170,8 @@
       "title": "Fixers",
       "format": "Feature documentary",
       "status": "In production, with post-production to start in November.",
-      "logline": "A legendary Mexican fixer brokers cartel access for foreign journalists, and an American filmmaker turns the camera on him.",
-      "summary": "Miguel Angel Vega, 54, is a legend among international journalists in Mexico, the go-to fixer for access to organized crime. In a single day he introduces crews to mothers of the disappeared, talks police into letting cameras onto crime scenes and coaxes narcotraffickers into allowing filming inside a fentanyl lab.\n\nWhen French journalists arrive in Culiacán wanting narcos with rifles, Miguel doesn't just secure interviews. He stages reality. A rare and at times darkly funny look at the hidden deal-making behind the stories we see, with implications for the filmmaker's own work.",
+      "logline": "An American documentarian turns her camera on the Mexican “fixers” who quietly broker access to drug cartels for foreign media makers like her.",
+      "summary": "FIXERS opens a rare and darkly funny window into the hidden labor and deal-making that shapes the news we all consume. “Fixers” secure international reporters and documentary crews access to criminal underworlds and high society, cajole evasive sources into talking, and offer insider knowledge from behind the scenes. Miguel Ángel Vega is a legend among journalists in Mexico, the go-to fixer for access to narco cartels. Yet his willingness to do anything to deliver for clients, whose demands are often dangerous or sensationalist, sets him at odds with a new generation embodied by fixers-turned-activists Alicia and Andalusia. While Miguel adapted to survive in the shadows, they are fighting for labor rights, pay, and credit for fixers, and building a community that refuses to stay invisible.",
       "team": [
         [
           "Ora DeKornfeld",
@@ -180,16 +180,46 @@
         [
           "Noah Amir Arjomand",
           "Producer"
+        ],
+        [
+          "Emma D. Miller",
+          "Producer"
         ]
       ],
-      "help": [],
+      "help": [
+        "connections to funders",
+        "in-kind post-production support"
+      ],
       "links": [],
-      "onRequest": "",
+      "onRequest": "deck, sizzle, and scene samples available on request",
       "contact": "pdekornfeld@gmail.com",
-      "laurels": [],
+      "laurels": [
+        {
+          "event": "Outlier Film Fund",
+          "year": 2026,
+          "note": "Production Grant"
+        },
+        {
+          "event": "The Gotham Week Project Market",
+          "year": 2026,
+          "note": "Selected Work in Progress"
+        },
+        {
+          "event": "Sheffield DocFest MeetMarket",
+          "year": 2025,
+          "note": "Selected Work in Progress",
+          "source": "https://www.sheffdocfest.com/project/fixers"
+        },
+        {
+          "event": "Catapult Film Fund",
+          "year": 2024,
+          "note": "Development Grant",
+          "source": "https://www.catapultfilmfund.org/films/FIXERS/"
+        }
+      ],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://vimeo.com/1212208173/cdca20a10b?fl=ml&fe=ec&share=copy",
+      "watchLabel": "watch the sizzle"
     },
     "j-is-for-jihad": {
       "title": "J is for Jihad",

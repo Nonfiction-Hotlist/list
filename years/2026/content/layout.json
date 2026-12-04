@@ -39,20 +39,40 @@
    ]
   },
   "fixers": {
-   "key": "img/fixers-key.jpg",
-   "hero": "img/fixers-hero-0f0a9f3a.jpg",
-   "focus": 50,
-   "focusY": 50,
+   "key": "img/fixers-key-60c69d31.jpg",
+   "hero": "img/fixers-hero-4ba93520.jpg",
+   "focus": 44,
+   "focusY": 33,
    "gallery": [
     [
-     "img/fixers-g1.jpg",
-     960,
-     640
+     "img/fixers-g1-e969d798.jpg",
+     1400,
+     788
     ],
     [
-     "img/fixers-g2.jpg",
-     960,
-     640
+     "img/fixers-g2-f257a0d0.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/fixers-g3-644b94e9.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/fixers-g4-8b259c67.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/fixers-g5-1d2c0364.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/fixers-g6-c7ca5201.jpg",
+     1400,
+     788
     ]
    ]
   },
