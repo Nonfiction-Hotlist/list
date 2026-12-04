@@ -222,7 +222,7 @@
       "title": "J is for Jihad",
       "format": "Docuseries",
       "status": "In development",
-      "logline": "An anthology of short hybrid films exploring the kaleidoscopic stories of Americans named Jihad and America's love affair with Islamophobia.",
+      "logline": "An anthology of short hybrid films exploring the kaleidoscopic stories of people named Jihad and America's love affair with Islamophobia.",
       "summary": "J IS FOR JIHAD is an anthology of short hybrid films satirically reclaiming the word \"jihad\" — flattened in Western discourse into a synonym for terror — by returning it to the people who carry it as a name. Narrowly understood as \"holy war,\" jihad actually means \"a righteous struggle\": an inner striving for self-betterment or an outward pursuit of justice. The series centers people whose lives reveal the human cost of this distortion while insisting on the complexity, humor, and beauty that no stereotype can contain.",
       "team": [
         [
@@ -234,8 +234,23 @@
           "Producer"
         ]
       ],
-      "help": [],
-      "links": [],
+      "help": [
+        "Funding",
+        "Distribution",
+        "In-Kind Marketing Suport",
+        "In-Kind Equipment Rentals",
+        "In-Kind Legal Support"
+      ],
+      "links": [
+        [
+          "Website",
+          "https://jisforjihad.com/"
+        ],
+        [
+          "Instagram",
+          "https://www.instagram.com/jisforjihad/"
+        ]
+      ],
       "onRequest": "Deck and sizzle on request",
       "contact": "hello@jisforjihad.com",
       "laurels": [],
