@@ -259,16 +259,17 @@
    "focusY": 55.00000000000001,
    "gallery": [
     [
-     "img/hares-on-the-mountain-g1.jpg",
-     960,
-     640
+     "img/hares-on-the-mountain-g1-b4ff912a.jpg",
+     1400,
+     987
     ],
     [
-     "img/hares-on-the-mountain-g2.jpg",
-     960,
-     640
+     "img/hares-on-the-mountain-g2-f1137e88.jpg",
+     1400,
+     987
     ]
-   ]
+   ],
+   "poster": "img/hares-on-the-mountain-poster-f0e24fc0.jpg"
   },
   "who-goes-fascist": {
    "key": "img/who-goes-fascist-key.jpg",

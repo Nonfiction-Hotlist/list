@@ -522,7 +522,7 @@
       "title": "Hares on the Mountain",
       "format": "Feature documentary",
       "status": "Moving from development into production, after three scouting trips.",
-      "logline": "As coal fades and tech moves in, a homecoming film asks who decides the future of Appalachia.",
+      "logline": "Who gets to decide the future of Appalachia? Hares on the Mountain is a film about rural dignity, big tech, and life after coal.",
       "summary": "Hares on the Mountain is a personal and social film about the future of the Appalachian coal fields, from the spread of data centers to Indigenous efforts to bring bison back to former mine lands. It spends time with communities living on the coal beds of West Virginia, Kentucky and Virginia.\n\nUnwilling to dismiss the people left behind by extractive industry, the film asks what this region could do if it were allowed self-determination. An environmental allegory about community ties and the mountain as a lasting site of struggle.",
       "team": [
         [
@@ -542,14 +542,19 @@
           "Editor"
         ]
       ],
-      "help": [],
+      "help": [
+        "Production funding",
+        "Impact campaign collaborators",
+        "Live sound mixer/recorder",
+        "Promotion and marketing strategy support"
+      ],
       "links": [],
-      "onRequest": "",
+      "onRequest": "Deck and sample footage on request.",
       "contact": "hadley.austin@proton.me",
       "laurels": [],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://vimeo.com/1230403564/da85850ab5?share=copy",
+      "watchLabel": "See a rough cut of our trailer"
     },
     "who-goes-fascist": {
       "title": "Who Goes Fascist?",
