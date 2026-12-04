@@ -505,7 +505,15 @@
           "Co-Producer"
         ]
       ],
-      "help": [],
+      "help": [
+        "Connection to buyers/streamers/production companies",
+        "Connection to brand partners",
+        "Social media & marketing support",
+        "Travel support",
+        "Budget Consultation",
+        "Impact campaign collaborators",
+        "Executive Producers"
+      ],
       "links": [],
       "onRequest": "Deck on request",
       "contact": "Lewis.Rapkin@oscillatormedia.com",
