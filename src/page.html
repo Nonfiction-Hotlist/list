@@ -97,6 +97,8 @@ main { padding-bottom: 0; }
 
 /* Welcome */
 .mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: clamp(32px, 4vw, 56px); }
+.mosaic a.w { grid-column: span 2; aspect-ratio: auto; }
+.mosaic a.w img, .mosaic a.w3 img { position: absolute; inset: 0; }   /* the row sets its height, not the picture */
 .mosaic a { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; display: block; background: var(--pine-deep); position: relative; }
 .mosaic a::after { content: ""; position: absolute; inset: 0; background: var(--pine-deep); transform-origin: right center; pointer-events: none; }
 .mosaic a.v::after { transform-origin: center top; }
@@ -172,8 +174,12 @@ main { padding-bottom: 0; }
 .poster .p-foot { display: flex; justify-content: space-between; font: 700 12px/1 var(--font-display); letter-spacing: .12em; text-transform: lowercase; opacity: .8; }
 
 /* Project page: the key photo as it is (no overlay), then the label and title on white */
-.p-hero { height: clamp(280px, 38vw, 560px); background: var(--pine-deep); overflow: hidden; }
+/* The hero takes the picture's own shape, so all of it shows, down to 16:9. A picture taller than that is
+   cropped to 16:9 around its focus point. Never taller than 85% of the screen; if it hits that, the whole
+   picture still shows, centred on the dark ground. */
+.p-hero { aspect-ratio: 16 / 9; max-height: 85vh; width: 100%; background: var(--pine-deep); overflow: hidden; }
 .p-hero > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-hero.fit > img { object-fit: contain; }
 .p-head { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; }
 .p-head h1 { font: 700 clamp(48px, 6.4vw, 100px)/.9 var(--font-display); letter-spacing: -0.03em; text-transform: lowercase; margin: 0; max-width: 1100px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; font: 700 16px/1 var(--font-display); text-transform: lowercase; color: var(--forest); text-decoration: none; }
@@ -290,6 +296,8 @@ main { padding-bottom: 0; }
   .updates li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .cover-actions .btn, .w-next .btn { flex: 1 1 auto; }
   .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mosaic a.w { grid-column: auto; aspect-ratio: 3 / 2; }
+  .mosaic a.w3 { grid-column: span 2; aspect-ratio: auto; }
   .steps { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
@@ -466,8 +474,15 @@ function hiText(text) {
 
 function renderWelcome() {
   const W = SITE.welcome;
-  const mosaic = PROJECTS.filter(p => p.key).slice(0, 18).map(p =>
-    `<a href="#${p.slug}" title="${esc(p.title)}"><img src="${esc(p.key)}" alt="${esc(p.title)}" decoding="async"></a>`).join("");
+  // Every project with an image. So the grid ends on a full row, the first tile or two run two columns
+  // wide: w on desktop (6 columns), w3 on phones (3 columns).
+  // In a new random order every time the page opens.
+  const tiles = PROJECTS.filter(p => p.key).map(p => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]), n6 = (6 - tiles.length % 6) % 6, n3 = (3 - tiles.length % 3) % 3;
+  // A wide tile uses the film's wider hero picture.
+  const mosaic = tiles.map((p, i) => {
+    const wide = i < n6 || i < n3, cls = [i < n6 ? "w" : "", i < n3 ? "w3" : ""].join(" ").trim();
+    return `<a href="#${p.slug}" title="${esc(p.title)}"${cls ? ` class="${cls}"` : ""}><img src="${esc(wide ? p.hero || p.key : p.key)}" alt="${esc(p.title)}" decoding="async"></a>`;
+  }).join("");
   const lede = W.lede.map(t => `<p>${hiText(t)}</p>`).join("");
   return `<section class="wrap">
     <div class="mosaic" aria-label="Project images">${mosaic}</div>
@@ -484,7 +499,7 @@ function renderWelcome() {
 }
 
 /* Staggered reveal for the welcome mosaic. Fixed, scattered order so some tiles land early. */
-const MOSAIC_BEATS = [0, 420, 140, 700, 260, 980, 560, 60, 840, 330, 1120, 200, 900, 480, 640, 1040, 280, 760];
+const MOSAIC_BEATS = [0, 420, 140, 700, 260, 980, 560, 60, 840, 330, 1120, 200, 900, 480, 640, 1040, 280, 760, 380, 1180, 100, 600, 940];
 function revealMosaic() {
   const start = performance.now();
   document.querySelectorAll(".mosaic img").forEach((img, i) => {
@@ -495,6 +510,18 @@ function revealMosaic() {
     if (img.complete && img.naturalWidth) show();
     else { img.addEventListener("load", show, { once: true }); img.addEventListener("error", () => tile.classList.add("in"), { once: true }); }
   });
+}
+
+/* Size the project hero to its picture (see .p-hero). */
+function fitHero() {
+  const box = document.querySelector(".p-hero"), img = box && box.querySelector("img");
+  if (!img) return;
+  const fit = () => {
+    if (!img.naturalWidth) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    if (r >= 16 / 9) { box.style.aspectRatio = r; box.classList.add("fit"); }
+  };
+  if (img.complete) fit(); else img.addEventListener("load", fit, { once: true });
 }
 
 function renderWhy() {
@@ -671,6 +698,7 @@ function route() {
   const projIdx = PROJECTS.findIndex(p => p.slug === key);
   if (projIdx > -1) {
     app.innerHTML = renderProject(projIdx, ["help", "links"].includes(tab) ? tab : "");
+    fitHero();
     setNav(projIdx > 0 ? "#" + PROJECTS[projIdx - 1].slug : null,
            projIdx < PROJECTS.length - 1 ? "#" + PROJECTS[projIdx + 1].slug : null,
            `${pad(projIdx + 1)} / ${PROJECTS.length}`);
