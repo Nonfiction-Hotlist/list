@@ -43,6 +43,7 @@ jobs:
   publish:
     needs: test
     if: always() && (needs.test.result == 'success' || needs.test.result == 'skipped')
+    timeout-minutes: 45      # a stuck run ends itself, so the next one can publish
     runs-on: ubuntu-24.04
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
@@ -133,9 +134,13 @@ jobs:
           DASHBOARD_OUT: ${{ steps.decide.outputs.publish == 'true' && 'site' || '.dash-out' }}
         run: node scripts/each-year.js dashboard && node scripts/build-guide.js
 
-      - name: Install Chromium
+      # The build machine already has Google Chrome, so use it (installing Playwright's own browser can hang
+      # a run). Only if it's missing is Playwright's installed, with a time limit.
+      - name: Browser
         if: steps.decide.outputs.publish == 'true'
-        run: npx playwright install --with-deps chromium
+        timeout-minutes: 8
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then echo "CHROMIUM_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
       - name: Build the PDFs
         if: steps.decide.outputs.publish == 'true'
         run: node scripts/each-year.js pdf
@@ -243,7 +248,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm ci
+      - name: Browser
+        timeout-minutes: 8
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then echo "CHROMIUM_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
       - name: Smoke test the live site
         env:
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
