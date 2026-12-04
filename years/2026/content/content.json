@@ -575,7 +575,12 @@
         "Funding",
         "Distribution"
       ],
-      "links": [],
+      "links": [
+        [
+          "Instagram",
+          "https://www.instagram.com/whogoesfascist?jplx=aTE0dHp0b2Fwbnhx&utm_source=qr"
+        ]
+      ],
       "onRequest": "",
       "contact": "jasmyn@hithomemedia.com",
       "laurels": [],
