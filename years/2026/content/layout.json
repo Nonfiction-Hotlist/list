@@ -559,19 +559,7 @@
    "key": "img/a-tender-weapon-key.jpg",
    "hero": "img/a-tender-weapon-hero-44a0514f.jpg",
    "focus": 50,
-   "focusY": 38,
-   "gallery": [
-    [
-     "img/a-tender-weapon-g1.jpg",
-     480,
-     320
-    ],
-    [
-     "img/a-tender-weapon-g2.jpg",
-     480,
-     320
-    ]
-   ]
+   "focusY": 38
   },
   "love-and-justice": {
    "key": "img/love-and-justice-key.jpg",
