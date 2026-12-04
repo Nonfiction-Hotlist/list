@@ -20,7 +20,7 @@ const LAYOUT = Y.file("layout.json");
 const SOURCES = Y.file("media-sources.json");
 const CROP = {
   key: { ratio: 3 / 2, w: 960 },
-  hero: { ratio: 16 / 9, w: 2000, keep: true },   // keep: a wider picture keeps its own shape; taller ones are cropped to 16:9
+  hero: { ratio: 21 / 9, w: 2000, keep: true },   // keep: a wider picture keeps its own shape; taller ones are cropped to 21:9
   poster: { ratio: 2 / 3, w: 800 },
 };
 const SEEDED = { key: /^01 Key art\./, hero: /^02 Banner\./, gallery: /^\d+ Still \d+\./ };
@@ -166,9 +166,9 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
       await run("key", slots.key, single("key"), () => { delete L.key; });
       // Hero falls back to the key image ("key:" in the signature tells the two apart).
       const noHero = () => { delete L.hero; delete L.focus; delete L.focusY; };
-      // "h2" marks heroes made under the keep-its-shape rule (December 2026), so older ones are made again once.
-      if (slots.hero.length) await run("hero", slots.hero, single("hero"), noHero, "h2:");
-      else await run("hero", slots.key, single("hero"), noHero, "h2key:");
+      // "h3" marks heroes made under the current rule (21:9 or wider, December 2026), so older ones are made again once.
+      if (slots.hero.length) await run("hero", slots.hero, single("hero"), noHero, "h3:");
+      else await run("hero", slots.key, single("hero"), noHero, "h3key:");
       await run("poster", slots.poster, single("poster"), () => { delete L.poster; });
       await run("gallery", slots.gallery.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).slice(0, MAX_GALLERY),
         async list => {

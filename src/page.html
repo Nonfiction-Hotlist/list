@@ -174,10 +174,10 @@ main { padding-bottom: 0; }
 .poster .p-foot { display: flex; justify-content: space-between; font: 700 12px/1 var(--font-display); letter-spacing: .12em; text-transform: lowercase; opacity: .8; }
 
 /* Project page: the key photo as it is (no overlay), then the label and title on white */
-/* The hero takes the picture's own shape, so all of it shows, down to 16:9. A picture taller than that is
-   cropped to 16:9 around its focus point. Never taller than 85% of the screen; if it hits that, the whole
+/* The hero takes the picture's own shape, so all of it shows, down to 21:9. A picture taller than that is
+   cropped to 21:9 around its focus point. Never taller than 85% of the screen; if it hits that, the whole
    picture still shows, centred on the dark ground. */
-.p-hero { aspect-ratio: 16 / 9; max-height: 85vh; width: 100%; background: var(--pine-deep); overflow: hidden; }
+.p-hero { aspect-ratio: 21 / 9; max-height: 85vh; width: 100%; background: var(--pine-deep); overflow: hidden; }
 .p-hero > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .p-hero.fit > img { object-fit: contain; }
 .p-head { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; }
@@ -519,7 +519,7 @@ function fitHero() {
   const fit = () => {
     if (!img.naturalWidth) return;
     const r = img.naturalWidth / img.naturalHeight;
-    if (r >= 16 / 9) { box.style.aspectRatio = r; box.classList.add("fit"); }
+    if (r >= 21 / 9) { box.style.aspectRatio = r; box.classList.add("fit"); }
   };
   if (img.complete) fit(); else img.addEventListener("load", fit, { once: true });
 }
