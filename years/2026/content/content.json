@@ -971,12 +971,25 @@
           "Archival Producer"
         ]
       ],
-      "help": [],
+      "help": [
+        "Impact producing with experience in Texas/Latino/Civic Empowerment spaces",
+        "Philanthropic donations and investment",
+        "Finishing Editor",
+        "Constulting Editor",
+        "Social media strategy"
+      ],
       "links": [],
       "onRequest": "",
       "contact": "alejandra@masa.film",
       "laurels": [],
-      "updates": [],
+      "updates": [
+        {
+          "date": "Jan 20, 2026",
+          "text": "Crystal City Awarded Catapult Development Grant",
+          "url": "https://www.documentary.org/exclusive-news/exclusive-catapult-introduces-technology-society-project-accelerator-awards-grants",
+          "source": "IDA.org"
+        }
+      ],
       "watch": "",
       "watchLabel": ""
     },
