@@ -690,14 +690,29 @@
    "focusY": 35,
    "gallery": [
     [
-     "img/the-dead-zone-g1.jpg",
-     480,
-     320
+     "img/the-dead-zone-g1-cae26c34.jpg",
+     1400,
+     790
     ],
     [
-     "img/the-dead-zone-g2.jpg",
-     480,
-     320
+     "img/the-dead-zone-g2-881e2d6a.jpg",
+     1400,
+     781
+    ],
+    [
+     "img/the-dead-zone-g3-b1735ea6.jpg",
+     1400,
+     773
+    ],
+    [
+     "img/the-dead-zone-g4-a9787626.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/the-dead-zone-g5-32440643.jpg",
+     1400,
+     743
     ]
    ]
   },
