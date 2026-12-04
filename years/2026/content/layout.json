@@ -4,7 +4,7 @@
  "projects": {
   "my-first-phone": {
    "key": "img/my-first-phone-key.jpg",
-   "hero": "img/my-first-phone-hero.jpg",
+   "hero": "img/my-first-phone-hero-665f991d.jpg",
    "focus": 50,
    "focusY": 55.00000000000001,
    "gallery": [
@@ -22,7 +22,7 @@
   },
   "untitled-paul-robeson": {
    "key": "img/untitled-paul-robeson-key.jpg",
-   "hero": "img/untitled-paul-robeson-hero.jpg",
+   "hero": "img/untitled-paul-robeson-hero-1d3e3b97.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -40,7 +40,7 @@
   },
   "fixers": {
    "key": "img/fixers-key.jpg",
-   "hero": "img/fixers-hero.jpg",
+   "hero": "img/fixers-hero-0f0a9f3a.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -58,7 +58,7 @@
   },
   "j-is-for-jihad": {
    "key": "img/j-is-for-jihad-key.jpg",
-   "hero": "img/j-is-for-jihad-hero.jpg",
+   "hero": "img/j-is-for-jihad-hero-ec279eac.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -76,7 +76,7 @@
   },
   "captains-don-t-cry": {
    "key": "img/captains-don-t-cry-key.jpg",
-   "hero": "img/captains-don-t-cry-hero.jpg",
+   "hero": "img/captains-don-t-cry-hero-cc4db8c8.jpg",
    "focus": 46,
    "focusY": 16,
    "gallery": [
@@ -99,7 +99,7 @@
   },
   "our-home-is-not-of-this-world": {
    "key": "img/our-home-is-not-of-this-world-key.jpg",
-   "hero": "img/our-home-is-not-of-this-world-hero.jpg",
+   "hero": "img/our-home-is-not-of-this-world-hero-5277b824.jpg",
    "focus": 50,
    "focusY": 28.999999999999996,
    "gallery": [
@@ -127,7 +127,7 @@
   },
   "the-prison-outside": {
    "key": "img/the-prison-outside-key.jpg",
-   "hero": "img/the-prison-outside-hero.jpg",
+   "hero": "img/the-prison-outside-hero-0559984d.jpg",
    "focus": 50,
    "focusY": 72,
    "gallery": [
@@ -171,7 +171,7 @@
   },
   "shiitake": {
    "key": "img/shiitake-key.jpg",
-   "hero": "img/shiitake-hero-a3621242.jpg",
+   "hero": "img/shiitake-hero-23701796.jpg",
    "focus": 51,
    "focusY": 36,
    "gallery": [
@@ -234,7 +234,7 @@
   },
   "hares-on-the-mountain": {
    "key": "img/hares-on-the-mountain-key.jpg",
-   "hero": "img/hares-on-the-mountain-hero.jpg",
+   "hero": "img/hares-on-the-mountain-hero-e9681be2.jpg",
    "focus": 50,
    "focusY": 55.00000000000001,
    "gallery": [
@@ -252,7 +252,7 @@
   },
   "who-goes-fascist": {
    "key": "img/who-goes-fascist-key.jpg",
-   "hero": "img/who-goes-fascist-hero.jpg",
+   "hero": "img/who-goes-fascist-hero-495ba6b0.jpg",
    "focus": 49,
    "focusY": 27,
    "gallery": [
@@ -270,7 +270,7 @@
   },
   "the-vodou-project": {
    "key": "img/the-vodou-project-key.jpg",
-   "hero": "img/the-vodou-project-hero.jpg",
+   "hero": "img/the-vodou-project-hero-2c49c95e.jpg",
    "focus": 50,
    "focusY": 98,
    "gallery": [
@@ -309,7 +309,7 @@
   },
   "border-hacker": {
    "key": "img/border-hacker-key.jpg",
-   "hero": "img/border-hacker-hero.jpg",
+   "hero": "img/border-hacker-hero-b767b549.jpg",
    "focus": 50,
    "focusY": 41,
    "gallery": [
@@ -377,7 +377,7 @@
   },
   "power": {
    "key": "img/power-key.jpg",
-   "hero": "img/power-hero.jpg",
+   "hero": "img/power-hero-a6b75ef6.jpg",
    "focus": 50,
    "focusY": 45,
    "gallery": [
@@ -436,7 +436,7 @@
   },
   "meant-to-be-maddie": {
    "key": "img/meant-to-be-maddie-key.jpg",
-   "hero": "img/meant-to-be-maddie-hero.jpg",
+   "hero": "img/meant-to-be-maddie-hero-2b7d47bc.jpg",
    "focus": 50,
    "focusY": 60,
    "gallery": [
@@ -489,7 +489,7 @@
   },
   "young-lions": {
    "key": "img/young-lions-key.jpg",
-   "hero": "img/young-lions-hero.jpg",
+   "hero": "img/young-lions-hero-e4ef08bb.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -527,7 +527,7 @@
   },
   "a-tender-weapon": {
    "key": "img/a-tender-weapon-key.jpg",
-   "hero": "img/a-tender-weapon-hero.jpg",
+   "hero": "img/a-tender-weapon-hero-c43f1f8b.jpg",
    "focus": 50,
    "focusY": 38,
    "gallery": [
@@ -545,7 +545,7 @@
   },
   "love-and-justice": {
    "key": "img/love-and-justice-key.jpg",
-   "hero": "img/love-and-justice-hero-e3a35e4b.jpg",
+   "hero": "img/love-and-justice-hero-6dbb5046.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -569,7 +569,7 @@
   },
   "the-dead-zone": {
    "key": "img/the-dead-zone-key.jpg",
-   "hero": "img/the-dead-zone-hero.jpg",
+   "hero": "img/the-dead-zone-hero-8b4dce38.jpg",
    "focus": 50,
    "focusY": 35,
    "gallery": [
@@ -587,7 +587,7 @@
   },
   "crystal-city": {
    "key": "img/crystal-city-key.jpg",
-   "hero": "img/crystal-city-hero.jpg",
+   "hero": "img/crystal-city-hero-e88d7463.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
@@ -605,7 +605,7 @@
   },
   "kamnop-a-treasure-is-waiting-for-you": {
    "key": "img/kamnop-a-treasure-is-waiting-for-you-key.jpg",
-   "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero-78e87025.jpg",
+   "hero": "img/kamnop-a-treasure-is-waiting-for-you-hero-996feb6e.jpg",
    "focus": 50,
    "focusY": 51,
    "gallery": [
@@ -644,7 +644,7 @@
   },
   "ski-the-wong-way": {
    "key": "img/ski-the-wong-way-key.jpg",
-   "hero": "img/ski-the-wong-way-hero.jpg",
+   "hero": "img/ski-the-wong-way-hero-d9e68d2d.jpg",
    "focus": 50,
    "focusY": 45,
    "gallery": [
@@ -668,7 +668,7 @@
   },
   "a-banner-year": {
    "key": "img/a-banner-year-key.jpg",
-   "hero": "img/a-banner-year-hero.jpg",
+   "hero": "img/a-banner-year-hero-3ac7ecce.jpg",
    "focus": 51,
    "focusY": 25,
    "gallery": [
@@ -737,7 +737,7 @@
   },
   "ash-street-jail": {
    "key": "img/ash-street-jail-key.jpg",
-   "hero": "img/ash-street-jail-hero.jpg",
+   "hero": "img/ash-street-jail-hero-121a9c19.jpg",
    "focus": 50,
    "focusY": 38,
    "gallery": [

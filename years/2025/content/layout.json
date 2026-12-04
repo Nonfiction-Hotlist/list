@@ -4,8 +4,8 @@
  "projects": {
   "animated-mind": {
    "key": "img/animated-mind-key.jpg",
-   "hero": "img/animated-mind-hero.jpg",
-   "focus": 65,
+   "hero": "img/animated-mind-hero-aa4dc8b0.jpg",
+   "focus": 50,
    "focusY": 50,
    "stills": [
     [
@@ -34,7 +34,7 @@
   },
   "arrival-center": {
    "key": "img/arrival-center-key.jpg",
-   "hero": "img/arrival-center-hero.jpg",
+   "hero": "img/arrival-center-hero-93d854ea.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -57,7 +57,7 @@
   },
   "aunties": {
    "key": "img/aunties-key.jpg",
-   "hero": "img/aunties-hero.jpg",
+   "hero": "img/aunties-hero-84825d7a.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -80,8 +80,8 @@
   },
   "city-in-the-forest": {
    "key": "img/city-in-the-forest-key-c8f4c630.jpg",
-   "hero": "img/city-in-the-forest-hero.jpg",
-   "focus": 58,
+   "hero": "img/city-in-the-forest-hero-c90499db.jpg",
+   "focus": 50,
    "focusY": 50,
    "stills": [
     [
@@ -103,8 +103,8 @@
   },
   "daddy": {
    "key": "img/daddy-key.jpg",
-   "hero": "img/daddy-hero.jpg",
-   "focus": 22,
+   "hero": "img/daddy-hero-cbce67c5.jpg",
+   "focus": 50,
    "focusY": 50,
    "stills": [
     [
@@ -121,7 +121,7 @@
   },
   "earth-to-michael": {
    "key": "img/earth-to-michael-key.jpg",
-   "hero": "img/earth-to-michael-hero.jpg",
+   "hero": "img/earth-to-michael-hero-ae5d4c83.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -144,9 +144,9 @@
   },
   "erins-law": {
    "key": "img/erins-law-key.jpg",
-   "hero": "img/erins-law-hero.jpg",
-   "focus": 40,
-   "focusY": 0,
+   "hero": "img/erins-law-hero-4b587023.jpg",
+   "focus": 50,
+   "focusY": 50,
    "stills": [
     [
      "img/erins-law-1.jpg",
@@ -162,7 +162,7 @@
   },
   "father-figures": {
    "key": "img/father-figures-key.jpg",
-   "hero": "img/father-figures-hero.jpg",
+   "hero": "img/father-figures-hero-da4ffeb3.jpg",
    "focus": 50,
    "focusY": 0,
    "stills": [
@@ -197,7 +197,7 @@
   },
   "god-of-sight": {
    "key": "img/god-of-sight-key.jpg",
-   "hero": "img/god-of-sight-hero.jpg",
+   "hero": "img/god-of-sight-hero-3ea17ef7.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -215,7 +215,7 @@
   },
   "good-kids": {
    "key": "img/good-kids-key.jpg",
-   "hero": "img/good-kids-hero.jpg",
+   "hero": "img/good-kids-hero-adf05d02.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -233,7 +233,7 @@
   },
   "the-grind": {
    "key": "img/the-grind-key.jpg",
-   "hero": "img/the-grind-hero.jpg",
+   "hero": "img/the-grind-hero-a8e0c053.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -251,7 +251,7 @@
   },
   "lift-off": {
    "key": "img/lift-off-key.jpg",
-   "hero": "img/lift-off-hero.jpg",
+   "hero": "img/lift-off-hero-802e2ef6.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -274,8 +274,8 @@
   },
   "making-the-line": {
    "key": "img/making-the-line-key.jpg",
-   "hero": "img/making-the-line-hero.jpg",
-   "focus": 38,
+   "hero": "img/making-the-line-hero-91b170ec.jpg",
+   "focus": 50,
    "focusY": 50,
    "stills": [
     [
@@ -297,7 +297,7 @@
   },
   "manhood": {
    "key": "img/manhood-key.jpg",
-   "hero": "img/manhood-hero.jpg",
+   "hero": "img/manhood-hero-495996da.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -321,7 +321,7 @@
   },
   "movement": {
    "key": "img/movement-key-b257f4de.jpg",
-   "hero": "img/movement-hero-70cb3c31.jpg",
+   "hero": "img/movement-hero-8ff4e1e0.jpg",
    "focus": 47,
    "focusY": 93,
    "stills": [
@@ -361,8 +361,8 @@
   },
   "screw-lucy": {
    "key": "img/screw-lucy-key.jpg",
-   "hero": "img/screw-lucy-hero.jpg",
-   "focus": 68,
+   "hero": "img/screw-lucy-hero-bdd84b38.jpg",
+   "focus": 50,
    "focusY": 50,
    "stills": [
     [
@@ -385,7 +385,7 @@
   },
   "state-of-gambling": {
    "key": "img/state-of-gambling-key.jpg",
-   "hero": "img/state-of-gambling-hero.jpg",
+   "hero": "img/state-of-gambling-hero-167a8620.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -408,7 +408,7 @@
   },
   "talked-to-death": {
    "key": "img/talked-to-death-key.jpg",
-   "hero": "img/talked-to-death-hero.jpg",
+   "hero": "img/talked-to-death-hero-b19dca19.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -426,7 +426,7 @@
   },
   "thank-you-for-listening": {
    "key": "img/thank-you-for-listening-key.jpg",
-   "hero": "img/thank-you-for-listening-hero.jpg",
+   "hero": "img/thank-you-for-listening-hero-dfcd749a.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -444,9 +444,9 @@
   },
   "vestibule": {
    "key": "img/vestibule-key.jpg",
-   "hero": "img/vestibule-hero.jpg",
-   "focus": 45,
-   "focusY": 0,
+   "hero": "img/vestibule-hero-49fda6f2.jpg",
+   "focus": 50,
+   "focusY": 50,
    "stills": [
     [
      "img/vestibule-1.jpg",
@@ -462,7 +462,7 @@
   },
   "walk-with-me": {
    "key": "img/walk-with-me-key.jpg",
-   "hero": "img/walk-with-me-hero.jpg",
+   "hero": "img/walk-with-me-hero-45015e18.jpg",
    "focus": 56.00000000000001,
    "focusY": 45,
    "stills": [
@@ -493,7 +493,7 @@
   },
   "whale-like-me": {
    "key": "img/whale-like-me-key.jpg",
-   "hero": "img/whale-like-me-hero.jpg",
+   "hero": "img/whale-like-me-hero-bf453055.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
@@ -511,7 +511,7 @@
   },
   "when-we-all-get-to-heaven": {
    "key": "img/when-we-all-get-to-heaven-key.jpg",
-   "hero": "img/when-we-all-get-to-heaven-hero.jpg",
+   "hero": "img/when-we-all-get-to-heaven-hero-6e0fe76a.jpg",
    "focus": 50,
    "focusY": 50,
    "stills": [
