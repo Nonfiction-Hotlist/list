@@ -1032,12 +1032,44 @@
           "https://www.instagram.com/Thedeadzonefilm/"
         ]
       ],
-      "onRequest": "",
+      "onRequest": "Deck and Impact Campaign Partner Brief available on request",
       "contact": "emily@lemontreeprods.com",
-      "laurels": [],
-      "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "laurels": [
+        {
+          "event": "South Pitch",
+          "year": 2025,
+          "note": "Finalist",
+          "source": "https://neworleansfilmsociety.org/south-pitch/"
+        },
+        {
+          "event": "PGA Create Fellowship",
+          "year": 2024,
+          "note": "PGA Create Program",
+          "source": "https://deadline.com/2023/11/producers-guild-of-america-producers-producing-teams-2023-pga-create-program-1235640564/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "May 13, 2025",
+          "text": "The Dead Zone Selected As Finalist for Breaking Through the Lens Cannes Pitch",
+          "url": "https://variety.com/2025/film/events/kristen-stewart-kim-gordon-breaking-through-the-lens-cannes-1236395758/",
+          "source": "Variety"
+        },
+        {
+          "date": "07.24.23",
+          "text": "2023 Sundance Institute Producers Lab and Intensive Fellows Announced",
+          "url": "https://www.sundance.org/blogs/2023-sundance-institute-producers-lab-and-intensive-fellows-announced/",
+          "source": "Sundance"
+        },
+        {
+          "date": "November 28, 2023",
+          "text": "Producers Guild of America Announces Documentary Producers And Producing Teams for The 2023 PGA Create Program",
+          "url": "https://deadline.com/2023/11/producers-guild-of-america-producers-producing-teams-2023-pga-create-program-1235640564/",
+          "source": "Deadline"
+        }
+      ],
+      "watch": "https://vimeo.com/926473450/1e0fa53f07",
+      "watchLabel": "Watch the 5-min teaser"
     },
     "crystal-city": {
       "title": "Crystal City",
