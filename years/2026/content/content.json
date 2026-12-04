@@ -267,10 +267,6 @@
           "Executive Producer"
         ],
         [
-          "Brian Bell",
-          "Executive Producer"
-        ],
-        [
           "Mary Lake Polan, MD, PhD",
           "Executive Producer"
         ],
@@ -646,7 +642,7 @@
       "title": "Border Hacker",
       "format": "Documentary podcast, 10 parts",
       "status": "Most reporting complete, from more than a decade following Axel. Episodes outlined.",
-      "logline": "A deported New Yorker uses his hacking skills to get back to the US and is caught in a web of traffickers and corrupt priests.",
+      "logline": "A deported New Yorker uses his hacking skills to return to the US when he's suddenly caught in a web of traffickers, guerillas, and corrupt priests.",
       "summary": "After being deported for a minor traffic violation, lifelong New Yorker Axel joins a migrant caravan in Mexico to cross back into the US. But when he meets young anthropologist Levi, his biggest secret of all—that he’s a talented computer hacker—launches the unlikely friends on a dangerous adventure filled with drug cartels, corrupt priests, and covert government violence.\n\nBut questions about Axel’s shadowy past linger. How had he learned to hack? What did he want? And was he really who he said he was? Border Hacker is at once a high-octane odyssey—an account of a man who risks everything to return to his family, and the friend who would do anything to help him—and a fast-paced thriller about a mysterious migrant whose story keeps you guessing every step of the way.",
       "team": [
         [
@@ -658,7 +654,9 @@
           "Subject"
         ]
       ],
-      "help": [],
+      "help": [
+        "This project is currently in development. We are currently seeking funding and distribution."
+      ],
       "links": [
         [
           "Website",
