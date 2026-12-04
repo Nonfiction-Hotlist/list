@@ -272,19 +272,29 @@
   },
   "who-goes-fascist": {
    "key": "img/who-goes-fascist-key.jpg",
-   "hero": "img/who-goes-fascist-hero-23a13d31.jpg",
-   "focus": 49,
-   "focusY": 27,
+   "hero": "img/who-goes-fascist-hero-8c4b8875.jpg",
+   "focus": 50,
+   "focusY": 23,
    "gallery": [
     [
-     "img/who-goes-fascist-g1.jpg",
+     "img/who-goes-fascist-g1-57c3cc8e.jpg",
      1400,
      788
     ],
     [
-     "img/who-goes-fascist-g2.jpg",
+     "img/who-goes-fascist-g2-514bce2a.jpg",
      1392,
      1056
+    ],
+    [
+     "img/who-goes-fascist-g3-017c8e44.jpg",
+     1169,
+     850
+    ],
+    [
+     "img/who-goes-fascist-g4-7ef8e87b.jpg",
+     1400,
+     788
     ]
    ]
   },
