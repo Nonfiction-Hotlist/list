@@ -545,14 +545,24 @@
   },
   "love-and-justice": {
    "key": "img/love-and-justice-key.jpg",
-   "hero": "img/love-and-justice-hero-d258a157.jpg",
+   "hero": "img/love-and-justice-hero-e3a35e4b.jpg",
    "focus": 50,
    "focusY": 50,
    "gallery": [
     [
-     "img/love-and-justice-g1.jpg",
-     320,
-     217
+     "img/love-and-justice-g1-8daacc2a.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/love-and-justice-g2-32b13374.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/love-and-justice-g3-ee3caebe.jpg",
+     1400,
+     788
     ]
    ],
    "poster": "img/love-and-justice-poster.jpg"
