@@ -9,14 +9,29 @@
    "focusY": 55.00000000000001,
    "gallery": [
     [
-     "img/my-first-phone-g1.jpg",
+     "img/my-first-phone-g1-71cfb5b4.jpg",
      960,
      640
     ],
     [
-     "img/my-first-phone-g2.jpg",
+     "img/my-first-phone-g2-e2213d73.jpg",
      960,
      640
+    ],
+    [
+     "img/my-first-phone-g3-98d3eb86.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/my-first-phone-g4-ddba7ec1.jpg",
+     1400,
+     788
+    ],
+    [
+     "img/my-first-phone-g5-0b9d7d3b.jpg",
+     1400,
+     739
     ]
    ]
   },
