@@ -302,7 +302,7 @@ function readDoc(key, md, prev) {
     let rows = null;
     try {
       if (im) rows = parseCsv(await sheetCsv(drive.manifestId, im.tabs.gid)).slice(1).filter(r => clean(r[0]))
-        .map(r => ({ slug: clean(r[0]), slot: clean(r[1]), id: clean(r[2]), name: clean(r[3]), bytes: +clean(r[4]) || 0, updated: clean(r[5]) }));
+        .map(r => ({ slug: (next.moved || {})[clean(r[0])] || clean(r[0]), slot: clean(r[1]), id: clean(r[2]), name: clean(r[3]), bytes: +clean(r[4]) || 0, updated: clean(r[5]) }));
     } catch (e) { warn("Images", `${e.message}; kept the current images`); }
     imagesChanged.push(...await syncMedia({ rows, titles, renamed, removed, warn }));
   }
