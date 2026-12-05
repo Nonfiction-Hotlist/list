@@ -694,7 +694,9 @@ function countView(path, title) {
 
 function route() {
   const raw = (location.hash || "#cover").slice(1);
-  const [key, tab = ""] = raw.split(".");
+  const [key0, tab = ""] = raw.split(".");
+  const key = (SITE.moved || {})[key0] || key0;
+  if (key !== key0) { history.replaceState(null, "", "#" + key + (tab ? "." + tab : "")); }
   const projIdx = PROJECTS.findIndex(p => p.slug === key);
   if (projIdx > -1) {
     app.innerHTML = renderProject(projIdx, ["help", "links"].includes(tab) ? tab : "");

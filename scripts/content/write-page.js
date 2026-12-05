@@ -17,6 +17,7 @@ const W = c.welcome, A = c.about;
 
 const SITE = {
   year: c.year,
+  moved: c.moved || {},          // old project addresses and where they went
   PER_PAGE: layout.perPage || 4,
   intro: c.cover.intro,
   footer: { email: c.cover.footerEmail, note: c.cover.footerNote },

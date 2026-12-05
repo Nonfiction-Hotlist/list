@@ -243,6 +243,10 @@ function readDoc(key, md, prev) {
     next.projects[key] = next.projects[old]; delete next.projects[old];
     next.order = next.order.map(s => s === old ? key : s);
     nextDrive.projects[key] = { ...nextDrive.projects[old], ...nextDrive.projects[key] }; delete nextDrive.projects[old];
+    // Old addresses keep working: the page sends #old to #new.
+    next.moved = { ...(next.moved || {}), [old]: key };
+    for (const k of Object.keys(next.moved)) if (next.moved[k] === old) next.moved[k] = key;
+    delete next.moved[key];
     console.log(`New address: #${old} is now #${key}`);
   }
 
@@ -309,6 +313,7 @@ function readDoc(key, md, prev) {
     if (JSON.stringify(content.projects[s]) !== JSON.stringify(next.projects[s])) changed.push(next.projects[s] ? next.projects[s].title : `removed ${(content.projects[s] || {}).title || s}`);
   for (const k of Object.keys(DOCS)) if (JSON.stringify(content[k]) !== JSON.stringify(next[k])) changed.push(`${DOCS[k].title} page`);
   if (JSON.stringify(content.order) !== JSON.stringify(next.order)) changed.push("Running order");
+  if (JSON.stringify(content.moved || {}) !== JSON.stringify(next.moved || {})) changed.push("Addresses");
 
   console.log(changed.length ? `Changed: ${changed.join("; ")}` : "No text changes in Drive.");
   if (problems.length) console.log(`\nProblems (${problems.length}):\n- ` + problems.join("\n- "));

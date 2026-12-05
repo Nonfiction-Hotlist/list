@@ -184,7 +184,9 @@ if (ri > -1) {
   const sheetCells = name => Object.values(files).flatMap(f => f.kind === "sheet" ? f.sheets.filter(s => s.name === name) : []).flatMap(s => Object.values(s.cells));
   const fail = [];
   if (after.projects[slug].title !== title) fail.push("state title not updated");
-  if (/^project-\d+$/.test(from) === (slug === from)) fail.push(`address ${slug} is wrong for ${from}`);
+  // Every retitled project's address follows its new title.
+  const want = title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (!slug.startsWith(want)) fail.push(`address ${slug} is wrong for ${from} (wanted ${want})`);
   for (const tab of [spec.ORDER.tab, "Projects"]) {
     if (sheetCells(tab).includes(r.title)) fail.push(`${tab} still lists ${r.title}`);
     if (!sheetCells(tab).includes(title)) fail.push(`${tab} does not list ${title}`);

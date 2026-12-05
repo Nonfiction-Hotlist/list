@@ -217,7 +217,8 @@ function renameProjects() {
     x.page.getRange(1, 1).setValue(x.title);
     KIT.spec.PROJECT.lists.forEach(list => { const sh = x.ss.getSheetByName(list.tab); if (sh) sh.getRange(1, 1).setValue(`${x.title} · ${list.tab}`); });
     x.r.title = x.title;
-    if (/^project-\d+$/.test(x.slug)) {
+    // The address follows the new title (the site keeps the old address working).
+    if (slugify_(x.title) !== x.slug) {
       let slug = slugify_(x.title), n = 2;
       while (state.projects[slug]) slug = slugify_(x.title) + "-" + n++;
       delete state.projects[x.slug];
@@ -279,6 +280,21 @@ function root_(state) {
   state.root = f.getId(); saveState_(state);
   return f;
 }
+/**
+ * Gives a project a chosen web address (the part after # on the list site). Edit the two names below and
+ * run it once from the Apps Script editor. The site keeps the old address working.
+ */
+function setAddress() {
+  const from = "old-address", to = "new-address";
+  const state = loadState_();
+  if (!state.projects[from]) throw new Error("No project has the address " + from);
+  if (state.projects[to]) throw new Error("The address " + to + " is already taken");
+  state.projects[to] = state.projects[from]; delete state.projects[from];
+  state.manifest = writeManifest_(root_(state), state, loadContent_());
+  saveState_(state);
+  Logger.log("Address changed: " + from + " -> " + to);
+}
+
 function slugify_(t) {
   return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "project";
