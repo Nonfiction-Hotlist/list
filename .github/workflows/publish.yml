@@ -91,8 +91,15 @@ jobs:
 
       - name: Decide whether to publish
         id: decide
+        # A sync can replace a push's run in the queue (GitHub keeps only one waiting run), so a sync also
+        # publishes in full whenever the code differs from what the live site was last built from.
         run: |
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "sync" ]; } && [ "${{ steps.pull.outputs.changed }}" != "true" ] && [ "${{ steps.pull.outputs.problems_changed }}" != "true" ] && [ "${{ steps.header.outputs.changed }}" != "true" ]; then
+          code=$(git log -1 --format=%H -- src scripts drive-kit .github years.json package.json package-lock.json)
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          last=$(git show origin/gh-pages:published.txt 2>/dev/null | head -1 || true)
+          if [ "$code" != "$last" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"; echo "The code changed since the last publish ($last). Publishing in full."
+          elif { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "sync" ]; } && [ "${{ steps.pull.outputs.changed }}" != "true" ] && [ "${{ steps.pull.outputs.problems_changed }}" != "true" ] && [ "${{ steps.header.outputs.changed }}" != "true" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"; echo "No changes in Drive. Refreshing the dashboard only."
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -149,6 +156,10 @@ jobs:
         env:
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
         run: node scripts/each-year.js check
+
+      - name: Record which code the site was built from
+        if: steps.decide.outputs.publish == 'true'
+        run: echo "${{ steps.decide.outputs.code }}" > site/published.txt
 
       - name: Publish site/ to the gh-pages branch
         if: steps.decide.outputs.publish == 'true'
