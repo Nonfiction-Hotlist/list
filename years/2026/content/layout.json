@@ -35,29 +35,6 @@
     ]
    ]
   },
-  "untitled-paul-robeson": {
-   "key": "img/untitled-paul-robeson-key-f6c9e9e4.jpg",
-   "hero": "img/untitled-paul-robeson-hero-1ee19479.jpg",
-   "focus": 50,
-   "focusY": 30,
-   "gallery": [
-    [
-     "img/untitled-paul-robeson-g3-9e865365.jpg",
-     700,
-     911
-    ],
-    [
-     "img/untitled-paul-robeson-g4-f4f66c3c.jpg",
-     1200,
-     1175
-    ],
-    [
-     "img/untitled-paul-robeson-g5-4b50a522.jpg",
-     1400,
-     965
-    ]
-   ]
-  },
   "fixers": {
    "key": "img/fixers-key-60c69d31.jpg",
    "hero": "img/fixers-hero-4ba93520.jpg",
@@ -893,6 +870,7 @@
      788
     ]
    ]
-  }
+  },
+  "paul-leroy-robeson": {}
  }
 }
