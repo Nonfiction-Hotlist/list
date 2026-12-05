@@ -9,27 +9,17 @@
    "focusY": 55.00000000000001,
    "gallery": [
     [
-     "img/my-first-phone-g1-71cfb5b4.jpg",
-     960,
-     640
-    ],
-    [
-     "img/my-first-phone-g2-e2213d73.jpg",
-     960,
-     640
-    ],
-    [
-     "img/my-first-phone-g3-98d3eb86.jpg",
+     "img/my-first-phone-g1-98d3eb86.jpg",
      1400,
      788
     ],
     [
-     "img/my-first-phone-g4-ddba7ec1.jpg",
+     "img/my-first-phone-g2-ddba7ec1.jpg",
      1400,
      788
     ],
     [
-     "img/my-first-phone-g5-0b9d7d3b.jpg",
+     "img/my-first-phone-g3-0b9d7d3b.jpg",
      1400,
      739
     ]
@@ -871,6 +861,28 @@
     ]
    ]
   },
-  "paul-leroy-robeson": {}
+  "paul-leroy-robeson": {
+   "key": "img/paul-leroy-robeson-key-f6c9e9e4.jpg",
+   "hero": "img/paul-leroy-robeson-hero-1ee19479.jpg",
+   "focus": 50,
+   "focusY": 30,
+   "gallery": [
+    [
+     "img/paul-leroy-robeson-g1-9e865365.jpg",
+     700,
+     911
+    ],
+    [
+     "img/paul-leroy-robeson-g2-f4f66c3c.jpg",
+     1200,
+     1175
+    ],
+    [
+     "img/paul-leroy-robeson-g3-4b50a522.jpg",
+     1400,
+     965
+    ]
+   ]
+  }
  }
 }
