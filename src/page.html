@@ -184,7 +184,7 @@ main { padding-bottom: 0; }
 .p-head h1 { font: 700 clamp(48px, 6.4vw, 100px)/.9 var(--font-display); letter-spacing: -0.03em; text-transform: lowercase; margin: 0; max-width: 1100px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; font: 700 16px/1 var(--font-display); text-transform: lowercase; color: var(--forest); text-decoration: none; }
 .crumb a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px clamp(32px, 6vw, 96px); padding-block: clamp(40px, 5vw, 72px); }
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px clamp(32px, 6vw, 96px); padding-block: clamp(16px, 1.6vw, 24px) clamp(40px, 5vw, 72px); }
 .project aside { display: grid; gap: 16px; align-content: start; position: sticky; top: 84px; align-self: start; }
 .project aside .poster { display: block; width: 100%; max-width: 320px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; }
 .project aside .watch { width: 100%; max-width: 320px; text-align: center; line-height: 1.2; padding-block: 10px; white-space: normal;
@@ -227,16 +227,21 @@ main { padding-bottom: 0; }
 .updates time { font: 700 14px/18px var(--font-display); letter-spacing: .08em; text-transform: lowercase; color: var(--forest); padding-top: 4px; }
 .updates li > div { display: grid; gap: 4px; }
 .empty { border: 1px solid var(--rule); border-radius: var(--radius-md); padding: 20px; color: var(--muted); font-size: 16px; }
-.stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.stills.one { grid-template-columns: minmax(0, 1fr); }
-.stills button { padding: 0; border: 0; background: var(--pine-deep); cursor: zoom-in; border-radius: var(--radius-md); overflow: hidden; display: block; }
-.stills img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; transition: transform .4s ease; }
+.stills { display: flex; gap: 12px; align-items: flex-start; }
+.stills .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.stills button { padding: 0; border: 0; background: var(--pine-deep); cursor: zoom-in; border-radius: var(--radius-md); overflow: hidden; display: block; width: 100%; }
+.stills img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
 .stills button:hover img { transform: scale(1.03); }
-.stills.three button:first-child { grid-column: 1 / -1; }
-.stills.three button:first-child img { aspect-ratio: 16 / 9; }
-.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .94); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
-.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-md); }
-.lightbox .btn { position: absolute; top: 14px; right: 14px; color: var(--white); }
+.stills button:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .94); display: grid; place-items: center; padding: 56px 64px; cursor: zoom-out; touch-action: pan-y; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-md); cursor: default; }
+.lightbox .btn { position: absolute; color: var(--white); }
+.lightbox .lb-close { top: 14px; right: 14px; }
+.lightbox .lb-prev, .lightbox .lb-next { top: 50%; transform: translateY(-50%); font-size: 28px; }
+.lightbox .lb-prev { left: 10px; } .lightbox .lb-next { right: 10px; }
+.lightbox .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .75); font: 700 14px/1 var(--font-display); letter-spacing: .12em; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next, .lightbox.single .lb-count { display: none; }
+@media (max-width: 700px) { .lightbox { padding: 56px 8px; } .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 4px; transform: none; } }
 /* Laurels and news */
 .laurels { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 26px; padding: 0; list-style: none; }
 .laurel { display: grid; grid-template-columns: 22px auto 22px; align-items: center; gap: 4px; color: var(--forest); }
@@ -290,7 +295,7 @@ main { padding-bottom: 0; }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .stills { grid-template-columns: minmax(0, 1fr); }
+  .stills { flex-direction: column; } .stills .col { display: contents; }
   .wordmark span { display: none; }
   .counter { display: none; }
   .updates li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -629,8 +634,7 @@ function renderProject(idx, tab) {
     const st = p.stills || [];
     const shots = p.gallery ? p.gallery : st.length > 1 ? st.slice(1).concat(st.slice(0, 1)).slice(0, 3) : [];
     const gallery = shots.length
-      ? `<h4>Stills</h4><div class="stills${shots.length === 3 ? " three" : shots.length === 1 ? " one" : ""}">${shots.map(([src], i) =>
-          `<button type="button" data-full="${esc(src)}" aria-label="Enlarge still ${i + 1}"><img src="${esc(src)}" alt="Still from ${esc(p.title)}" loading="lazy"></button>`).join("")}</div>`
+      ? `<h4>Stills</h4><div class="stills">${masonry(shots, p.title)}</div>`
       : "";
     panel = `<div class="prose">${paras(p.summary)}</div>${gallery}
       <h4>Creative team</h4><ul class="team">${p.team.map(([n, r]) => `<li><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join("")}</ul>`;
@@ -762,23 +766,73 @@ app.addEventListener("click", e => {
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
 });
 
-/* Stills lightbox */
+/* Stills: a loose two-column masonry that keeps the Drive file-name order (each still goes to the shorter
+   column). On phones the columns fold into one list, in the same order. */
+function masonry(shots, title) {
+  const cols = shots.length > 1 ? [[], []] : [[]], h = cols.map(() => 0);
+  shots.forEach(([src, w, ht], i) => {
+    const c = h.indexOf(Math.min(...h)), r = w && ht ? ht / w : 2 / 3;
+    h[c] += r;
+    cols[c].push(`<button type="button" style="order:${i}" data-full="${esc(src)}" data-i="${i}" aria-label="Enlarge still ${i + 1} of ${shots.length}"><img src="${esc(src)}"${w && ht ? ` width="${w}" height="${ht}"` : ""} alt="Still ${i + 1} from ${esc(title)}" loading="lazy" decoding="async"></button>`);
+  });
+  return cols.map(c => `<div class="col">${c.join("")}</div>`).join("");
+}
+
+/* Stills lightbox: arrows, arrow keys and swipe page through the stills; Escape, the close button or a click
+   outside the picture closes it, and focus goes back to the still that opened it. */
 const lb = document.createElement("div");
 lb.className = "lightbox"; lb.hidden = true;
-lb.innerHTML = `<img alt=""><button class="btn icon-btn" type="button" aria-label="Close">&times;</button>`;
+lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Still");
+lb.innerHTML = `<img alt=""><button class="btn icon-btn lb-close" type="button" aria-label="Close">&times;</button>`
+  + `<button class="btn icon-btn lb-prev" type="button" aria-label="Previous still">&larr;</button>`
+  + `<button class="btn icon-btn lb-next" type="button" aria-label="Next still">&rarr;</button><div class="lb-count" aria-live="polite"></div>`;
 document.body.appendChild(lb);
-lb.addEventListener("click", () => { lb.hidden = true; });
+const lbImg = lb.querySelector("img");
+let lbList = [], lbAt = 0, lbFrom = null;
+const lbShow = i => {
+  lbAt = (i + lbList.length) % lbList.length;
+  const b = lbList[lbAt];
+  lbImg.src = b.dataset.full; lbImg.alt = b.querySelector("img").alt;
+  lb.querySelector(".lb-count").textContent = `${lbAt + 1} / ${lbList.length}`;
+  // Load the neighbours so paging is instant.
+  [lbAt + 1, lbAt - 1].forEach(j => { const n = lbList[(j + lbList.length) % lbList.length]; if (n) new Image().src = n.dataset.full; });
+};
+const lbClose = () => { if (lb.hidden) return; lb.hidden = true; document.documentElement.style.overflow = ""; if (lbFrom) lbFrom.focus({ preventScroll: true }); };
+lb.addEventListener("click", e => {
+  if (e.target.closest(".lb-prev")) return lbShow(lbAt - 1);
+  if (e.target.closest(".lb-next")) return lbShow(lbAt + 1);
+  if (e.target === lbImg) return;
+  lbClose();
+});
+let lbX = null;
+lb.addEventListener("touchstart", e => { lbX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+lb.addEventListener("touchend", e => {
+  if (lbX === null) return;
+  const dx = e.changedTouches[0].clientX - lbX; lbX = null;
+  if (Math.abs(dx) > 50 && lbList.length > 1) lbShow(lbAt + (dx < 0 ? 1 : -1));
+});
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-full]");
   if (!b) return;
-  lb.querySelector("img").src = b.dataset.full;
-  lb.querySelector("img").alt = b.querySelector("img").alt;
-  lb.hidden = false;
+  const box = b.closest(".stills");
+  lbList = box ? [...box.querySelectorAll("[data-full]")].sort((x, y) => x.dataset.i - y.dataset.i) : [b];
+  lbFrom = b;
+  lb.classList.toggle("single", lbList.length < 2);
+  lbShow(Math.max(0, lbList.indexOf(b)));
+  lb.hidden = false; document.documentElement.style.overflow = "hidden";
+  lb.querySelector(".lb-close").focus({ preventScroll: true });
 });
 
 /* Arrow keys page through the deck */
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !lb.hidden) { lb.hidden = true; return; }
+  if (!lb.hidden) {
+    if (e.key === "Escape") lbClose();
+    else if (e.key === "ArrowRight") lbShow(lbAt + 1);
+    else if (e.key === "ArrowLeft") lbShow(lbAt - 1);
+    else if (e.key === "Tab") { const f = [...lb.querySelectorAll("button")].filter(x => x.offsetParent); const k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    return;
+  }
   if (e.key === "Escape" && !panelEl.hidden) return toggleIndex(false);
   if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "ArrowRight" && !nextBtn.hasAttribute("aria-disabled")) location.hash = nextBtn.getAttribute("href");
@@ -838,7 +892,7 @@ showPdfButtons();
   showPdfButtons();
 })();
 
-window.addEventListener("hashchange", () => { route(); showPdfButtons(); });
+window.addEventListener("hashchange", () => { lbClose(); route(); showPdfButtons(); });
 route();
 showPdfButtons();
 </script>
