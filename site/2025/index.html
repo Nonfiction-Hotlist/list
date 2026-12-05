@@ -405,6 +405,7 @@ window.nfhTrack = function (path, title, event) {
    ============================================================ */
 const SITE = {
   "year": "2025",
+  "moved": {},
   "PER_PAGE": 4,
   "intro": "23 ambitious nonfiction projects with extraordinary creative potential, each looking for the support to move forward.",
   "footer": {
@@ -753,7 +754,9 @@ function countView(path, title) {
 
 function route() {
   const raw = (location.hash || "#cover").slice(1);
-  const [key, tab = ""] = raw.split(".");
+  const [key0, tab = ""] = raw.split(".");
+  const key = (SITE.moved || {})[key0] || key0;
+  if (key !== key0) { history.replaceState(null, "", "#" + key + (tab ? "." + tab : "")); }
   const projIdx = PROJECTS.findIndex(p => p.slug === key);
   if (projIdx > -1) {
     app.innerHTML = renderProject(projIdx, ["help", "links"].includes(tab) ? tab : "");

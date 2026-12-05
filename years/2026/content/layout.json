@@ -36,20 +36,35 @@
    ]
   },
   "untitled-paul-robeson": {
-   "key": "img/untitled-paul-robeson-key.jpg",
-   "hero": "img/untitled-paul-robeson-hero-1d3e3b97.jpg",
+   "key": "img/untitled-paul-robeson-key-f6c9e9e4.jpg",
+   "hero": "img/untitled-paul-robeson-hero-1ee19479.jpg",
    "focus": 50,
-   "focusY": 50,
+   "focusY": 30,
    "gallery": [
     [
-     "img/untitled-paul-robeson-g1.jpg",
+     "img/untitled-paul-robeson-g1-bd503654.jpg",
      960,
      640
     ],
     [
-     "img/untitled-paul-robeson-g2.jpg",
+     "img/untitled-paul-robeson-g2-bd742418.jpg",
      960,
      640
+    ],
+    [
+     "img/untitled-paul-robeson-g3-9e865365.jpg",
+     700,
+     911
+    ],
+    [
+     "img/untitled-paul-robeson-g4-f4f66c3c.jpg",
+     1200,
+     1175
+    ],
+    [
+     "img/untitled-paul-robeson-g5-4b50a522.jpg",
+     1400,
+     965
     ]
    ]
   },
