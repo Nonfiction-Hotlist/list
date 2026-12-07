@@ -492,7 +492,11 @@
         ],
         [
           "Instagram",
-          "https://www.instagram.com/substrate_media"
+          "https://www.instagram.com/substrate_world"
+        ],
+        [
+          "Website",
+          "https://www.shiitake.cargo.site"
         ]
       ],
       "onRequest": "Deck on request",
