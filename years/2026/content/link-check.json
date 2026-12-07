@@ -1,7 +1,20 @@
 {
-  "checkedAt": "2026-12-06T18:51:45.449Z",
-  "total": 73,
-  "broken": [],
+  "checkedAt": "2026-12-07T23:55:14.999Z",
+  "total": 74,
+  "broken": [
+    {
+      "url": "https://www.shiitake.cargo.site",
+      "status": null,
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID",
+      "where": [
+        {
+          "slug": "shiitake",
+          "title": "Shiitake",
+          "field": "Links: Website"
+        }
+      ]
+    }
+  ],
   "unchecked": [
     "https://chautauquabookstore.com/2023-chautauqua-prize-shortlist",
     "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
