@@ -1,7 +1,19 @@
 {
-  "checkedAt": "2026-12-07T23:55:14.999Z",
+  "checkedAt": "2026-12-08T22:05:09.640Z",
   "total": 74,
   "broken": [
+    {
+      "url": "https://loveandjusticemovie.com/",
+      "status": null,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "where": [
+        {
+          "slug": "love-and-justice",
+          "title": "Love & Justice",
+          "field": "Links: Website"
+        }
+      ]
+    },
     {
       "url": "https://www.shiitake.cargo.site",
       "status": null,
@@ -20,6 +32,19 @@
     "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
     "https://www.facebook.com/zaentzfund/posts/a-banner-year-2026-in-baltimore-an-ambitious-nonprofit-newsroom-is-either-the-fu/1390798773206665/",
     "https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/",
+    "https://www.instagram.com/Thedeadzonefilm/",
+    "https://www.instagram.com/captainsdontcry/",
+    "https://www.instagram.com/jisforjihad/",
+    "https://www.instagram.com/kamnopfilm",
+    "https://www.instagram.com/lot1films/",
+    "https://www.instagram.com/meanttobemaddie/",
+    "https://www.instagram.com/ourhomeisnotofthisworld/",
+    "https://www.instagram.com/powerdocumentary/",
+    "https://www.instagram.com/practical.effects/",
+    "https://www.instagram.com/skithewongwaymovie/",
+    "https://www.instagram.com/substrate_world",
+    "https://www.instagram.com/theprisonoutside/",
+    "https://www.instagram.com/whogoesfascist?jplx=aTE0dHp0b2Fwbnhx&utm_source=qr",
     "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way",
     "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way/updates"
   ]
