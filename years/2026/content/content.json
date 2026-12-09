@@ -862,7 +862,8 @@
         {
           "event": "Concordia Fellowship",
           "year": 2023,
-          "note": "Feature Development"
+          "note": "Feature Development",
+          "source": "https://concordia.studio/the-concordia-fellowship/"
         }
       ],
       "updates": [],
