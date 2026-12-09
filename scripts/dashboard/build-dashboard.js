@@ -33,7 +33,7 @@ const CHECKS = [
   ["Title", (p) => p.title], ["Format", (p) => p.format], ["Status", (p) => p.status],
   ["Logline", (p) => p.logline], ["Summary", (p) => p.summary], ["Contact email", (p) => p.contact],
   ["Team", (p) => p.team.length], ["How to help", (p) => p.help.length],   // Links are optional: some projects have no public site yet
-  ["Key art", (p, l) => l.key], ["Banner", (p, l) => l.hero], ["Two or more stills", (p, l) => (l.stills || []).length >= 2]
+  ["Key art", (p, l) => l.key], ["Banner", (p, l) => l.hero], ["Two or more stills", (p, l) => (l.gallery || l.stills || []).length >= 2]
 ];
 
 /* ---------- recent changes, from the history of content.json ---------- */
