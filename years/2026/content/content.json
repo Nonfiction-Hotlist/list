@@ -855,15 +855,19 @@
         "Sponsors offering financial or in-kind support to help Paul compete internationally. Separate from the film's financing.",
         "Introductions to festival programmers at Sundance, IDFA, TIFF, Berlinale, SXSW, Venice, Tribeca, and DOC NYC."
       ],
-      "links": [],
+      "links": [
+        [
+          "Cinque Northern, Director",
+          "https://www.cinquenorthern.com"
+        ]
+      ],
       "onRequest": "Deck and Sizzle Available upon request",
       "contact": "cinquenorthern@gmail.com",
       "laurels": [
         {
           "event": "Concordia Fellowship",
           "year": 2023,
-          "note": "Feature Development",
-          "source": "https://concordia.studio/the-concordia-fellowship/"
+          "note": "Feature Development"
         }
       ],
       "updates": [],
