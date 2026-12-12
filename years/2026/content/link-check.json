@@ -1,7 +1,19 @@
 {
-  "checkedAt": "2026-12-11T03:42:44.053Z",
+  "checkedAt": "2026-12-12T03:30:38.506Z",
   "total": 75,
   "broken": [
+    {
+      "url": "https://loveandjusticemovie.com/",
+      "status": null,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "where": [
+        {
+          "slug": "love-and-justice",
+          "title": "Love & Justice",
+          "field": "Links: Website"
+        }
+      ]
+    },
     {
       "url": "https://www.shiitake.cargo.site",
       "status": null,
