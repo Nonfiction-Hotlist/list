@@ -1,6 +1,6 @@
 # Notes for working in this repo
 
-list.nonfictionhotlist.com, the yearly Nonfiction Hotlist lists. GitHub: Nonfiction-Hotlist/list (remote `org`), served from the `gh-pages` branch. The main website is a separate repo (~/projects/website, Nonfiction-Hotlist/website) with its own CLAUDE.md. OPERATIONS.md covers the Drive kits in more depth.
+list.nonfictionhotlist.com, the yearly Nonfiction Hotlist lists. GitHub: Nonfiction-Hotlist/list (remote `org`), served from the `gh-pages` branch. The main website is a separate repo (~/projects/website, Nonfiction-Hotlist/website) with its own CLAUDE.md. OPERATIONS.md covers the Drive kits in more depth. Current status and open items for both sites: the handoff section at the end of ~/projects/website/CLAUDE.md.
 
 ## Working with Matthew (creative director)
 - Copy: understated and direct. No em dashes. Offer options rather than a single answer, with a recommendation.
