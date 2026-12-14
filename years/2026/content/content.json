@@ -1458,7 +1458,14 @@
           "source": "https://www.facebook.com/zaentzfund/posts/a-banner-year-2026-in-baltimore-an-ambitious-nonprofit-newsroom-is-either-the-fu/1390798773206665/"
         }
       ],
-      "updates": [],
+      "updates": [
+        {
+          "date": "Dec 12, 2026",
+          "text": "New Documentary Goes Inside The Baltimore Banner",
+          "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
+          "source": "DCRTV"
+        }
+      ],
       "watch": "https://vimeo.com/1213789404?fl=ip&fe=ec&share=copy",
       "watchLabel": "Watch the Trailer"
     },
