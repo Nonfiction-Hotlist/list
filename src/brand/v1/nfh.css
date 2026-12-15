@@ -215,7 +215,8 @@ html { scroll-behavior: smooth; }
 .nfh-year { position: absolute; font: 700 clamp(240px, 38vw, 560px)/.8 var(--font-display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px var(--year-stroke, var(--green)); pointer-events: none; user-select: none; }
 .nfh-year--2025 { --year-stroke: var(--white); }
 /* The edition mark: the edition over NFH ("2nd" / "NFH"), two lines, a size down from a one-line year. */
-.nfh-year--mark { font-size: clamp(170px, 26vw, 400px); text-align: right; text-transform: uppercase; } /* capitals: 2ND over NFH */
+.nfh-year--mark { font-size: clamp(170px, 26vw, 400px); text-align: right; text-transform: uppercase; /* capitals: 2ND over NFH */
+  color: var(--black); -webkit-text-stroke-width: 4px; paint-order: stroke fill; } /* outside edge only: a black fill painted over a doubled stroke hides the lines where League Spartan's letter shapes overlap */
 .nfh-year--mark > span { display: block; }
 
 /* ---------- rotating badge (the homepage's one spark element) ---------- */

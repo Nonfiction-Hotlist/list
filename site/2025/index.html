@@ -111,6 +111,7 @@ main { padding-bottom: 0; }
   color: transparent; -webkit-text-stroke: 2px var(--year-stroke, var(--green)); pointer-events: none; user-select: none; }
 .cover-year.y2025 { --year-stroke: var(--white); }   /* 2025 white, later years green; the mark sits up top on every edition */
 .cover-year span { display: block; }                 /* the edition mark: "2nd" over "NFH" */
+.cover-year { color: var(--black); -webkit-text-stroke-width: 4px; paint-order: stroke fill; } /* outside edge only: a black fill painted over a doubled stroke hides the lines where League Spartan's letter shapes overlap */
 .cover-in { position: relative; display: flex; flex-direction: column; gap: 28px; padding-block: clamp(72px, 9vw, 128px) clamp(64px, 7vw, 104px); }
 .cover h1 { font: 700 clamp(60px, 9vw, 140px)/.88 var(--font-display); letter-spacing: -0.035em; text-transform: lowercase; margin: 0; max-width: 1000px; }
 .cover-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; flex-wrap: wrap; }
