@@ -172,7 +172,7 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
 
 <script>
 (() => {
-  const CFG = {"year":"2025","api":"https://script.google.com/macros/s/AKfycbyEFCuSGsF61kow-aSA7wkRT9jkJ1ErrubPYVw0lB2sMUpkRnqAFq2cgd0ra38y9VFi/exec","site":"https://list.nonfictionhotlist.com/2025"};
+  const CFG = {"year":"2025","api":"https://script.google.com/macros/s/AKfycbyEFCuSGsF61kow-aSA7wkRT9jkJ1ErrubPYVw0lB2sMUpkRnqAFq2cgd0ra38y9VFi/exec","site":"https://list.nonfictionhotlist.com/1st"};
   const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
