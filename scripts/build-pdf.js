@@ -186,6 +186,7 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 .cover { color:var(--white); }
 .front { background:var(--black); }
 .front .yr { position:absolute; right:-0.25in; top:-0.4in; text-align:right; text-transform:uppercase; font:700 210pt/0.8 "Spartan",sans-serif; letter-spacing:-.05em; color:transparent; -webkit-text-stroke:1.6pt var(--green); }
+.front .yr { color:var(--black); -webkit-text-stroke-width:3.2pt; paint-order:stroke fill; } /* outside edge only: a black fill painted over a doubled stroke hides the lines where League Spartan's letter shapes overlap */
 .front .yr span { display:block; }   /* the edition mark: "2nd" over "NFH" */
 .front .yr.w { -webkit-text-stroke-color:var(--white); }
 .front-in { position:absolute; left:0.7in; right:0.7in; bottom:0.9in; }
