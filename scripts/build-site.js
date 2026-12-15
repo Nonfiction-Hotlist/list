@@ -19,14 +19,14 @@ const bodyPart = src.slice(cut).trim();
 // The website's top bar and footer (src/brand/, copied in by scripts/fetch-brand.js) go around the list, and
 // the brand kit's styles and menu script load from the site's own copy (/brand/v1/, written by build-root.js),
 // so the list reads as part of nonfictionhotlist.com with the same menu. The list's own bar then names the
-// list ("2025 hotlist"). The kit hosts the fonts, so the Google Fonts links (kept for the Claude artifact
+// list ("1st hotlist"). The kit hosts the fonts, so the Google Fonts links (kept for the Claude artifact
 // version, years/<year>/page.html) are dropped here.
 const BRAND = path.join(Y.REPO, "src", "brand");
 const has = f => fs.existsSync(path.join(BRAND, f));
 const siteHeader = has("bar.html") && has("v1/nfh.css") ? fs.readFileSync(path.join(BRAND, "bar.html"), "utf8") : "";
 const siteFooter = siteHeader && has("footer.html") ? fs.readFileSync(path.join(BRAND, "footer.html"), "utf8") : "";
 const listBody = siteHeader
-  ? bodyPart.replace(/<a class="wordmark" href="#cover">[\s\S]*?<\/a>/, `<a class="wordmark" href="#cover">${Y.Y} hotlist</a>`)
+  ? bodyPart.replace(/<a class="wordmark" href="#cover">[\s\S]*?<\/a>/, `<a class="wordmark" href="#cover">${Y.ORD} hotlist</a>`)
   : bodyPart;
 const brandHead = siteHeader ? `<link rel="preload" href="/brand/v1/fonts/LeagueSpartan-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/v1/fonts/RobotoSerif-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,8 +35,8 @@ const brandHead = siteHeader ? `<link rel="preload" href="/brand/v1/fonts/League
 
 const title = (headPart.match(/<title>([^<]*)<\/title>/) || [, "Nonfiction Hotlist"])[1];
 const description = count
-  ? `The ${Y.Y} Nonfiction Hotlist: ${count} exceptional unproduced nonfiction projects, what each needs, and how to help.`
-  : `The ${Y.Y} Nonfiction Hotlist.`;
+  ? `The ${Y.ORD} Nonfiction Hotlist: ${count} exceptional unproduced nonfiction projects, what each needs, and how to help.`
+  : `The ${Y.ORD} Nonfiction Hotlist.`;
 
 // Visit counting (GoatCounter and Google Analytics) for the website only (the Claude version has no window.nfhTrack, so it counts nothing).
 // GoatCounter: no cookies, no personal data. Automatic counting is off because the site routes with the

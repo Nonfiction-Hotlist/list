@@ -224,13 +224,13 @@ function ago(iso) {
 const when = iso => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
 /* Header and tiles */
-document.getElementById("yr").textContent = D.year;
-document.title = `${D.year} · Team dashboard · Nonfiction Hotlist`;
+document.getElementById("yr").textContent = D.ordinal || D.year;
+document.title = `${D.ordinal || D.year} Hotlist · Team dashboard · Nonfiction Hotlist`;
 document.getElementById("years").innerHTML = D.years.map(y =>
-  `<a href="${esc(y.url)}"${y.year === D.year ? ' aria-current="page"' : ""}>${esc(y.year)}<small>${y.status === "live" ? "live" : "draft"}</small></a>`).join("");
+  `<a href="${esc(y.url)}"${y.year === D.year ? ' aria-current="page"' : ""}>${esc(y.ordinal || y.year)}<small>${y.status === "live" ? "live" : "draft"}</small></a>`).join("");
 if (D.status !== "live") {
   const n = document.getElementById("draftNote");
-  n.firstElementChild.textContent = `${D.year} is a draft: the team can see its site, but it isn't linked from the front door or listed in search, and visits aren't counted.`;
+  n.firstElementChild.textContent = `The ${D.ordinal || D.year} Hotlist is a draft: the team can see its site, but it isn't linked from the front door or listed in search, and visits aren't counted.`;
   n.hidden = false;
 }
 // /dashboard/ opens the year viewed last.

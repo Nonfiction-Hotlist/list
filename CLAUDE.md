@@ -13,6 +13,7 @@ list.nonfictionhotlist.com, the yearly Nonfiction Hotlist lists. GitHub: Nonfict
 - Don't get around bot protection on outside sites.
 
 ## How the site works
+- Editions are named by ordinal, not year (since 2026-12-14): 2025 is "the 1st nonfiction hotlist", 2026 "the 2nd". `ordinal` in years.json drives the cover headline, the outlined mark ("2ND" over "NFH", capitals), titles, PDF and dashboards; /2nd/ and /1st/ forward to the year folders. Addresses keep the year.
 - One site, one folder per year. `years.json` lists the years (live or draft). Every script works on one year, chosen with `NFH_YEAR=<year>` (default: `latest`); `node scripts/each-year.js <npm script>` runs one for every year.
 - Text and images come from each year's Google Drive kit ("NFH <year>" folder in "Nonfiction Hotlist CD", owned by matthew@nonfictionhotlist.com). A Copysheet per project, a Media folder per project (Key, Hero, Poster, Gallery), and a site manifest sheet (Files and Images tabs). `npm run pull` mirrors it into `years/<year>/content/`. Fix text and images in Drive, not in content.json or layout.json, or the next sync overwrites it. Hand edits to `years/` or `site/` don't stick.
 - `src/page.html` is the page shared by all years (CSS, markup, scripts). `years/<year>/page.html` and `site/<year>/index.html` are generated; never hand-edit them.

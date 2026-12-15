@@ -37,9 +37,10 @@ const img = p => `file://${path.join(ROOT, p)}`;
 const PER = SITE.PER_PAGE;
 const PAGES = Math.ceil(PROJECTS.length / PER);
 const Y = SITE.year;
+const O = SITE.ordinal || Y;   // the edition's name, "2nd"
 
 function folio(label, n) {
-  return `<div class="folio"><span>the ${Y} nonfiction hotlist.</span><span>${label ? esc(label) + " · " : ""}${pad(n)}</span></div>`;
+  return `<div class="folio"><span>the ${O} nonfiction hotlist.</span><span>${label ? esc(label) + " · " : ""}${pad(n)}</span></div>`;
 }
 let pageNo = 0;
 const next = () => ++pageNo;
@@ -49,9 +50,9 @@ const sheets = [];
 // Cover
 next();
 sheets.push(`<section class="sheet cover front">
-  <div class="yr${String(Y) === "2025" ? " w" : ""}">${Y}</div>
+  <div class="yr${String(Y) === "2025" ? " w" : ""}"><span>${O}</span><span>NFH</span></div>
   <div class="front-in">
-    <h1 class="wm">the ${Y}<br>nonfiction<br>hotlist.</h1>
+    <h1 class="wm">the ${O}<br>nonfiction<br>hotlist.</h1>
     <p class="cover-lede">${esc(SITE.intro)}</p>
   </div>
 </section>`);
@@ -148,7 +149,7 @@ PROJECTS.forEach((p, i) => {
         </div>
       </div>
     </div>
-    <div class="folio"><span><a href="#p${Math.floor(i / PER) + 1}">the ${Y} nonfiction hotlist.</a></span><span>${pad(next())}</span></div>
+    <div class="folio"><span><a href="#p${Math.floor(i / PER) + 1}">the ${O} nonfiction hotlist.</a></span><span>${pad(next())}</span></div>
   </section>`);
 });
 
@@ -181,10 +182,11 @@ a { color:inherit; text-decoration:none; }
 h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transform:lowercase; margin-bottom:0.3in; }
 .lbl { font:700 7.5pt/1.3 "Spartan",sans-serif; letter-spacing:.12em; text-transform:lowercase; color:var(--forest); padding-top:.2em; }
 
-/* Front cover: black, outlined year up top (white for 2025, green after), edition label, big lowercase title */
+/* Front cover: black, the outlined edition mark ("2nd" over "NFH") up top (white for 2025, green after), edition label, big lowercase title */
 .cover { color:var(--white); }
 .front { background:var(--black); }
-.front .yr { position:absolute; right:-0.25in; top:-0.45in; font:700 300pt/0.8 "Spartan",sans-serif; letter-spacing:-.05em; color:transparent; -webkit-text-stroke:1.6pt var(--green); }
+.front .yr { position:absolute; right:-0.25in; top:-0.4in; text-align:right; text-transform:uppercase; font:700 210pt/0.8 "Spartan",sans-serif; letter-spacing:-.05em; color:transparent; -webkit-text-stroke:1.6pt var(--green); }
+.front .yr span { display:block; }   /* the edition mark: "2nd" over "NFH" */
 .front .yr.w { -webkit-text-stroke-color:var(--white); }
 .front-in { position:absolute; left:0.7in; right:0.7in; bottom:0.9in; }
 .front .lbl { color:var(--green-label); margin-bottom:0.18in; }

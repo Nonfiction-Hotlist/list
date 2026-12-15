@@ -1,6 +1,7 @@
 // Writes the files at the top of the website, outside any year:
 //   site/index.html   sends visitors to the latest live year (keeping any #page in the link)
 //   site/404.html     sends an unknown address to its year, or to the latest year
+//   site/<ordinal>/   /2nd/ forwards to /2026/ (keeping any #page), one per year with an 'ordinal' in years.json
 //   site/dashboard/   sends the team to the dashboard for the year they viewed last, or the latest year
 //   site/CNAME        the custom domain, from years.json
 //   site/favicon.svg  the nfh. icon (and site/favicon.ico, its 32px PNG)
@@ -14,6 +15,7 @@ const SITE = path.join(Y.REPO, "site");
 const latest = Y.config.latest;
 const years = Object.keys(Y.config.years);
 const live = years.filter(y => Y.config.years[y].status === "live");
+const ord = y => Y.config.years[y].ordinal || y;
 
 const shell = (title, script, body) => `<!doctype html>
 <html lang="en">
@@ -28,15 +30,25 @@ const shell = (title, script, body) => `<!doctype html>
 <body><div>${body}</div></body>
 </html>
 `;
-const list = live.slice().reverse().map(y => `<p><a href="/${y}/">The ${y} Nonfiction Hotlist</a></p>`).join("");
+const list = live.slice().reverse().map(y => `<p><a href="/${y}/">The ${ord(y)} Nonfiction Hotlist</a></p>`).join("");
 
 fs.writeFileSync(path.join(SITE, "index.html"), shell("nonfiction hotlist.",
   `location.replace("/${latest}/" + location.hash);`,
   list));
 
 fs.writeFileSync(path.join(SITE, "404.html"), shell("nonfiction hotlist.",
-  `var y = (location.pathname.match(/^\\/(${years.join("|")})(\\/|$)/) || [])[1]; location.replace("/" + (y || "${latest}") + "/");`,
+  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [ord(y), y])))}; var y = (location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/|$)/) || [])[1]; location.replace("/" + (O[y] || y || "${latest}") + "/");`,
   `<p>Page not found.</p>${list}`));
+
+// Edition addresses: /2nd/ (and /2nd/anything) forwards to /2026/, keeping the #page.
+for (const y of years) {
+  const o = Y.config.years[y].ordinal;
+  if (!o || o === y) continue;
+  fs.mkdirSync(path.join(SITE, o), { recursive: true });
+  fs.writeFileSync(path.join(SITE, o, "index.html"), shell(`The ${o} Nonfiction Hotlist`,
+    `location.replace("/${y}/" + location.hash);`,
+    `<p><a href="/${y}/">The ${o} Nonfiction Hotlist</a></p>`).replace("<title>", `<meta name="robots" content="noindex">\n<link rel="canonical" href="/${y}/">\n<title>`));
+}
 
 const KIT = path.join(Y.REPO, "src", "brand", "v1");
 if (fs.existsSync(KIT)) {
