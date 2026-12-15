@@ -5,7 +5,7 @@
 //                           Drive file IDs (drive.json), sync problems, link check
 //   years/<year>/page.html  the year's page, generated from src/page.html plus the year's data
 //                           (also what gets published as a Claude artifact)
-//   site/<year>/            what the website serves at https://<domain>/<year>/
+//   site/<ordinal>/         what the website serves at https://<domain>/<ordinal>/ (/2nd/); /<year>/ forwards there
 const fs = require("fs");
 const path = require("path");
 
@@ -22,7 +22,8 @@ const ORD = info.ordinal || Y;
 
 const YEAR_DIR = path.join(REPO, "years", Y);
 const CONTENT_DIR = path.join(YEAR_DIR, "content");
-const OUT = path.join(REPO, "site", Y);
+// Each list is served at its edition's address (/2nd/); /<year>/ forwards there (build-root.js).
+const OUT = path.join(REPO, "site", ORD);
 const ORIGIN = `https://${config.domain}`;
 
 // Visit counting: page paths get the year's prefix ("/2026/manhood"); 2025 keeps its original paths.
@@ -31,7 +32,7 @@ const pdfEvent = info.trackPrefix ? `pdf-download-${Y}` : "pdf-download";
 
 module.exports = {
   REPO, config, Y, ORD, info, YEAR_DIR, CONTENT_DIR, OUT, ORIGIN,
-  SITE_URL: `${ORIGIN}/${Y}`,
+  SITE_URL: `${ORIGIN}/${ORD}`,
   REPO_URL: `https://github.com/${config.repo}`,
   RAW: `https://raw.githubusercontent.com/${config.repo}/main`,
   PAGE: path.join(YEAR_DIR, "page.html"),

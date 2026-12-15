@@ -5,7 +5,7 @@
 | Address | What | Built from | Edited in Drive (Nonfiction Hotlist CD) |
 |---|---|---|---|
 | nonfictionhotlist.com | The website | Nonfiction-Hotlist/website | NFH Website |
-| list.nonfictionhotlist.com/2025, /2026 | The Hotlist, one list per year | Nonfiction-Hotlist/list | NFH 2025, NFH 2026 |
+| list.nonfictionhotlist.com/1st, /2nd | The Hotlist, one list per edition (/2025 and /2026 forward there) | Nonfiction-Hotlist/list | NFH 2025, NFH 2026 |
 | nfh2025.rdgnbl.com | Forwards every old link to the same page on the list site | matthewsmaglik/nonfictionhotlist (frozen) | |
 
 Team dashboards (unlisted): list.nonfictionhotlist.com/dashboard/ (one year at a time) and nonfictionhotlist.com/dashboard/.

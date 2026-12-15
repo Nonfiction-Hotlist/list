@@ -23,7 +23,7 @@ const KIT = {
   folderName: `NFH ${Y.Y}`,
   contentUrl: `${RAW}/${rel(Y.file("content.json"))}`,
   layoutUrl: `${RAW}/${rel(Y.file("layout.json"))}`,
-  siteBase: `${RAW}/site/${Y.Y}/`,
+  siteBase: `${RAW}/site/${Y.ORD}/`,
   siteUrl: Y.SITE_URL,
   repoUrl: Y.REPO_URL,
   spec

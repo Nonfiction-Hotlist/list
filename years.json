@@ -1,5 +1,5 @@
 {
-  "_about": "Every Hotlist year the site publishes. 'editor' is the year's kit as an Apps Script web app, which the project editor (/<year>/edit/) talks to. A 'draft' year is built at /<year> but hidden from search and not linked from the front door until it goes 'live'. 'latest' is where the front door sends visitors. trackPrefix keeps 2025's visit counts on their original paths. 'ordinal' is the edition's name on the page ('the 2nd nonfiction hotlist', the outlined '2nd / NFH'); /<ordinal>/ forwards to /<year>/.",
+  "_about": "Every Hotlist year the site publishes. 'editor' is the year's kit as an Apps Script web app, which the project editor (/<ordinal>/edit/) talks to. A 'draft' year is built at /<ordinal> (/2nd) but hidden from search and not linked from the front door until it goes 'live'. 'latest' is where the front door sends visitors. trackPrefix keeps 2025's visit counts on their original paths. 'ordinal' is the edition's name on the page ('the 2nd nonfiction hotlist', the outlined '2nd / NFH'); /<ordinal>/ forwards to /<year>/.",
   "domain": "list.nonfictionhotlist.com",
   "repo": "Nonfiction-Hotlist/list",
   "goatcounter": "https://nonfictionhotlist.goatcounter.com",

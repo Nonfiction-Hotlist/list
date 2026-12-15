@@ -21,5 +21,5 @@ const Y = require("./year");
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: path.join(Y.OUT, "og.jpg"), type: "jpeg", quality: 82 });
   await b.close();
-  console.log(`wrote site/${Y.Y}/og.jpg`);
+  console.log(`wrote site/${Y.ORD}/og.jpg`);
 })();

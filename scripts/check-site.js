@@ -28,7 +28,7 @@ function serve() {
 (async () => {
   let base = process.argv[2], srv;
   if (!base) { srv = await serve(); base = `http://localhost:${srv.address().port}`; }
-  base = base.replace(/\/$/, "") + "/" + Y.Y;
+  base = base.replace(/\/$/, "") + "/" + Y.ORD;
   const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
     ...(process.env.CHECK_OFFLINE ? { args: ["--no-proxy-server"] } : {}) });
   const problems = [];

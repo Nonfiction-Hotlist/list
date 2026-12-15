@@ -173,7 +173,7 @@ function sampleStats() {
     generatedAt: new Date().toISOString(), year: content.year, ordinal: Y.ORD, siteUrl: SITE_URL, repoUrl: REPO_URL, gc: GC,
     status: Y.info.status,
     // Every year's dashboard, for the year switch (newest first). Relative, so it works on any address.
-    years: Object.keys(Y.config.years).sort().reverse().map(y => ({ year: y, ordinal: Y.config.years[y].ordinal || y, status: Y.config.years[y].status, url: `../../${y}/dashboard/` })),
+    years: Object.keys(Y.config.years).sort().reverse().map(y => ({ year: y, ordinal: Y.config.years[y].ordinal || y, status: Y.config.years[y].status, url: `../../${Y.config.years[y].ordinal || y}/dashboard/` })),
     publishUrl: `${REPO_URL}/actions/workflows/publish.yml`,
     front: [
       { label: "Cover", url: drive.front.cover && docUrl(drive.front.cover) },
@@ -193,7 +193,7 @@ function sampleStats() {
 
   const tpl = fs.readFileSync(path.join(__dirname, "dashboard.html"), "utf8");
   const html = tpl.replace("/*__DATA__*/null", JSON.stringify(data).replace(/</g, "\\u003c"));
-  const outDir = process.env.DASHBOARD_OUT ? path.join(REPO, process.env.DASHBOARD_OUT, Y.Y, "dashboard") : path.join(Y.OUT, "dashboard");
+  const outDir = process.env.DASHBOARD_OUT ? path.join(REPO, process.env.DASHBOARD_OUT, Y.ORD, "dashboard") : path.join(Y.OUT, "dashboard");
   fs.mkdirSync(outDir, { recursive: true });
   // Encrypted behind the team password when DASHBOARD_PASSWORD is set (the Publish workflow).
   fs.writeFileSync(path.join(outDir, "index.html"), require("../lock").lockPage(html, `${Y.ORD} hotlist dashboard`));

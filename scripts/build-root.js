@@ -1,8 +1,9 @@
 // Writes the files at the top of the website, outside any year:
-//   site/index.html   sends visitors to the latest live year (keeping any #page in the link)
-//   site/404.html     sends an unknown address to its year, or to the latest year
-//   site/<ordinal>/   /2nd/ forwards to /2026/ (keeping any #page), one per year with an 'ordinal' in years.json
-//   site/dashboard/   sends the team to the dashboard for the year they viewed last, or the latest year
+// Each list lives at its edition's address (/2nd/, built by build-site.js into site/<ordinal>/).
+//   site/index.html   sends visitors to the latest live list (keeping any #page in the link)
+//   site/404.html     sends an unknown address to its list, or to the latest list; /2026/anything goes to /2nd/anything
+//   site/<year>/      the old year addresses forward to the edition's (/2026/ to /2nd/, also /edit/ and /dashboard/), keeping any #page
+//   site/dashboard/   sends the team to the dashboard for the list they viewed last, or the latest list
 //   site/CNAME        the custom domain, from years.json
 //   site/favicon.svg  the nfh. icon (and site/favicon.ico, its 32px PNG)
 //   site/brand/v1/    the brand kit (styles, fonts, logos, menu script), copied from src/brand/ (scripts/fetch-brand.js)
@@ -30,24 +31,28 @@ const shell = (title, script, body) => `<!doctype html>
 <body><div>${body}</div></body>
 </html>
 `;
-const list = live.slice().reverse().map(y => `<p><a href="/${y}/">The ${ord(y)} Nonfiction Hotlist</a></p>`).join("");
+const list = live.slice().reverse().map(y => `<p><a href="/${ord(y)}/">The ${ord(y)} Nonfiction Hotlist</a></p>`).join("");
 
 fs.writeFileSync(path.join(SITE, "index.html"), shell("nonfiction hotlist.",
-  `location.replace("/${latest}/" + location.hash);`,
+  `location.replace("/${ord(latest)}/" + location.hash);`,
   list));
 
 fs.writeFileSync(path.join(SITE, "404.html"), shell("nonfiction hotlist.",
-  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [ord(y), y])))}; var y = (location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/|$)/) || [])[1]; location.replace("/" + (O[y] || y || "${latest}") + "/");`,
+  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var m = location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/.*)?$/); location.replace(m ? "/" + (O[m[1]] || m[1]) + (O[m[1]] && m[2] ? m[2] : "/") + location.hash : "/${ord(latest)}/");`,
   `<p>Page not found.</p>${list}`));
 
-// Edition addresses: /2nd/ (and /2nd/anything) forwards to /2026/, keeping the #page.
+// Old year addresses: /2026/, /2026/edit/ and /2026/dashboard/ forward to /2nd/..., keeping the #page.
+// Other old links (a PDF, an image) reach 404.html, which forwards them the same way.
 for (const y of years) {
-  const o = Y.config.years[y].ordinal;
-  if (!o || o === y) continue;
-  fs.mkdirSync(path.join(SITE, o), { recursive: true });
-  fs.writeFileSync(path.join(SITE, o, "index.html"), shell(`The ${o} Nonfiction Hotlist`,
-    `location.replace("/${y}/" + location.hash);`,
-    `<p><a href="/${y}/">The ${o} Nonfiction Hotlist</a></p>`).replace("<title>", `<meta name="robots" content="noindex">\n<link rel="canonical" href="/${y}/">\n<title>`));
+  const o = ord(y);
+  if (o === y) continue;
+  for (const sub of ["", "edit/", "dashboard/"]) {
+    fs.rmSync(path.join(SITE, y, sub, "index.html"), { force: true });
+    fs.mkdirSync(path.join(SITE, y, sub), { recursive: true });
+    fs.writeFileSync(path.join(SITE, y, sub, "index.html"), shell(`The ${o} Nonfiction Hotlist`,
+      `location.replace("/${o}/${sub}" + location.hash);`,
+      `<p><a href="/${o}/${sub}">The ${o} Nonfiction Hotlist</a></p>`).replace("<title>", `<meta name="robots" content="noindex">\n<link rel="canonical" href="https://${Y.config.domain}/${o}/${sub}">\n<title>`));
+  }
 }
 
 const KIT = path.join(Y.REPO, "src", "brand", "v1");
@@ -58,9 +63,9 @@ if (fs.existsSync(KIT)) {
 
 fs.mkdirSync(path.join(SITE, "dashboard"), { recursive: true });
 fs.writeFileSync(path.join(SITE, "dashboard", "index.html"), shell("Team dashboard",
-  `var y; try { y = localStorage.getItem("nfhDashYear"); } catch (e) {} if (!/^(${years.join("|")})$/.test(y || "")) y = "${latest}"; location.replace("/" + y + "/dashboard/");`,
-  years.slice().reverse().map(y => `<p><a href="/${y}/dashboard/">${y} team dashboard</a></p>`).join("")).replace("<title>", '<meta name="robots" content="noindex">\n<title>'));
+  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var y; try { y = localStorage.getItem("nfhDashYear"); } catch (e) {} if (!O[y]) y = "${latest}"; location.replace("/" + O[y] + "/dashboard/");`,
+  years.slice().reverse().map(y => `<p><a href="/${ord(y)}/dashboard/">${ord(y)} hotlist team dashboard</a></p>`).join("")).replace("<title>", '<meta name="robots" content="noindex">\n<title>'));
 
 fs.writeFileSync(path.join(SITE, "CNAME"), Y.config.domain + "\n");
 fs.writeFileSync(path.join(SITE, "favicon.svg"), fs.readFileSync(path.join(Y.REPO, "src", "favicon.svg"), "utf8").replace("__YY__", latest.slice(-2)));
-console.log(`site root written: ${Y.config.domain} -> /${latest}/ (live: ${live.join(", ")})`);
+console.log(`site root written: ${Y.config.domain} -> /${ord(latest)}/ (live: ${live.join(", ")})`);
