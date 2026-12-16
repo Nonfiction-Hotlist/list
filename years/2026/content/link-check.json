@@ -1,19 +1,7 @@
 {
-  "checkedAt": "2026-12-16T04:48:57.239Z",
+  "checkedAt": "2026-12-16T19:59:32.311Z",
   "total": 76,
   "broken": [
-    {
-      "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
-      "status": null,
-      "error": "UND_ERR_SOCKET",
-      "where": [
-        {
-          "slug": "a-banner-year",
-          "title": "A Banner Year",
-          "field": "News source: DCRTV"
-        }
-      ]
-    },
     {
       "url": "https://www.shiitake.cargo.site",
       "status": null,
@@ -30,6 +18,7 @@
   "unchecked": [
     "https://chautauquabookstore.com/2023-chautauqua-prize-shortlist",
     "https://sfjewishfilm.medium.com/an-interview-with-russ-finkelstein-jfi-filmmaker-in-residence-70d1608f0969",
+    "https://telefilm.ca/en/telefilm-canada-invests-in-21-feature-length-documentaries",
     "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
     "https://www.facebook.com/zaentzfund/posts/a-banner-year-2026-in-baltimore-an-ambitious-nonprofit-newsroom-is-either-the-fu/1390798773206665/",
     "https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/",

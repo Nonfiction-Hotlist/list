@@ -1,22 +1,8 @@
 {
-  "checkedAt": "2026-12-16T04:48:40.101Z",
+  "checkedAt": "2026-12-16T19:59:22.183Z",
   "total": 87,
-  "broken": [
-    {
-      "url": "https://www.bigskyfilmfest.org/docshop/big_sky_pitch_alumni",
-      "status": null,
-      "error": "UND_ERR_SOCKET",
-      "where": [
-        {
-          "slug": "the-grind",
-          "title": "The Grind",
-          "field": "Laurel source: Big Sky Pitch"
-        }
-      ]
-    }
-  ],
+  "broken": [],
   "unchecked": [
-    "https://acityintheforest.substack.com/",
     "https://filmotomy.com/sheffield-docfest-a-city-in-the-forest-review-a-powerful-environmental-documentary/",
     "https://glreview.org/?p=66976",
     "https://history.sundance.org/films/14171/father_figures",
@@ -24,6 +10,7 @@
     "https://sffilm.org/press-releases/sffilm-announces-543k-in-grants-for-filmmakers/",
     "https://www.broadwayworld.com/article/DOC-NYC-Reveals-2026-Main-Slate-Lineup-20261008",
     "https://www.facebook.com/TheAnimatedMindofOliverSacks/",
+    "https://www.nlgja.org/blog/2026/06/eij2026/",
     "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
     "https://www.themovieblog.com/2026/10/lauded-documentary-manhood-gets-theatrical-release-new-trailer-debuts/"
   ]
