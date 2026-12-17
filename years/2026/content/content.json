@@ -1112,7 +1112,12 @@
       "links": [],
       "onRequest": "Deck and extended sample on request",
       "contact": "alejandra@masa.film",
-      "laurels": [],
+      "laurels": [
+        {
+          "event": "Concordia Fellowship",
+          "year": 2026
+        }
+      ],
       "updates": [
         {
           "date": "2025",
