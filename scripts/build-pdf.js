@@ -62,9 +62,11 @@ const W = SITE.welcome;
 const N = String(PROJECTS.length);
 // **double asterisks** mark the highlight, as on the site; a leading number inside one is set bold.
 const hi = t => esc(t).replace(/\*\*(.+?)\*\*/g, (_, inner) => `<span class="hi">${inner.replace(/^(\d[\d,]*)(\s)/, "<b>$1</b>$2")}</span>`);
-const mosaicImgs = PROJECTS.filter(p => p.key).slice(0, 15);
+// Every project with an image, six to a row as on the site. So the grid ends on a full row,
+// the first tile or two run two columns wide, using the film's wider hero picture.
+const mosaicImgs = PROJECTS.filter(p => p.key), wideN = (6 - mosaicImgs.length % 6) % 6;
 sheets.push(`<section class="sheet light wel1" id="welcome">
-  <div class="mosaic">${mosaicImgs.map(p => `<a href="#${p.slug}"><img src="${img(p.key)}"></a>`).join("")}</div>
+  <div class="mosaic">${mosaicImgs.map((p, i) => i < wideN ? `<a class="w" href="#${p.slug}"><img src="${img(p.hero || p.key)}"></a>` : `<a href="#${p.slug}"><img src="${img(p.key)}"></a>`).join("")}</div>
   <div class="wel-body">
     <h2>${esc(W.heading)}</h2>
     <div class="lede">${W.lede.map(t => `<p>${hi(t)}</p>`).join("")}</div>
@@ -201,9 +203,11 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 
 /* Welcome */
 .wel1 { padding:0; }
-.mosaic { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:0.5in 0.7in 0; }
-.mosaic a { aspect-ratio:3/2; overflow:hidden; display:block; border-radius:5pt; background:var(--pine-deep); }
+.mosaic { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; padding:0.5in 0.7in 0; }
+.mosaic a { aspect-ratio:3/2; overflow:hidden; display:block; border-radius:5pt; background:var(--pine-deep); position:relative; }
+.mosaic a.w { grid-column:span 2; aspect-ratio:auto; }
 .mosaic img { width:100%; height:100%; object-fit:cover; display:block; }
+.mosaic a.w img { position:absolute; inset:0; }
 .wel-body { padding:0.42in 0.7in 0; }
 .wel1 h2 { font-size:42pt; color:var(--forest); margin-bottom:0.24in; max-width:6.6in; }
 .lede p { font:500 14.5pt/1.42 "Serif",serif; margin-bottom:0.12in; max-width:6.6in; }
