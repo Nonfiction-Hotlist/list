@@ -984,7 +984,7 @@
       "team": [
         [
           "Emily Thomas",
-          "Director, producer and DP"
+          "Director, Producer and DP"
         ],
         [
           "Nicole Docta",
@@ -1003,8 +1003,8 @@
           "Editor"
         ],
         [
-          "Gil Talmi",
-          "Composer"
+          "Gil Talmi and Kat Vokes",
+          "Composers"
         ]
       ],
       "help": [
@@ -1042,6 +1042,17 @@
           "year": 2024,
           "note": "PGA Create Program",
           "source": "https://deadline.com/2023/11/producers-guild-of-america-producers-producing-teams-2023-pga-create-program-1235640564/"
+        },
+        {
+          "event": "Breaking Through The Lens",
+          "year": 2025,
+          "note": "Finalist",
+          "source": "https://breakingthroughthelens.org/action-grant-finalist-2025"
+        },
+        {
+          "event": "Saul Zaentz Innovation Fund",
+          "year": 2024,
+          "note": "Fellowship"
         }
       ],
       "updates": [
