@@ -165,6 +165,10 @@
         [
           "Stephen Yang",
           "Producer"
+        ],
+        [
+          "Daniel Roman",
+          "Editor"
         ]
       ],
       "help": [
@@ -173,11 +177,27 @@
         "Legal services",
         "Post-production funding"
       ],
-      "links": [],
+      "links": [
+        [
+          "Donate",
+          "https://fiscal.thegotham.org/film/5784/the-arrival-center"
+        ],
+        [
+          "website",
+          "https://thearrivalcenter.com"
+        ]
+      ],
       "onRequest": "Materials available upon request",
       "contact": "thearrivalcenterfilm@gmail.com",
       "laurels": [],
-      "updates": [],
+      "updates": [
+        {
+          "date": "June 26, 2025",
+          "text": "Producer Stephen Yang's photography featured in The Washington Post's article about the closure of the Roosevelt Hotel Arrival Center.",
+          "url": "https://www.washingtonpost.com/immigration/2025/06/26/new-york-city-shutters-migrant-hotel-known-little-ellis-island/",
+          "source": "The Washington Post"
+        }
+      ],
       "watch": "",
       "watchLabel": ""
     },
