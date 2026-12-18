@@ -1568,14 +1568,16 @@
           "Cinematographer"
         ]
       ],
-      "help": [],
+      "help": [
+        "We are looking for collaborators to build our outreach campaign."
+      ],
       "links": [],
       "onRequest": "",
       "contact": "brewster.joe@gmail.com",
       "laurels": [],
       "updates": [],
-      "watch": "",
-      "watchLabel": ""
+      "watch": "https://radastudio.squarespace.com/",
+      "watchLabel": "Rada Studio Website"
     }
   },
   "moved": {
