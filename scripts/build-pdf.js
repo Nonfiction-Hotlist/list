@@ -1,5 +1,5 @@
-// Builds hotlist-<year>.pdf from the same SITE/PROJECTS data the microsite uses.
-// Run: npm run pdf   (writes site/<year>/hotlist-<year>.pdf)
+// Builds the-<ordinal>-nonfiction-hotlist.pdf from the same SITE/PROJECTS data the microsite uses.
+// Run: npm run pdf   (writes site/<ordinal>/the-<ordinal>-nonfiction-hotlist.pdf)
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -14,6 +14,8 @@ const { SITE, PROJECTS } = new Function(dataSrc + "; return { SITE, PROJECTS };"
 // The laurel branch drawing is shared with the site.
 const branchSrc = script.slice(script.indexOf("const BRANCH = ("), script.indexOf("})();", script.indexOf("const BRANCH = (")) + 5);
 const BRANCH = new Function(branchSrc + "; return BRANCH;")();
+// So is the count of projects by format.
+const { formatCounts } = new Function("PROJECTS", script.slice(script.indexOf("const FORMATS ="), script.indexOf("function renderCover()")) + "; return { formatCounts };")(PROJECTS);
 const branch = (cls = "") => `<svg class="${cls}" viewBox="0 0 22 60">${BRANCH}</svg>`;
 const laurels = list => (list || []).length ? `<ul class="laurels">${list.map(l => `<li>${branch()}<div>${l.note ? `<small>${esc(l.note)}</small>` : ""}<b>${esc(l.event)}</b>${l.year ? `<span>${l.year}</span>` : ""}</div>${branch("r")}</li>`).join("")}</ul>` : "";
 
@@ -53,40 +55,60 @@ sheets.push(`<section class="sheet cover front">
   <div class="yr${String(Y) === "2025" ? " w" : ""}"><span>${O}</span><span>NFH</span></div>
   <div class="front-in">
     <h1 class="wm">the ${O}<br>nonfiction<br>hotlist.</h1>
-    <p class="cover-lede">${esc(SITE.intro)}</p>
+    ${(SITE.process && SITE.process.lede || [SITE.intro]).map(t => `<p class="cover-lede">${esc(t)}</p>`).join("")}
   </div>
 </section>`);
 
-// Welcome, two sheets
+// About, two sheets (the site's about page)
 const W = SITE.welcome;
 const N = String(PROJECTS.length);
 // **double asterisks** mark the highlight, as on the site; a leading number inside one is set bold.
 const hi = t => esc(t).replace(/\*\*(.+?)\*\*/g, (_, inner) => `<span class="hi">${inner.replace(/^(\d[\d,]*)(\s)/, "<b>$1</b>$2")}</span>`);
+const merits = `<ul class="criteria">${W.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p>${esc(W.selection)}</p>`;
+
+// How the list was made, in big outlined type; the selected projects in solid white. (The site tells the same
+// story with moving dots.) Only for a year with a "process" in years.json.
+const M = SITE.process;
+if (M) {
+  const listOf = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const year = t => t.match(/\d{4}$/), from = year(M.opened) && year(M.closed) && year(M.opened)[0] === year(M.closed)[0] ? M.opened.replace(/ \d{4}$/, "") : M.opened;
+  const line = (big, text, on) => `<li><b class="ln${on ? " on" : ""}">${esc(big)}</b><p>${esc(text)}</p></li>`;
+  sheets.push(`<section class="sheet made" id="made">
+  <ol>
+    ${line(`${M.submissions} submissions`, `Sent in between ${from} and ${M.closed}.`)}
+    ${line(`${M.reviewers} reviewers`, `Working through them in the ${M.reviewed.replace(/ \d{4}$/, "").toLowerCase()}.`)}
+    ${line(`${M.reviews} reviews`, `Looking for ${listOf(W.criteria.map(c => c.toLowerCase()))}.`)}
+    ${line(`${N} projects`, `Announced in ${M.announced}: ${listOf(formatCounts().map(f => f.join(" ")))}.`, true)}
+  </ol>
+  <div class="made-merits"><h3>selected on their merits</h3><div>${merits}</div></div>
+  ${folio("", next())}
+</section>`);
+}
+
 // Every project with an image, six to a row as on the site. So the grid ends on a full row,
 // the first tile or two run two columns wide, using the film's wider hero picture.
 const mosaicImgs = PROJECTS.filter(p => p.key), wideN = (6 - mosaicImgs.length % 6) % 6;
 sheets.push(`<section class="sheet light wel1" id="welcome">
   <div class="mosaic">${mosaicImgs.map((p, i) => i < wideN ? `<a class="w" href="#${p.slug}"><img src="${img(p.hero || p.key)}"></a>` : `<a href="#${p.slug}"><img src="${img(p.key)}"></a>`).join("")}</div>
   <div class="wel-body">
-    <h2>${esc(W.heading)}</h2>
+    <h2>${esc(W.heading.replace(/^welcome to/i, "about"))}</h2>
     <div class="lede">${W.lede.map(t => `<p>${hi(t)}</p>`).join("")}</div>
     <div class="wrow"><div class="lbl">our invitation</div><div>${W.invitation.map(t => `<p>${hi(t)}</p>`).join("")}</div></div>
   </div>
   ${folio("", next())}
 </section>`);
-sheets.push(`<section class="sheet light wel2" id="why">
+sheets.push(`<section class="sheet light wel2${M ? " open" : ""}" id="why">
   <div class="why">
     <h2>${esc(W.whyHeading)}</h2>
     <div>${W.why.map(t => `<p>${hi(t)}</p>`).join("")}</div>
   </div>
-  <div class="select">
+  ${M ? "" : `<div class="select">
     <div class="big">${N}<small>projects selected from<br>hundreds of submissions</small></div>
     <div>
       <div class="lbl">selected on their merits</div>
-      <ul class="criteria">${W.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-      <p>${esc(W.selection)}</p>
+      ${merits}
     </div>
-  </div>
+  </div>`}
   <div class="lbl dk">how to use this list</div>
   <ol class="steps">${W.how.map(([h, t], i) => `<li><span class="k">${pad(i + 1)}</span><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
   <p class="close">${hi(W.close)}</p>
@@ -159,13 +181,14 @@ PROJECTS.forEach((p, i) => {
 next();
 sheets.push(`<section class="sheet cover back">
   <img class="logo" src="${LOGO_WHITE}" alt="nonfiction hotlist.">
+  <h2>now the work begins.</h2>
   <p class="cover-lede">This document is meant to be used. These projects are meant to be made.</p>
   <p class="contact">info@nonfictionhotlist.com &nbsp;·&nbsp; nonfictionhotlist.com</p>
 </section>`);
 
 // Give grid pages anchors for "back to grid" links
 let gi = 0;
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>The ${O} Nonfiction Hotlist</title><style>
 ${fonts}
 @page { size: 8.5in 11in; margin: 0; }
 /* The Nonfiction Hotlist design (as on the website and list pages): white sheets, black cover with the outlined
@@ -195,10 +218,24 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 .front .lbl { color:var(--green-label); margin-bottom:0.18in; }
 .front .wm { font:700 78pt/0.86 "Spartan",sans-serif; letter-spacing:-.035em; text-transform:lowercase; }
 .front .cover-lede { font:400 13.5pt/1.42 "Serif",serif; max-width:5.4in; margin-top:0.36in; }
+.front .cover-lede + .cover-lede { margin-top:0.12in; }
+/* How the list was made: black, the numbers outlined like the cover's edition mark, the merits in the green panel at the foot */
+.made { background:var(--black); color:var(--white); padding:0.75in 0.7in 0; }
+.made ol { list-style:none; display:grid; gap:0.42in; }
+.made .ln { display:block; font:700 70pt/0.86 "Spartan",sans-serif; letter-spacing:-.045em; text-transform:lowercase; white-space:nowrap; color:var(--black); -webkit-text-stroke:2.4pt #5c965e; paint-order:stroke fill; }
+.made .ln.on { color:var(--white); -webkit-text-stroke:0; }
+.made li p { font-size:10.5pt; line-height:1.45; margin-top:0.06in; max-width:6.2in; }
+.made-merits { position:absolute; left:0; right:0; bottom:0; background:var(--g-text); padding:0.34in 0.7in 0.86in; display:grid; grid-template-columns:2.2in 1fr; gap:0.35in; }
+.made-merits h3 { font:700 21pt/1 "Spartan",sans-serif; letter-spacing:-.015em; text-transform:lowercase; }
+.made-merits p { font-size:10pt; line-height:1.5; }
+.made .folio { color:var(--white); }
 /* Back cover: the stacked white wordmark on the green gradient */
 .back { background:var(--g-green); display:flex; flex-direction:column; justify-content:center; padding:0 0.9in; }
 .back .logo { width:3.4in; height:auto; }
 .back .cover-lede { font:700 20pt/1.15 "Spartan",sans-serif; letter-spacing:-.01em; text-transform:lowercase; max-width:5.2in; margin-top:0.5in; }
+.back .logo { width:1.7in; }
+.back h2 { font-size:72pt; line-height:.88; margin:0.7in 0 0; }
+.back h2 + .cover-lede { margin-top:0.3in; }
 .back .contact { font:400 11pt "Serif",serif; margin-top:0.2in; }
 
 /* Welcome */
@@ -237,6 +274,17 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 .steps b { font:700 12pt/1.05 "Spartan",sans-serif; text-transform:lowercase; }
 .steps span:last-child { font-size:9pt; line-height:1.45; color:var(--muted); }
 .close { font:700 18pt/1.12 "Spartan",sans-serif; letter-spacing:-.01em; text-transform:lowercase; color:var(--forest); margin-top:0.36in; max-width:6.4in; }
+/* Without the selection panel (it's on the numbers page) this sheet has room to breathe */
+.wel2.open .why { margin-bottom:0.42in; }
+.wel2.open .why h2 { font-size:42pt; }
+.wel2.open .why { grid-template-columns:2.6in 1fr; }
+.wel2.open .why p { font-size:11.5pt; }
+.wel2.open .why p:first-child { font-size:13pt; }
+.wel2.open .steps { grid-template-columns:repeat(2,1fr); gap:0.1in; }
+.wel2.open .steps li { padding:0.2in; }
+.wel2.open .steps b { font-size:16pt; }
+.wel2.open .steps span:last-child { font-size:10.5pt; }
+.wel2.open .close { font-size:20pt; max-width:none; margin-top:0.4in; }
 
 /* Index */
 .index h2 { color:var(--black); }
@@ -299,6 +347,12 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 .laurels small { font:700 5.4pt "Spartan",sans-serif; letter-spacing:.1em; text-transform:lowercase; color:var(--forest); }
 .laurels b { font:700 7.6pt "Spartan",sans-serif; text-transform:lowercase; margin-top:1px; color:var(--black); }
 .laurels span { font:700 6.4pt "Spartan",sans-serif; color:var(--muted); }
+/* On a full page the awards shrink to one small line each side by side, without the branches */
+.tight .laurels { gap:0.03in 0.14in; margin-bottom:0.1in; }
+.tight .laurels li { grid-template-columns:auto; }
+.tight .laurels svg { display:none; }
+.tight .laurels div { display:block; max-width:none; text-align:left; font-size:6.4pt; line-height:1.3; }
+.tight .laurels small, .tight .laurels b, .tight .laurels span { font-size:6.4pt; letter-spacing:0; margin:0 0.03in 0 0; }
 .news { list-style:none; margin-bottom:0.02in; }
 .news li { display:grid; grid-template-columns:0.62in 1fr; gap:0.08in; margin-bottom:0.05in; }
 .news time { font:700 6.8pt "Spartan",sans-serif; text-transform:lowercase; letter-spacing:.08em; color:var(--forest); padding-top:.2em; }
@@ -314,7 +368,7 @@ ${sheets.join("\n").replace(/<section class="sheet light grid-page">/g, () => `<
   const page = await b.newPage();
   await page.goto("file://" + out, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  // Fit each project page: drop stills, then step the type size down until nothing overflows the folio line.
+  // Fit each project page: drop stills, shrink the awards, then step the type size down and trim the photo, until nothing overflows the folio line.
   const report = await page.evaluate(() => {
     const out = [];
     document.querySelectorAll(".sheet").forEach(s => {
@@ -325,7 +379,12 @@ ${sheets.join("\n").replace(/<section class="sheet light grid-page">/g, () => `<
       while (over()) {
         const st = fit.querySelector(".stills");
         if (st && !dropped) { st.remove(); dropped = true; continue; }
-        if (fs <= 7.6) break;
+        if (s.querySelector(".laurels") && !s.classList.contains("tight")) { s.classList.add("tight"); continue; }
+        if (fs <= 7.6) {   // last: a little off the photo, at most 0.4in
+          const hero = s.querySelector(".hero"), h = hero ? hero.getBoundingClientRect().height : 0;
+          if (h <= 2.81 * 96) break;
+          hero.style.height = h - 0.05 * 96 + "px"; continue;
+        }
         fs -= 0.2; s.style.setProperty("--fs", fs + "pt");
         if (fit.classList.contains("prose")) fit.style.fontSize = (fs + 0.6) + "pt";
       }
@@ -334,7 +393,7 @@ ${sheets.join("\n").replace(/<section class="sheet light grid-page">/g, () => `<
     return out.filter(r => r.dropped || r.fs < 9.4 || r.overflow);
   });
   console.log(JSON.stringify(report));
-  await page.pdf({ path: path.join(ROOT, `hotlist-${Y}.pdf`), width: "8.5in", height: "11in", printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: path.join(ROOT, YR.PDF), width: "8.5in", height: "11in", printBackground: true, preferCSSPageSize: true });
   await b.close();
-  console.log("pages:", pageNo, "size:", (fs.statSync(path.join(ROOT, `hotlist-${Y}.pdf`)).size / 1e6).toFixed(2), "MB");
+  console.log("pages:", pageNo, "size:", (fs.statSync(path.join(ROOT, YR.PDF)).size / 1e6).toFixed(2), "MB");
 })();

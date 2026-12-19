@@ -935,7 +935,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* Download PDF: the PDF is built from this same data and published alongside the page. */
-const PDF_FILE = "hotlist-" + SITE.year + ".pdf";
+const PDF_FILE = "the-" + (SITE.ordinal || SITE.year) + "-nonfiction-hotlist.pdf";
 let downloads = null, pdfBusy = false;
 const toastEl = document.createElement("div");
 toastEl.className = "toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");

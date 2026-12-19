@@ -38,7 +38,7 @@ fs.writeFileSync(path.join(SITE, "index.html"), shell("nonfiction hotlist.",
   list));
 
 fs.writeFileSync(path.join(SITE, "404.html"), shell("nonfiction hotlist.",
-  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var m = location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/.*)?$/); location.replace(m ? "/" + (O[m[1]] || m[1]) + (O[m[1]] && m[2] ? m[2] : "/") + location.hash : "/${ord(latest)}/");`,
+  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var p = location.pathname.match(/\\/hotlist-(\\d{4})\\.pdf$/), m = location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/.*)?$/); location.replace(p && O[p[1]] ? "/" + O[p[1]] + "/the-" + O[p[1]] + "-nonfiction-hotlist.pdf" : m ? "/" + (O[m[1]] || m[1]) + (O[m[1]] && m[2] ? m[2] : "/") + location.hash : "/${ord(latest)}/");`,
   `<p>Page not found.</p>${list}`));
 
 // Old year addresses: /2026/, /2026/edit/ and /2026/dashboard/ forward to /2nd/..., keeping the #page.

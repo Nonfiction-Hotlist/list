@@ -30,7 +30,11 @@ const ORIGIN = `https://${config.domain}`;
 const trackPath = p => info.trackPrefix + p;
 const pdfEvent = info.trackPrefix ? `pdf-download-${Y}` : "pdf-download";
 
+// The PDF, named for the edition like everything people see. build-root.js forwards the old hotlist-<year>.pdf.
+const pdfFile = ord => `the-${ord}-nonfiction-hotlist.pdf`;
+
 module.exports = {
+  pdfFile, PDF: pdfFile(ORD),
   REPO, config, Y, ORD, info, YEAR_DIR, CONTENT_DIR, OUT, ORIGIN,
   SITE_URL: `${ORIGIN}/${ORD}`,
   REPO_URL: `https://github.com/${config.repo}`,

@@ -2,7 +2,7 @@ node_modules/
 .print.html
 .DS_Store
 __pycache__/
-site/*/hotlist-*.pdf
+site/*/*hotlist*.pdf
 .kit-test/
 site/*/dashboard/
 .dash-out/

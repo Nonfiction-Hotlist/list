@@ -32,7 +32,7 @@ site/                      What gets published. Everything here is served as-is.
   <year>/
     index.html             Built from years/<year>/page.html (npm run build). Don't edit by hand.
     img/                   Card art, banners and stills.
-    hotlist-<year>.pdf     Built at publish time (npm run pdf). Not committed.
+    the-<ordinal>-nonfiction-hotlist.pdf  Built at publish time (npm run pdf). Not committed.
     og.jpg                 Link preview image (npm run og).
     dashboard/             Team dashboard, built at publish time. Not committed.
 src/site-header.html       The website's top bar (its menu), copied in by scripts/fetch-header.js; build-site.js puts it

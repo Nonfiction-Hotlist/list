@@ -113,7 +113,7 @@ function serve() {
     await page.close();
   }
 
-  const pdfName = `hotlist-${Y.Y}.pdf`;
+  const pdfName = Y.PDF;
   const pdf = await (await browser.newContext()).request.get(base + "/" + pdfName);
   const type = pdf.headers()["content-type"] || "";
   if (!pdf.ok() || !type.includes("pdf")) note("pdf", `GET ${pdfName} returned ${pdf.status()} ${type}`);
