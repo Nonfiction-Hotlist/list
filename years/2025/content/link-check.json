@@ -1,23 +1,22 @@
 {
-  "checkedAt": "2026-12-18T16:23:39.782Z",
-  "total": 87,
+  "checkedAt": "2026-12-19T15:33:03.523Z",
+  "total": 90,
   "broken": [
     {
-      "url": "https://www.bigskyfilmfest.org/docshop/big_sky_pitch_alumni",
+      "url": "https://www.washingtonpost.com/immigration/2025/06/26/new-york-city-shutters-migrant-hotel-known-little-ellis-island/",
       "status": null,
-      "error": "UND_ERR_SOCKET",
+      "error": "Timed out",
       "where": [
         {
-          "slug": "the-grind",
-          "title": "The Grind",
-          "field": "Laurel source: Big Sky Pitch"
+          "slug": "arrival-center",
+          "title": "The Arrival Center",
+          "field": "News source: The Washington Post"
         }
       ]
     }
   ],
   "unchecked": [
     "http://instagram.com/marypilon/",
-    "https://acityintheforest.substack.com/",
     "https://filmotomy.com/sheffield-docfest-a-city-in-the-forest-review-a-powerful-environmental-documentary/",
     "https://glreview.org/?p=66976",
     "https://history.sundance.org/films/14171/father_figures",
@@ -37,6 +36,7 @@
     "https://www.instagram.com/thankyouforlisteningfilm/",
     "https://www.instagram.com/vestibulefilm/",
     "https://www.instagram.com/whalelikememovie/",
+    "https://www.nlgja.org/blog/2026/06/eij2026/",
     "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
     "https://www.themovieblog.com/2026/10/lauded-documentary-manhood-gets-theatrical-release-new-trailer-debuts/"
   ]
