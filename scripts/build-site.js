@@ -26,7 +26,7 @@ const has = f => fs.existsSync(path.join(BRAND, f));
 const siteHeader = has("bar.html") && has("v1/nfh.css") ? fs.readFileSync(path.join(BRAND, "bar.html"), "utf8") : "";
 const siteFooter = siteHeader && has("footer.html") ? fs.readFileSync(path.join(BRAND, "footer.html"), "utf8") : "";
 const listBody = siteHeader
-  ? bodyPart.replace(/<a class="wordmark" href="#cover">[\s\S]*?<\/a>/, `<a class="wordmark" href="#cover">${Y.ORD} hotlist</a>`)
+  ? bodyPart.replace(/<a class="wordmark" href="#welcome">[\s\S]*?<\/a>/, `<a class="wordmark" href="#welcome">${Y.ORD} hotlist</a>`)
   : bodyPart;
 const brandHead = siteHeader ? `<link rel="preload" href="/brand/v1/fonts/LeagueSpartan-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/v1/fonts/RobotoSerif-var.woff2" as="font" type="font/woff2" crossorigin>

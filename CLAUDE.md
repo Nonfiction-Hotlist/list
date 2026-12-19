@@ -18,6 +18,7 @@ list.nonfictionhotlist.com, the yearly Nonfiction Hotlist lists. GitHub: Nonfict
 - Text and images come from each year's Google Drive kit ("NFH <year>" folder in "Nonfiction Hotlist CD", owned by matthew@nonfictionhotlist.com). A Copysheet per project, a Media folder per project (Key, Hero, Poster, Gallery), and a site manifest sheet (Files and Images tabs). `npm run pull` mirrors it into `years/<year>/content/`. Fix text and images in Drive, not in content.json or layout.json, or the next sync overwrites it. Hand edits to `years/` or `site/` don't stick.
 - `src/page.html` is the page shared by all years (CSS, markup, scripts). `years/<year>/page.html` and `site/<ordinal>/index.html` are generated; never hand-edit them.
 - The kit's Apps Script ("NFH <year> kit") is generated: edit `drive-kit/setup.template.gs`, run `node scripts/content/build-kit.js` (with `NFH_YEAR` for each year), test with `npm run test:kit` per year. Matthew pastes the generated `drive-kit/setup-<year>.gs` into Apps Script himself, as matthew@. Copy it to his clipboard with `pbcopy` when he asks for it.
+- Deck order: `#welcome` (the cover, with the dots section on how the list was made), `#about` (the old welcome and why pages combined), then `#page-N`. Old `#cover` and `#why` forward (`RENAMED` in src/page.html). The dates, numbers and opening paragraph come from the year's `process` in years.json, not Drive; a year without one (the 1st) has no dots and uses the Drive cover intro.
 - Project addresses (`#slug`) follow the title: a retitle in the Copysheet gives a new address, and old addresses keep forwarding (`moved` in content.json, handled in `route()`). For a custom address, he runs `setAddress` in the kit with `from`/`to` filled in. Right after an address change, the Images tab can still list the old address for up to 10 minutes; pull-drive maps those rows through `moved` so images don't drop.
 - Images: heroes keep their own shape down to 21:9; the gallery is a two-column masonry in file-name order (rename Drive files `01 …`, `02 …` to reorder). "Placeholder" posters and gallery images from the kit setup are left off the page. Framing comes from the file name (`Key focus-50-30.jpg`).
 - Running order is a sheet in the kit; titles there must match project titles exactly, or the project is added at the end and flagged.
@@ -26,8 +27,8 @@ list.nonfictionhotlist.com, the yearly Nonfiction Hotlist lists. GitHub: Nonfict
 ## Making a change
 1. Edit `src/`, `scripts/` or `drive-kit/`.
 2. Build locally to preview: `npm run build` and `NFH_YEAR=2026 npm run build`. Give the localhost link.
-3. When he says "push": commit only `src/ scripts/ drive-kit/ .github/` (and CLAUDE.md/OPERATIONS.md), then discard local build output and push:
-   `git checkout -- site years && git clean -fdq site years && git add src scripts drive-kit .github && git commit -m "…" && git pull -q --rebase --autostash org main && git push -q org main`
+3. When he says "push": commit only `src/ scripts/ drive-kit/ .github/` (and years.json, CLAUDE.md, OPERATIONS.md when changed), then discard local build output and push:
+   `git checkout -- site years && git clean -fdq site years && git add src scripts drive-kit .github years.json && git commit -m "…" && git pull -q --rebase --autostash org main && git push -q org main`
    The publish workflow builds `years/` and `site/` and commits Drive changes itself; committing local builds causes conflicts.
 4. Live is usually 15 to 25 minutes after a push.
 

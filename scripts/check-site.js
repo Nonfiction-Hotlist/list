@@ -79,7 +79,7 @@ function serve() {
     if (Y.isDraft) {
       if (counted.length) note(label, "visit counting: a draft year should count nothing");
     } else {
-      const wants = [Y.trackPath("/"), Y.trackPath("/welcome"), `${Y.pdfEvent} (event)`];
+      const wants = [Y.trackPath("/"), Y.trackPath("/about"), `${Y.pdfEvent} (event)`];
       if (slugs.length) wants.push(Y.trackPath("/" + slugs[0]));
       for (const want of wants) if (!counted.includes(want)) note(label, `visit counting: "${want}" was not counted`);
       if (slugs.length && counted.filter(c => c === Y.trackPath("/" + slugs[0])).length > 1) note(label, "visit counting: a project counted more than once for one visit (tabs should not count)");

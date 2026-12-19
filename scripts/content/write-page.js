@@ -21,6 +21,7 @@ const SITE = {
   moved: c.moved || {},          // old project addresses and where they went
   PER_PAGE: layout.perPage || 4,
   intro: c.cover.intro,
+  process: Y.info.process || null, // how the list was made: dates and numbers (years.json)
   footer: { email: c.cover.footerEmail, note: c.cover.footerNote },
   welcome: {
     heading: W.heading, lede: W.lede, invitation: W.invitation,

@@ -10,6 +10,14 @@
   "latest": "2026",
   "years": {
     "2025": { "editor": "https://script.google.com/macros/s/AKfycbyEFCuSGsF61kow-aSA7wkRT9jkJ1ErrubPYVw0lB2sMUpkRnqAFq2cgd0ra38y9VFi/exec", "ordinal": "1st", "status": "live", "trackPrefix": "", "countingSince": "2026-10-24T00:00:00Z" },
-    "2026": { "editor": "https://script.google.com/macros/s/AKfycbxjg34MhndwkWhnLg-5xegmYE-TotkAh8G4G-nsqE1WKRYk-zlB1RG3O9QvSnj5ZymK/exec", "ordinal": "2nd", "status": "live", "trackPrefix": "/2026", "countingSince": "2026-10-30T00:00:00Z" }
+    "2026": { "editor": "https://script.google.com/macros/s/AKfycbxjg34MhndwkWhnLg-5xegmYE-TotkAh8G4G-nsqE1WKRYk-zlB1RG3O9QvSnj5ZymK/exec", "ordinal": "2nd", "status": "live", "trackPrefix": "/2026", "countingSince": "2026-10-30T00:00:00Z",
+      "process": {
+        "lede": [
+          "The Nonfiction Hotlist is a yearly list of nonfiction works in progress, in any format and at any stage. Features, shorts, series and podcasts all sit side by side.",
+          "The point of it is simple: put strong unfinished work in front of the people who can help finish it."
+        ],
+        "opened": "July 2026", "closed": "September 2026", "reviewed": "Fall 2026", "announced": "December 2026",
+        "submissions": "800+", "reviewers": "50+", "reviews": "3,500+"
+      } }
   }
 }
