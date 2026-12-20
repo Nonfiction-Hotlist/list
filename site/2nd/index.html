@@ -105,6 +105,20 @@ a:hover { color: var(--pine-deep); }
 
 main { padding-bottom: 0; }
 
+/* Moving between welcome, about and the project pages slides sideways; the bars stay put (see go). */
+html[data-slide] .bar { view-transition-name: list-bar; }
+html[data-slide] body > header:not(.bar) { view-transition-name: site-bar; }
+html[data-slide]::view-transition-group(list-bar), html[data-slide]::view-transition-group(site-bar) { z-index: 2; }
+html[data-slide]::view-transition-old(root), html[data-slide]::view-transition-new(root) { animation: .55s cubic-bezier(.65, 0, .2, 1) both; mix-blend-mode: normal; }
+html[data-slide="next"]::view-transition-old(root) { animation-name: slide-off-left; }
+html[data-slide="next"]::view-transition-new(root) { animation-name: slide-in-right; }
+html[data-slide="back"]::view-transition-old(root) { animation-name: slide-off-right; }
+html[data-slide="back"]::view-transition-new(root) { animation-name: slide-in-left; }
+@keyframes slide-off-left { to { transform: translateX(-100%); } }
+@keyframes slide-in-right { from { transform: translateX(100%); } }
+@keyframes slide-off-right { to { transform: translateX(100%); } }
+@keyframes slide-in-left { from { transform: translateX(-100%); } }
+
 /* Cover: black, the outlined year behind, edition label, big lowercase headline */
 .cover { position: relative; overflow: hidden; background: var(--black); color: var(--white); }
 .cover-year { position: absolute; right: -2vw; top: -4vw; font: 700 clamp(170px, 26vw, 400px)/.8 var(--font-display); letter-spacing: -0.05em; text-align: right; text-transform: uppercase;
@@ -115,12 +129,9 @@ main { padding-bottom: 0; }
 .cover-in { position: relative; display: flex; flex-direction: column; gap: 28px; padding-block: clamp(72px, 9vw, 128px) clamp(64px, 7vw, 104px); }
 .cover h1 { font: 700 clamp(60px, 9vw, 140px)/.88 var(--font-display); letter-spacing: -0.035em; text-transform: lowercase; margin: 0; max-width: 1000px; }
 .cover-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; flex-wrap: wrap; }
+.cover-lede { display: grid; gap: .7em; max-width: 660px; }
 .cover p.lede { max-width: 640px; font-size: clamp(20px, 2vw, 24px); line-height: 1.4; margin: 0; }
 .cover-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.cover-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.cover-strip a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid #333333; color: var(--muted-on-black, #cfcfcf);
-  font: italic 600 14px/1.2 var(--font-body); text-decoration: none; }
-.cover-strip a:hover { border-color: var(--white); color: var(--white); }
 
 /* Welcome */
 .mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: clamp(32px, 4vw, 56px); }
@@ -149,19 +160,15 @@ main { padding-bottom: 0; }
 .why-top p { margin: 0 0 1em; max-width: 36em; }
 .why-top p:first-child { font-size: 21px; line-height: 1.5; font-weight: 500; }
 /* Green panels: square color blocks, white text */
-.panel-dark, .select { background: var(--gradient-green-text); color: var(--white); padding: clamp(32px, 4vw, 56px); }
+.panel-dark { background: var(--gradient-green-text); color: var(--white); padding: clamp(32px, 4vw, 56px); }
 .w-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); margin-top: clamp(48px, 6vw, 80px); }
 .w-label { font: 700 14px/18px var(--font-display); letter-spacing: .12em; text-transform: lowercase; color: var(--forest); padding-top: 4px; }
-.panel-dark .w-label, .select .w-label { color: var(--mint); }
+.panel-dark .w-label { color: var(--mint); }
 .w-row p { margin: 0 0 .8em; max-width: 36em; font-size: 19px; line-height: 30px; }
 .w-row p:last-child { margin: 0; }
 .w-next { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; padding-bottom: clamp(56px, 7vw, 104px); flex-wrap: wrap; }
-.select { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
-.select .big { font: 700 clamp(56px, 7vw, 108px)/.86 var(--font-display); letter-spacing: -0.04em; }
-.select .big small { display: block; font: 700 14px/1.4 var(--font-display); letter-spacing: .12em; text-transform: lowercase; color: var(--mint); margin-top: 16px; }
 .criteria { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .criteria li { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--white); font: 700 16px/1.1 var(--font-display); text-transform: lowercase; }
-.select p { margin: 0; font-size: 17px; line-height: 27px; }
 .steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .steps li { padding: 24px; display: grid; gap: 10px; align-content: start; border: 1px solid var(--rule); border-radius: var(--radius-md); }
 .steps .k { font: 700 14px/1 var(--font-display); letter-spacing: .12em; color: var(--forest); font-variant-numeric: tabular-nums; }
@@ -169,6 +176,36 @@ main { padding-bottom: 0; }
 .steps span { font-size: 16px; line-height: 25px; }
 .close-line { font: 700 clamp(28px, 3vw, 44px)/1.08 var(--font-display); letter-spacing: -0.02em; text-transform: lowercase; color: var(--forest); max-width: 24em; margin: clamp(48px, 6vw, 80px) 0 0; }
 .prose p { margin: 0 0 1em; }
+
+/* How the list was made (welcome page): every submission is a dot. The dots hold still while the steps scroll;
+   the reviews turn them green and the selected ones stay, the same size, grouped by format. The text passes
+   over the dots, which dim behind it (see startDots). */
+.made { background: var(--black); color: var(--white); }
+.made .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 80px); }
+.made-field { grid-column: 2; grid-row: 1; position: sticky; top: 172px; height: calc(100vh - 204px); min-height: 320px; align-self: start; z-index: 0; }
+.made-field canvas { width: 100%; height: 100%; display: block; }
+.made-steps { grid-column: 1; grid-row: 1; padding-bottom: 26vh; position: relative; z-index: 1; }
+.made-step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.made-step .when { font: 700 19px/1.2 var(--font-display); text-transform: lowercase; color: var(--green-label); }
+.made-step h2 { font: 700 clamp(52px, 6.2vw, 96px)/.88 var(--font-display); letter-spacing: -.035em; text-transform: lowercase; margin: 0; }
+.made-step p { margin: 0; max-width: 32em; font-size: 19px; line-height: 30px; }
+.made-step .criteria { margin: 6px 0 0; }
+.merits { background: var(--gradient-green-text); color: var(--white); padding-block: clamp(48px, 6vw, 88px); }
+.merits .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); }
+.merits h2 { font: 700 clamp(36px, 4.2vw, 64px)/.94 var(--font-display); letter-spacing: -.03em; text-transform: lowercase; margin: 0; }
+.merits h2 small { display: block; font-size: 19px; line-height: 1.3; letter-spacing: 0; color: var(--mint); margin-top: 14px; }
+.merits p { margin: 0; font-size: 21px; line-height: 1.5; }
+.begins { padding-block: clamp(64px, 8vw, 128px); }
+.begins .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(32px, 6vw, 96px); align-items: end; }
+.begins h2 { font: 700 clamp(56px, 8.6vw, 136px)/.88 var(--font-display); letter-spacing: -.035em; text-transform: lowercase; color: var(--forest); margin: 0; }
+.begins p { margin: 0 0 20px; font-size: 19px; line-height: 30px; }
+.begins .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 960px) {
+  .made .wrap, .merits .wrap, .begins .wrap { grid-template-columns: minmax(0, 1fr); }
+  .made-field { grid-column: 1; grid-row: 1; top: 156px; height: 46vh; min-height: 0; }
+  .made-steps { grid-column: 1; grid-row: 2; padding-bottom: 4vh; }
+  .made-step { min-height: 78vh; justify-content: flex-start; padding-top: 24px; }
+}
 
 /* Grid pages */
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-block: clamp(48px, 6vw, 88px) 32px; }
@@ -294,20 +331,10 @@ main { padding-bottom: 0; }
 .pager { display: flex; justify-content: space-between; gap: 12px; padding-block: 40px clamp(56px, 7vw, 104px); flex-wrap: wrap; }
 
 /* The list's own footer line (the website adds its footer below) */
-/* Under every page: the projects as an a to z strip (each letter that starts a title jumps to that
-   project; the current one is marked gold) and who to ask. */
+/* Under every page: who to ask. */
 .list-foot { padding-block: clamp(36px, 5vw, 56px); background: var(--white); border-top: 1px solid var(--rule); }
 .list-foot .wrap { display: flex; flex-direction: column; gap: 28px; }
-.lf-az { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.az { display: flex; flex-wrap: wrap; gap: 2px; margin-inline: -6px; }
-@media (min-width: 900px) { .az { flex-wrap: nowrap; justify-content: space-between; } }
-.az a, .az span { width: 1.5em; height: 1.5em; display: inline-grid; place-items: center; border-radius: 50%;
-  font: 700 clamp(20px, 2.3vw, 30px)/1 var(--font-display); text-transform: lowercase; text-decoration: none; }
-.az span { color: var(--rule); }
-.az a { color: var(--black); transition: background-color .2s, color .2s; }
-.az a:hover, .az a:focus-visible { background: var(--green-glow); color: var(--white); }
-.az a[aria-current] { background: var(--spark); color: var(--black); }
-.lf-contact { display: flex; align-items: baseline; gap: 10px 18px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--rule); }
+.lf-contact { display: flex; align-items: baseline; gap: 10px 18px; flex-wrap: wrap; }
 .lf-mail { font: 700 clamp(18px, 1.9vw, 24px)/1.2 var(--font-display); color: var(--black); text-decoration: underline;
   text-decoration-color: var(--green-glow); text-decoration-thickness: 3px; text-underline-offset: 7px; transition: color .2s; }
 .lf-mail::after { content: " \2192"; }
@@ -317,7 +344,7 @@ main { padding-bottom: 0; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .project aside { position: static; }
-  .w-intro, .w-row, .why-top, .select { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .w-intro, .w-row, .why-top { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
@@ -370,7 +397,7 @@ window.nfhTrack = function (path, title, event) {
   </nav>
 </header><header class="bar gutter">
   <div class="bar-inner">
-    <a class="wordmark" href="#cover">2nd hotlist</a>
+    <a class="wordmark" href="#welcome">2nd hotlist</a>
     <nav class="bar-nav" aria-label="Deck">
       <a class="btn icon-btn" id="prevBtn" href="#" aria-label="Previous">&larr;</a>
       <span class="counter" id="counter"></span>
@@ -392,10 +419,6 @@ window.nfhTrack = function (path, title, event) {
 
 <div class="list-foot">
   <div class="wrap">
-    <div class="lf-az">
-      <span class="label" id="footNote"></span>
-      <nav class="az" id="azNav" aria-label="Projects by first letter"></nav>
-    </div>
     <div class="lf-contact">
       <span class="label">questions about a project?</span>
       <a class="lf-mail" id="footEmail" href="#"></a>
@@ -418,6 +441,19 @@ const SITE = {
   },
   "PER_PAGE": 4,
   "intro": "23 ambitious nonfiction projects with extraordinary creative potential, each looking for the support to move forward.",
+  "process": {
+    "lede": [
+      "The Nonfiction Hotlist is a yearly list of nonfiction works in progress, in any format and at any stage. Features, shorts, series and podcasts all sit side by side.",
+      "The point of it is simple: put strong unfinished work in front of the people who can help finish it."
+    ],
+    "opened": "July 2026",
+    "closed": "September 2026",
+    "reviewed": "Fall 2026",
+    "announced": "December 2026",
+    "submissions": "800+",
+    "reviewers": "50+",
+    "reviews": "3,500+"
+  },
   "footer": {
     "email": "info@nonfictionhotlist.com",
     "note": "Projects listed in alphabetical order"
@@ -468,7 +504,7 @@ const SITE = {
 
 const PROJECTS = [
 {"slug":"my-first-phone","key":"img/my-first-phone-key.jpg","hero":"img/my-first-phone-hero-af48eab4.jpg","focus":50,"focusY":55.00000000000001,"gallery":[["img/my-first-phone-g1-98d3eb86.jpg",1400,788],["img/my-first-phone-g2-ddba7ec1.jpg",1400,788],["img/my-first-phone-g3-0b9d7d3b.jpg",1400,739]],"title":"My First Phone","format":"Feature documentary","status":"In the final stages of production, with an editor on board and the film set to finish by the end of 2027.","logline":"My First Phone is a feature documentary following four kids across the United States before, during, and after they receive their first smartphones.","summary":"Getting a first phone is the defining rite of passage of modern childhood, and every family has to decide for itself when and how it happens. My First Phone goes inside that milestone with four families who differ in almost every way: background, family structure, parenting philosophy, and relationship to technology.\n\nAlongside observational filming, and with every family's full knowledge and consent, a proprietary app recorded everything each kid did on their phone - the screen and the selfie camera, simultaneously - for the entire first year of use. The result is a first-hand view of what it's really like to come online as a kid today. The film explores what it means to come of age and reach for independence, and what it takes for parents today to let their kid come into their own.","team":[["Zach Wechter","Director and producer"],["Mishka Kornai","Director and producer"],["Zak Piper","Producer"],["Jennifer Tiexiera","Editor"]],"help":["Investors and grants to close the financing gap","Producers who invest","Sales agents","Impact partners"],"links":[],"onRequest":"","contact":"myfirstphonefilm@gmail.com","laurels":[],"updates":[{"date":"November 2026","text":"Selected for Film Independent's Fast Track Program","url":"https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/","source":"Film Independent"}]},
-{"slug":"fixers","key":"img/fixers-key-60c69d31.jpg","hero":"img/fixers-hero-4ba93520.jpg","focus":44,"focusY":33,"gallery":[["img/fixers-g1-e969d798.jpg",1400,788],["img/fixers-g2-f257a0d0.jpg",1400,788],["img/fixers-g3-644b94e9.jpg",1400,788],["img/fixers-g4-8b259c67.jpg",1400,788],["img/fixers-g5-1d2c0364.jpg",1400,788],["img/fixers-g6-c7ca5201.jpg",1400,788]],"title":"Fixers","format":"Feature documentary","status":"Late production / early post-production","logline":"An American filmmaker embeds with Mexican \"fixers\" who quietly broker access to drug cartels for eager foreign media-makers like her.","summary":"For years as a video journalist, Ora DeKornfeld relied on local “fixers” who secured her access to criminal underworlds and high society, cajoled sources into talking, and offered insider knowledge. She now turns her camera around to learn how those like Miguel Ángel Vega, the go-to fixer for accessing narco cartels in Mexico, swim in such dangerous waters.\n\nMiguel lets Ora tag along on reporting trips with other clients, but keeps up a macho facade and shadowy mystique that obscure as much as they reveal. So Ora hires Miguel as her fixer for a story on the touchiest of subjects: how the cartels seek to control the media. Their relationship strains to the breaking point as he gatekeeps and she pressures. Is Ora exposing the machinery of media extraction, or running that machinery herself?","team":[["Ora DeKornfeld","Director"],["Noah Amir Arjomand","Producer"],["Emma D. Miller","Producer"]],"help":["funding for post-production / connections to potential funders","in-kind post-production and finishing support","pro bono legal and security counsel"],"links":[],"onRequest":"deck, sizzle, and scene samples available on request","contact":"pdekornfeld@gmail.com","laurels":[],"updates":[{"date":"2026","text":"Participated in The Gotham Week Project Market","url":"https://thegotham.org/gotham-week/project-market/slate-2026/","source":"The Gotham"},{"date":"2025","text":"Participated in Sheffield DocFest MeetMarket","url":"https://www.sheffdocfest.com/project/fixers","source":"Sheffield DocFest"},{"date":"2024","text":"Received a Catapult Film Fund Development Grant","url":"https://www.catapultfilmfund.org/films/FIXERS/","source":"Catapult Film Fund"}]},
+{"slug":"fixers","key":"img/fixers-key-6efdfd26.jpg","hero":"img/fixers-hero-bd5156ae.jpg","focus":50,"focusY":18,"gallery":[["img/fixers-g1-e969d798.jpg",1400,788],["img/fixers-g2-644b94e9.jpg",1400,788],["img/fixers-g3-1d2c0364.jpg",1400,788],["img/fixers-g4-c7ca5201.jpg",1400,788]],"title":"Fixers","format":"Feature documentary","status":"Late production / early post-production","logline":"An American filmmaker embeds with Mexican \"fixers\" who quietly broker access to drug cartels for eager foreign media-makers like her.","summary":"For years as a video journalist, Ora DeKornfeld relied on local “fixers” who secured her access to criminal underworlds and high society, cajoled sources into talking, and offered insider knowledge. She now turns her camera around to learn how those like Miguel Ángel Vega, the go-to fixer for accessing narco cartels in Mexico, swim in such dangerous waters.\n\nMiguel lets Ora tag along on reporting trips with other clients, but keeps up a macho facade and shadowy mystique that obscure as much as they reveal. So Ora hires Miguel as her fixer for a story on the touchiest of subjects: how the cartels seek to control the media. Their relationship strains to the breaking point as he gatekeeps and she pressures. Is Ora exposing the machinery of media extraction, or running that machinery herself?","team":[["Ora DeKornfeld","Director"],["Noah Amir Arjomand","Producer"],["Emma D. Miller","Producer"]],"help":["funding for post-production / connections to potential funders","in-kind post-production and finishing support","pro bono legal and security counsel"],"links":[],"onRequest":"deck, sizzle, and scene samples available on request","contact":"pdekornfeld@gmail.com","laurels":[],"updates":[{"date":"2026","text":"Participated in The Gotham Week Project Market","url":"https://thegotham.org/gotham-week/project-market/slate-2026/","source":"The Gotham"},{"date":"2025","text":"Participated in Sheffield DocFest MeetMarket","url":"https://www.sheffdocfest.com/project/fixers","source":"Sheffield DocFest"},{"date":"2024","text":"Received a Catapult Film Fund Development Grant","url":"https://www.catapultfilmfund.org/films/FIXERS/","source":"Catapult Film Fund"}]},
 {"slug":"j-is-for-jihad","key":"img/j-is-for-jihad-key.jpg","hero":"img/j-is-for-jihad-hero-ec279eac.jpg","focus":50,"focusY":50,"gallery":[["img/j-is-for-jihad-g1-1fe63d88.jpg",1400,1142],["img/j-is-for-jihad-g2-2abeeb26.jpg",1400,788],["img/j-is-for-jihad-g3-4756533b.jpg",1400,788],["img/j-is-for-jihad-g4-b40dfb1f.jpg",1400,788]],"title":"J is for Jihad","format":"Docuseries","status":"In development","logline":"An anthology of short hybrid films exploring the kaleidoscopic stories of people named Jihad and America's love affair with Islamophobia.","summary":"J IS FOR JIHAD is an anthology of short hybrid films satirically reclaiming the word \"jihad\" — flattened in Western discourse into a synonym for terror — by returning it to the people who carry it as a name. Narrowly understood as \"holy war,\" jihad actually means \"a righteous struggle\": an inner striving for self-betterment or an outward pursuit of justice. The series centers people whose lives reveal the human cost of this distortion while insisting on the complexity, humor, and beauty that no stereotype can contain.","team":[["Amar Chebib","Director/Producer"],["Mustafa Zeno","Producer"]],"help":["Funding","Distribution","In-Kind Marketing / PR / Social Media Support","In-Kind Equipment Rentals","In-Kind Legal Support","In-Kind Swedish Massage (for stressed out filmmakers)"],"links":[["Website","https://jisforjihad.com/"],["Instagram","https://www.instagram.com/jisforjihad/"]],"onRequest":"Deck and sizzle on request","contact":"hello@jisforjihad.com","laurels":[],"updates":[]},
 {"slug":"captains-don-t-cry","key":"img/captains-don-t-cry-key.jpg","hero":"img/captains-don-t-cry-hero-bac0e01c.jpg","focus":46,"focusY":16,"gallery":[["img/captains-don-t-cry-g1-f83bf4b9.jpg",1400,934],["img/captains-don-t-cry-g2-de826a8d.jpg",1400,739],["img/captains-don-t-cry-g3-be0fee75.jpg",1400,739],["img/captains-don-t-cry-g4-ff991b55.jpg",1400,739]],"title":"Captains Don’t Cry","format":"Feature documentary","status":"Picture lock early 2027","logline":"An 85-year-old basketball captain leads her team to the National Senior Games, only to be unexpectedly benched.","summary":"At 85, Sheila Tunstall McKenna doesn't just play basketball. She lives it. For more than 25 years she has been the starting guard of the Connecticut High Fives, a women's team whose players are all in their 80s, with a shared legacy of competition, friendship and hard-won medals.\n\nWith time closing in, the team sets out for one last run at the National Senior Games. But when Sheila, the team's captain, is unexpectedly benched, the very identity she has built over a lifetime is threatened.\n\nWith humor, grit, and an unrelenting competitive spirit, she and her High Fives teammates upend conventional notions of what it means to grow old.","team":[["Jenny Schweitzer","Director, Producer, Cinematographer, Editor"],["Amy Hobby","Producer"],["Hannah Engelson","Co-Producer, Cinematographer"],["Rosalind Lichter","Executive Producer"],["Mary Lake Polan, MD, PhD","Executive Producer"],["Frank A. Bennack, Jr.","Executive Producer"],["Ali Helnwein","Composer"],["Fatimah Zeni","Associate Producer"]],"help":["Philanthropic donations","Impact producing","PR advice and strategy","Social media strategy","Nonprofit community partners","Sign up for the newsletter at www.captainsdontcry.com","Brand partnerships"],"links":[["Preview Trailer - 3 minutes","https://vimeo.com/1251454095"],["Donate","https://captainsdontcry.betterworld.org/donation-pages/website-donation"],["Website & Mailing List","https://www.notablefeatures.com/captainsdontcry"],["Instagram","https://www.instagram.com/captainsdontcry/"]],"onRequest":"Deck available on request","contact":"captainsdontcry@gmail.com","watch":"https://vimeo.com/manage/videos/1251454095?fl=pl&fe=ti","watchLabel":"Watch the preview trailer","laurels":[{"event":"Mountainfilm Commitment Grant","year":2024,"source":"https://www.mountainfilm.org/press-releases/mountainfilm-announces-2024-commitment-grant-winners/"}],"updates":[]},
 {"slug":"our-home-is-not-of-this-world","key":"img/our-home-is-not-of-this-world-key.jpg","hero":"img/our-home-is-not-of-this-world-hero-b8e321aa.jpg","focus":50,"focusY":28.999999999999996,"gallery":[["img/our-home-is-not-of-this-world-g1-42d03311.jpg",1400,788],["img/our-home-is-not-of-this-world-g2-0a5d4913.jpg",1400,788],["img/our-home-is-not-of-this-world-g3-11489cb8.jpg",1400,788],["img/our-home-is-not-of-this-world-g4-b8cd6e99.jpg",1400,788]],"title":"Our Home Is Not Of This World","format":"Feature documentary","status":"In post-production and submitting to festivals.","logline":"A Texas medical examiner who identifies people who die crossing the border wants to retire. No one will replace her.","summary":"An observational portrait of a medical examiner’s office that identifies people who die crossing the U.S.-Mexico border, revealing its personal, political and spiritual significance. Dr. Stern has been doing this vital work for more than 25 years and is planning to retire, but the county government can’t seem to find anyone willing to replace her.\n\nThrough patient, meditative observation, the film follows Dr. Stern and her team as they recover bodies, conduct forensic investigations and contact families. Fragments of stories from numerous cases outline the daily life of the office as we catch glimpses of the personal tragedies of the migrants and their families. Dr. Stern is confronted with the reality that her retirement could jeopardize the future of the office and this invaluable work.","team":[["Russ Finkelstein","Director, producer and editor"],["Manuel Contreras","Producer and editor"],["Elaisha Stokes","Producer"],["Phil Pinto","Producer"],["Alfredo Chiarappa","Cinematographer"]],"help":["A final round of funding for post-production, festivals and release","Introductions to festival programmers","Distribution partners, including alternative distribution","Impact campaign partners","Publicists and media strategy"],"links":[["Donate","https://donate.uniondocs.org/campaigns/our-home-is-not-of-this-world/"],["Instagram","https://www.instagram.com/ourhomeisnotofthisworld/"]],"onRequest":"Screener","contact":"OurHomeIsNotOfThisWorld@gmail.com","watch":"https://donate.uniondocs.org/campaigns/our-home-is-not-of-this-world/","watchLabel":"DONAATE","laurels":[{"event":"Jewish Film Institute","year":2026,"note":"Jonathan Logan Family Foundation Tikkun Olam Award","source":"https://jfi.org/artist-development/grants/signature-awards"},{"event":"Catapult Film Fund","year":2023,"note":"Development Grant","source":"https://catapultfilmfund.org/films/OurHomeIsNotOfThisWorldworkingtitle/"},{"event":"Jewish Story Partners","year":2023,"note":"Grant","source":"https://jewishstorypartners.org/project/our-home-is-not-of-this-world/"},{"event":"Ford Foundation / JustFilms","year":2025,"note":"Grant","source":"https://www.fordfoundation.org/news-and-stories/news-and-press/news/ford-foundations-justfilms-allocates-4-8-million-to-advance-documentary-films-championing-social-justice/"},{"event":"Jewish Film Institute","year":2026,"note":"Residency Program","source":"https://sfjewishfilm.medium.com/an-interview-with-russ-finkelstein-jfi-filmmaker-in-residence-70d1608f0969"}],"updates":[]},
@@ -498,9 +534,10 @@ const PROJECTS = [
 const app = document.getElementById("app");
 const footMail = document.getElementById("footEmail");
 footMail.textContent = SITE.footer.email; footMail.href = "mailto:" + SITE.footer.email;
-document.getElementById("footNote").textContent = SITE.footer.note;
 const PAGES = Math.ceil(PROJECTS.length / SITE.PER_PAGE);
-const SEQ = ["cover", "welcome", "why"].concat(Array.from({ length: PAGES }, (_, i) => "page-" + (i + 1)));
+const SEQ = ["welcome", "about"].concat(Array.from({ length: PAGES }, (_, i) => "page-" + (i + 1)));
+/* Earlier addresses: the cover is now the welcome page, and welcome and why are one about page. */
+const RENAMED = { cover: "welcome", why: "about" };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pad = n => String(n).padStart(2, "0");
 const pageOf = idx => Math.floor(idx / SITE.PER_PAGE) + 1;
@@ -517,23 +554,110 @@ function poster(p, idx, big) {
 /* The edition's place in the series, for the cover label. */
 const EDITION = { 2025: "first edition", 2026: "second edition", 2027: "third edition" }[SITE.year] || `${SITE.year} edition`;
 
+/* The welcome page: what the list is, how it was made, and what was selected. The numbers and dates come from
+   the year's "process" in years.json; a year without one shows the cover, the selection and the close. The
+   formats are counted from the projects themselves. */
+const FORMATS = [["feature documentary", "feature documentaries", /feature/i], ["documentary podcast", "documentary podcasts", /podcast/i],
+  ["short doc", "short docs", /short/i], ["doc series", "doc series", /series/i], ["other project", "other projects", /./]];
+const formatCounts = () => {
+  const n = FORMATS.map(() => 0);
+  PROJECTS.forEach(p => n[FORMATS.findIndex(f => f[2].test(p.format || "other"))]++);
+  return FORMATS.map((f, i) => [n[i], n[i] === 1 ? f[0] : f[1]]).filter(f => f[0]);
+};
+const listOf = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+
 function renderCover() {
-  const y2025 = String(SITE.year) === "2025";
-  return `<section class="cover dark">
-    <div class="cover-year${y2025 ? " y2025" : ""}" aria-hidden="true"><span>${SITE.ordinal || SITE.year}</span><span>NFH</span></div>
-    <div class="wrap cover-in">
-      <h1>the ${SITE.ordinal || SITE.year}<br> nonfiction hotlist.</h1>
-      <div class="cover-foot">
-        <p class="lede">${esc(SITE.intro)}</p>
-        <div class="cover-actions">
-          <a class="btn solid big" href="#welcome">begin</a>
-          <a class="btn big" href="#page-1">go to the projects</a>
-          <button class="btn big" type="button" data-pdf hidden>download pdf</button>
-        </div>
-      </div>
-      <nav class="cover-strip" aria-label="Projects">${PROJECTS.map(p => `<a href="#${p.slug}">${esc(p.title)}</a>`).join("")}</nav>
+  const y2025 = String(SITE.year) === "2025", M = SITE.process, W = SITE.welcome, name = SITE.ordinal || SITE.year;
+  const criteria = `<ul class="criteria">${W.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
+  const step = (when, head, body) => `<div class="made-step"><span class="when">${esc(when)}</span><h2>${esc(head)}</h2>${body}</div>`;
+  const made = M ? `<section class="made dark"><div class="wrap">
+    <div class="made-field"><canvas id="dots" role="img" aria-label="A field of dots, one for each submission, narrowing to the ${PROJECTS.length} selected projects"></canvas></div>
+    <div class="made-steps">
+      ${step(M.opened, "submissions open.", `<p>The call goes out for the ${esc(name)} Hotlist. Each dot is a project sent in.</p>`)}
+      ${step(M.closed, M.submissions + " submissions.", "<p>Submissions close.</p>")}
+      ${step(M.reviewed, M.reviews + " reviews.", `<p>${esc(M.reviewers)} reviewers work through them, looking for four things.</p>${criteria}`)}
+      ${step(M.announced, PROJECTS.length + " projects.", `<p>The ${esc(name)} Hotlist is announced: ${esc(listOf(formatCounts().map(f => f.join(" "))))}.</p>`)}
     </div>
-  </section>`;
+  </div></section>` : "";
+  return `<section class="cover dark">
+    <div class="cover-year${y2025 ? " y2025" : ""}" aria-hidden="true"><span>${name}</span><span>NFH</span></div>
+    <div class="wrap cover-in">
+      <h1>the ${name}<br> nonfiction hotlist.</h1>
+      <div class="cover-lede">${(M && M.lede || [SITE.intro]).map(t => `<p class="lede">${esc(t)}</p>`).join("")}</div>
+      <div class="cover-actions">
+        <button class="btn solid big" type="button" data-down>about</button>
+        <a class="btn big" href="#page-1">see the projects</a>
+        <button class="btn big" type="button" data-pdf hidden>download pdf</button>
+      </div>
+    </div>
+  </section>
+  ${made}
+  <section class="merits"><div class="wrap">
+    <h2>selected on their merits${M ? "" : `<small>${PROJECTS.length} projects, from hundreds of submissions</small>`}</h2>
+    <div>${M ? "" : criteria}<p>${esc(W.selection)}</p></div>
+  </div></section>
+  <section class="begins"><div class="wrap">
+    <h2>now the work begins.</h2>
+    <div><p>Each project page says what that team needs next, and how to reach them.</p>
+      <div class="btns"><a class="btn solid big" href="#about">next</a><a class="btn big" href="#page-1">see the projects</a></div></div>
+  </div></section>`;
+}
+
+/* The dots, drawn from the scroll position. With reduced motion each step shows its finished state. */
+function startDots() {
+  const cv = document.getElementById("dots");
+  if (!cv) return;
+  const ctx = cv.getContext("2d"), steps = [...document.querySelectorAll(".made-step")], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = parseInt(String(SITE.process.submissions).replace(/\D/g, ""), 10) || 800, G = formatCounts(), P = PROJECTS.length;
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const shuffled = () => Array.from({ length: N }, (_, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const rank = []; shuffled().forEach((d, i) => { rank[d] = i; });
+  const pick = new Map(shuffled().slice(0, P).map((d, i) => [d, i]));
+  const unit = x => Math.max(0, Math.min(1, x)), ease = x => x * x * (3 - 2 * x);
+  let W, H, cols, gap, ox, oy, fs, rowH, top;
+  const size = () => {
+    const d = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    cols = Math.max(20, Math.round(Math.sqrt(N * W / H)));
+    const rows = Math.ceil(N / cols);
+    gap = Math.min(W / cols, H / rows); ox = (W - gap * cols) / 2 + gap / 2; oy = (H - gap * rows) / 2 + gap / 2;
+    // The selected dots keep the field's size and spacing: a label, then its dots, in one tight block mid field.
+    fs = Math.round(Math.max(17, Math.min(24, W / 30))); rowH = fs + gap * 2.6; top = (H - rowH * G.length) / 2;
+  };
+  const home = k => { let g = 0; while (k >= G[g][0]) { k -= G[g][0]; g++; } return [ox + k * gap, top + g * rowH + fs + gap * .75]; };
+  const draw = () => {
+    if (!cv.isConnected) return;
+    const wide = innerWidth > 960, line = innerHeight * (wide ? .5 : .95), box = cv.getBoundingClientRect();
+    let p = 0;
+    steps.forEach((s, i) => { const b = s.getBoundingClientRect(); p = Math.max(p, i + (line - b.top) / b.height); });
+    p = Math.min(4, p);
+    if (still) p = Math.floor(p) + .999;
+    // Where text sits over the field, the dots step back so it stays readable.
+    const over = wide ? [] : steps.map(s => [s.firstElementChild.getBoundingClientRect().top - box.top, s.lastElementChild.getBoundingClientRect().bottom - box.top]).filter(o => o[1] > -30 && o[0] < H + 30);
+    const come = unit((p + .1) / 1.1), read = unit((p - 1.9) / .9), sel = ease(unit((p - 2.95) / .45));
+    const low = .16 * (1 - sel);   // the format labels clear out completely, so words never sit on words
+    const dim = y => over.reduce((a, o) => Math.min(a, low + (1 - low) * unit(Math.max(o[0] - y, y - o[1]) / 28)), 1);
+    ctx.clearRect(0, 0, W, H);
+    const dot = (x, y, color, alpha) => { ctx.globalAlpha = alpha * dim(y); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, gap * .3, 0, 7); ctx.fill(); };
+    for (let i = 0; i < N; i++) {
+      if (rank[i] > come * N) continue;
+      const x = ox + (i % cols) * gap, y = oy + Math.floor(i / cols) * gap, color = i < read * N ? "#5c965e" : "#c9d6cb";
+      if (!pick.has(i)) { if (sel < 1) dot(x, y, color, 1 - sel); continue; }
+      const h = home(pick.get(i));
+      dot(x + (h[0] - x) * sel, y + (h[1] - y) * sel, sel > 0 ? "#ffffff" : color, 1);
+    }
+    if (sel > .6) {
+      ctx.fillStyle = "#ffffff"; ctx.font = `700 ${fs}px "League Spartan"`; ctx.textBaseline = "alphabetic";
+      G.forEach((g, j) => { const y = top + j * rowH + fs * .8; ctx.globalAlpha = (sel - .6) / .4 * dim(y); ctx.fillText(g[0] + " " + g[1], ox - gap * .3, y); });
+    }
+    ctx.globalAlpha = 1;
+  };
+  const onScroll = () => requestAnimationFrame(draw), onSize = () => { if (cv.isConnected) { size(); draw(); } };
+  size(); draw();
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize);
+  if (document.fonts) document.fonts.ready.then(draw);
+  addEventListener("hashchange", () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); }, { once: true });
 }
 
 /* **double asterisks** in the text become the marker highlight; a leading number inside one gets the display face. */
@@ -542,7 +666,8 @@ function hiText(text) {
     `<span class="hi">${inner.replace(/^(\d[\d,]*)(\s)/, '<span class="num">$1</span>$2')}</span>`);
 }
 
-function renderWelcome() {
+/* The about page: the project images, what the list is, why it matters and how to use it. */
+function renderAbout() {
   const W = SITE.welcome;
   // Every project with an image. So the grid ends on a full row, the first tile or two run two columns
   // wide: w on desktop (6 columns), w3 on phones (3 columns).
@@ -557,14 +682,21 @@ function renderWelcome() {
   return `<section class="wrap">
     <div class="mosaic" aria-label="Project images">${mosaic}</div>
     <div class="w-intro">
-      <h2>${esc(W.heading)}</h2>
+      <h2>${esc(W.heading.replace(/^welcome to/i, "about"))}</h2>
       <div class="w-lede">${lede}</div>
     </div>
     <div class="w-row panel-dark">
       <div class="w-label">our invitation</div>
       <div>${W.invitation.map(t => `<p>${hiText(t)}</p>`).join("")}</div>
     </div>
-    <div class="w-next"><a class="btn solid" href="#why">Why this matters &rarr;</a></div>
+    <div class="why-top">
+      <h2>${esc(W.whyHeading)}</h2>
+      <div>${W.why.map(t => `<p>${hiText(t)}</p>`).join("")}</div>
+    </div>
+    <div class="w-label" style="margin-top:40px">how to use this list</div>
+    <ol class="steps">${W.how.map(([h, t], i) => `<li><span class="k">${pad(i + 1)}</span><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+    <p class="close-line">${hiText(W.close)}</p>
+    <div class="w-next"><a class="btn solid" href="#page-1">See the projects &rarr;</a></div>
   </section>`;
 }
 
@@ -592,28 +724,6 @@ function fitHero() {
     if (r >= 21 / 9) { box.style.aspectRatio = r; box.classList.add("fit"); }
   };
   if (img.complete) fit(); else img.addEventListener("load", fit, { once: true });
-}
-
-function renderWhy() {
-  const W = SITE.welcome;
-  return `<section class="wrap">
-    <div class="why-top">
-      <h2>${esc(W.whyHeading)}</h2>
-      <div>${W.why.map(t => `<p>${hiText(t)}</p>`).join("")}</div>
-    </div>
-    <div class="select">
-      <div class="big">${PROJECTS.length}<small>projects selected<br>from hundreds of submissions</small></div>
-      <div>
-        <div class="w-label" style="margin-bottom:12px">selected on their merits</div>
-        <ul class="criteria">${W.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-        <p>${esc(W.selection)}</p>
-      </div>
-    </div>
-    <div class="w-label" style="margin-top:40px">how to use this list</div>
-    <ol class="steps">${W.how.map(([h, t], i) => `<li><span class="k">${pad(i + 1)}</span><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
-    <p class="close-line">${hiText(W.close)}</p>
-    <div class="w-next"><a class="btn solid" href="#page-1">See the projects &rarr;</a></div>
-  </section>`;
 }
 
 function dots(current) {
@@ -659,7 +769,7 @@ function renderGrid(n) {
       <p>${esc(p.logline)}</p>
       ${(p.laurels || []).length ? `<span class="accolade">${branch()}<span><b>${esc(p.laurels[0].note || "Official Selection")}</b>, ${esc(p.laurels[0].event)}${p.laurels[0].year ? " " + p.laurels[0].year : ""}${p.laurels.length > 1 ? ` <span>+${p.laurels.length - 1} more</span>` : ""}</span></span>` : ""}
     </a>`).join("");
-  const prev = n > 1 ? `#page-${n - 1}` : "#why";
+  const prev = n > 1 ? `#page-${n - 1}` : "#about";
   const next = n < PAGES ? `#page-${n + 1}` : null;
   return `<section class="wrap">
     <div class="page-head">
@@ -668,8 +778,8 @@ function renderGrid(n) {
     </div>
     <div class="grid">${cards}</div>
     <div class="pager">
-      <a class="btn" href="${prev}">&larr; ${n > 1 ? "Previous page" : "Why this matters"}</a>
-      ${next ? `<a class="btn solid" href="${next}">Next page &rarr;</a>` : `<a class="btn" href="#cover">Back to cover</a>`}
+      <a class="btn" href="${prev}">&larr; ${n > 1 ? "Previous page" : "About"}</a>
+      ${next ? `<a class="btn solid" href="${next}">Next page &rarr;</a>` : `<a class="btn" href="#welcome">Back to welcome</a>`}
     </div>
   </section>`;
 }
@@ -762,9 +872,9 @@ function countView(path, title) {
 }
 
 function route() {
-  const raw = (location.hash || "#cover").slice(1);
+  const raw = (location.hash || "#welcome").slice(1);
   const [key0, tab = ""] = raw.split(".");
-  const key = (SITE.moved || {})[key0] || key0;
+  const key = (SITE.moved || {})[key0] || RENAMED[key0] || key0;
   if (key !== key0) { history.replaceState(null, "", "#" + key + (tab ? "." + tab : "")); }
   const projIdx = PROJECTS.findIndex(p => p.slug === key);
   if (projIdx > -1) {
@@ -779,29 +889,16 @@ function route() {
     let pos = SEQ.indexOf(key);
     if (pos < 0) pos = 0;
     const k = SEQ[pos];
-    app.innerHTML = k === "cover" ? renderCover() : k === "welcome" ? renderWelcome() : k === "why" ? renderWhy() : renderGrid(+k.split("-")[1]);
-    if (k === "welcome") revealMosaic();
+    app.innerHTML = k === "welcome" ? renderCover() : k === "about" ? renderAbout() : renderGrid(+k.split("-")[1]);
+    if (k === "about") revealMosaic();
+    if (k === "welcome") startDots();
     setNav(pos > 0 ? "#" + SEQ[pos - 1] : null, pos < SEQ.length - 1 ? "#" + SEQ[pos + 1] : null,
-           k.startsWith("page-") ? `Page ${k.split("-")[1]} / ${PAGES}` : ({ cover: "Cover", welcome: "Welcome", why: "About" })[k]);
+           k.startsWith("page-") ? `Page ${k.split("-")[1]} / ${PAGES}` : ({ welcome: "Welcome", about: "About" })[k]);
     document.title = `The ${SITE.ordinal || SITE.year} Nonfiction Hotlist`;
-    countView(k === "cover" ? "/" : "/" + k, ({ cover: "Cover", welcome: "Welcome", why: "About" })[k] || `Index page ${k.split("-")[1]}`);
+    countView(k === "welcome" ? "/" : "/" + k, ({ welcome: "Welcome", about: "About" })[k] || `Index page ${k.split("-")[1]}`);
   }
-  if (!tab) window.scrollTo(0, 0);
+  if (!tab) window.scrollTo({ top: 0, behavior: "instant" });
 }
-
-/* The a to z strip under every page. Titles are sorted ignoring a leading "The", "A" or "An". */
-const firstLetter = t => (t.replace(/^(the|a|an)\s+/i, "").match(/[a-z]/i) || ["#"])[0].toLowerCase();
-const azFirst = {};
-PROJECTS.forEach(p => { const l = firstLetter(p.title); (azFirst[l] = azFirst[l] || []).push(p); });
-document.getElementById("azNav").innerHTML = "abcdefghijklmnopqrstuvwxyz".split("").map(l => azFirst[l]
-  ? `<a href="#${azFirst[l][0].slug}" data-l="${l}" title="${esc(azFirst[l].map(p => p.title).join(", "))}">${l}</a>`
-  : `<span aria-hidden="true">${l}</span>`).join("");
-function markLetter() {
-  const p = PROJECTS.find(q => q.slug === (location.hash || "").slice(1).split(".")[0]);
-  document.querySelectorAll("#azNav a").forEach(a => a.toggleAttribute("aria-current", !!p && a.dataset.l === firstLetter(p.title)));
-}
-window.addEventListener("hashchange", markLetter);
-markLetter();
 
 /* Index drawer */
 const panelEl = document.getElementById("indexPanel");
@@ -815,6 +912,15 @@ function toggleIndex(open) {
 indexBtn.addEventListener("click", () => toggleIndex(panelEl.hidden));
 document.getElementById("indexClose").addEventListener("click", () => toggleIndex(false));
 panelEl.addEventListener("click", e => { if (e.target === panelEl || e.target.closest("a")) toggleIndex(false); });
+
+/* The cover's about button scrolls to the section below it, stopping under the sticky bars. */
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-down]"), next = b && b.closest("section").nextElementSibling;
+  if (!next) return;
+  const bar = document.querySelector(".bar"), under = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight;
+  window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY - under + 1,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 
 /* Copy contact */
 app.addEventListener("click", e => {
@@ -905,7 +1011,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* Download PDF: the PDF is built from this same data and published alongside the page. */
-const PDF_FILE = "hotlist-" + SITE.year + ".pdf";
+const PDF_FILE = "the-" + (SITE.ordinal || SITE.year) + "-nonfiction-hotlist.pdf";
 let downloads = null, pdfBusy = false;
 const toastEl = document.createElement("div");
 toastEl.className = "toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");
@@ -957,7 +1063,22 @@ showPdfButtons();
   showPdfButtons();
 })();
 
-window.addEventListener("hashchange", () => { lbClose(); route(); showPdfButtons(); });
+/* Deck pages slide to the next or back to the last one, opening at their top. Project pages, reduced motion
+   and browsers without view transitions change straight over. */
+const deckPos = () => { const k = (location.hash || "#welcome").slice(1); return SEQ.indexOf(RENAMED[k] || k); };
+let lastPos = deckPos();
+function go() {
+  lbClose();
+  const from = lastPos, to = lastPos = deckPos(), root = document.documentElement;
+  const show = () => { route(); showPdfButtons(); };
+  if (from < 0 || to < 0 || from === to || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
+  root.dataset.slide = to > from ? "next" : "back";
+  const t = document.startViewTransition(show);
+  go.last = t;
+  t.ready.catch(() => {});
+  t.finished.catch(() => {}).then(() => { if (go.last === t) delete root.dataset.slide; });
+}
+window.addEventListener("hashchange", go);
 route();
 showPdfButtons();
 </script>
