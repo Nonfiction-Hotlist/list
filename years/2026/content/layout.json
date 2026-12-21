@@ -522,9 +522,9 @@
   },
   "young-lions": {
    "key": "img/young-lions-key.jpg",
-   "hero": "img/young-lions-hero-e4ef08bb.jpg",
-   "focus": 50,
-   "focusY": 50,
+   "hero": "img/young-lions-hero-ffa8e028.jpg",
+   "focus": 49,
+   "focusY": 33,
    "gallery": [
     [
      "img/young-lions-g1-49aba688.jpg",
@@ -562,9 +562,9 @@
      586
     ],
     [
-     "img/young-lions-g8-ceae15ea.jpg",
+     "img/young-lions-g8-c8d3a0a0.jpg",
      1400,
-     587
+     586
     ]
    ]
   },
