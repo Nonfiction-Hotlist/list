@@ -153,14 +153,14 @@ html[data-slide="back"]::view-transition-new(root) { animation-name: slide-in-le
 .prose p { margin: 0 0 1em; }
 
 /* How the list was made (welcome page): every submission is a dot. The dots hold still while the steps scroll;
-   the reviews turn them green and the selected ones stay, the same size, grouped by format. The text passes
-   over the dots, which dim behind it (see startDots). */
+   the reviews turn them green and the selected ones stay, the same size, grouped by format. On phones the
+   text passes over the dots, and the last step comes to rest under them (see startDots). */
 .made { background: var(--black); color: var(--white); }
 .made .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 80px); }
 .made-field { grid-column: 2; grid-row: 1; position: sticky; top: 172px; height: calc(100vh - 204px); min-height: 320px; align-self: start; z-index: 0; }
 .made-field canvas { width: 100%; height: 100%; display: block; }
 .made-steps { grid-column: 1; grid-row: 1; padding-bottom: 26vh; position: relative; z-index: 1; }
-.made-step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.made-step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .made-step .when { font: 700 19px/1.2 var(--font-display); text-transform: lowercase; color: var(--green-label); }
 .made-step h2 { font: 700 clamp(52px, 6.2vw, 96px)/.88 var(--font-display); letter-spacing: -.035em; text-transform: lowercase; margin: 0; }
 .made-step p { margin: 0; max-width: 32em; font-size: 19px; line-height: 30px; }
@@ -176,10 +176,17 @@ html[data-slide="back"]::view-transition-new(root) { animation-name: slide-in-le
 .begins p { margin: 0 0 20px; font-size: 19px; line-height: 30px; }
 .begins .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 960px) {
-  .made .wrap, .merits .wrap, .begins .wrap { grid-template-columns: minmax(0, 1fr); }
-  .made-field { grid-column: 1; grid-row: 1; top: 156px; height: 46vh; min-height: 0; }
-  .made-steps { grid-column: 1; grid-row: 2; padding-bottom: 4vh; }
-  .made-step { min-height: 78vh; justify-content: flex-start; padding-top: 24px; }
+  .merits .wrap, .begins .wrap { grid-template-columns: minmax(0, 1fr); }
+  .made .wrap { display: block; }
+  /* --last is the last step's height (set in startDots): the field lets go as that step reaches its foot */
+  .made-field { top: 156px; height: 46vh; min-height: 0; margin-bottom: var(--last, 260px); }
+  .made-steps { margin-top: calc(-1 * var(--last, 260px)); padding-bottom: 0; }
+  .made-step { min-height: 88vh; justify-content: flex-start; padding-top: 24px; }
+  .made-step:last-child { min-height: 0; padding-bottom: clamp(56px, 12vw, 88px); }
+  /* The small text gets a thin black edge so it reads on the dots */
+  .made-step .when, .made-step p { -webkit-text-stroke: 4px var(--black); paint-order: stroke fill; }
+  .made-step .when { color: var(--mint); }
+  .made-step .criteria li { background: var(--black); }
 }
 
 /* Grid pages */
@@ -502,7 +509,7 @@ function renderCover() {
     <div class="made-steps">
       ${step(M.opened, "submissions open.", `<p>The call goes out for the ${esc(name)} Hotlist. Each dot is a project sent in.</p>`)}
       ${step(M.closed, M.submissions + " submissions.", "<p>Submissions close.</p>")}
-      ${step(M.reviewed, M.reviews + " reviews.", `<p>${esc(M.reviewers)} reviewers work through them, looking for four things.</p>${criteria}`)}
+      ${step(M.reviewed, M.reviews + " reviews.", `<p>${esc(M.reviewers)} reviewers read every project at least three times, looking for four things.</p>${criteria}`)}
       ${step(M.announced, PROJECTS.length + " projects.", `<p>The ${esc(name)} Hotlist is announced: ${esc(listOf(formatCounts().map(f => f.join(" "))))}.</p>`)}
     </div>
   </div></section>` : "";
@@ -534,7 +541,7 @@ function renderCover() {
 function startDots() {
   const cv = document.getElementById("dots");
   if (!cv) return;
-  const ctx = cv.getContext("2d"), steps = [...document.querySelectorAll(".made-step")], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = cv.getContext("2d"), heads = [...document.querySelectorAll(".made-step h2")], steps = [...document.querySelectorAll(".made-step")], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const N = parseInt(String(SITE.process.submissions).replace(/\D/g, ""), 10) || 800, G = formatCounts(), P = PROJECTS.length;
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -545,45 +552,51 @@ function startDots() {
   let W, H, cols, gap, ox, oy, fs, rowH, top;
   const size = () => {
     const d = window.devicePixelRatio || 1;
+    cv.closest(".made").style.setProperty("--last", steps[steps.length - 1].offsetHeight + "px");
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     cols = Math.max(20, Math.round(Math.sqrt(N * W / H)));
     const rows = Math.ceil(N / cols);
     gap = Math.min(W / cols, H / rows); ox = (W - gap * cols) / 2 + gap / 2; oy = (H - gap * rows) / 2 + gap / 2;
-    // The selected dots keep the field's size and spacing: a label, then its dots, in one tight block mid field.
-    fs = Math.round(Math.max(17, Math.min(24, W / 30))); rowH = fs + gap * 2.6; top = (H - rowH * G.length) / 2;
+    // The selected dots keep the field's size and spacing: a label, then its dots, in one tight block: mid field on desktop,
+    // at its foot on phones, right above the last step.
+    fs = Math.round(Math.max(17, Math.min(24, W / 30))); rowH = fs + gap * 2.6; top = innerWidth > 960 ? (H - rowH * G.length) / 2 : H - rowH * G.length + gap;
   };
   const home = k => { let g = 0; while (k >= G[g][0]) { k -= G[g][0]; g++; } return [ox + k * gap, top + g * rowH + fs + gap * .75]; };
   const draw = () => {
     if (!cv.isConnected) return;
-    const wide = innerWidth > 960, line = innerHeight * (wide ? .5 : .95), box = cv.getBoundingClientRect();
-    let p = 0;
-    steps.forEach((s, i) => { const b = s.getBoundingClientRect(); p = Math.max(p, i + (line - b.top) / b.height); });
-    p = Math.min(4, p);
-    if (still) p = Math.floor(p) + .999;
-    // Where text sits over the field, the dots step back so it stays readable.
-    const over = wide ? [] : steps.map(s => [s.firstElementChild.getBoundingClientRect().top - box.top, s.lastElementChild.getBoundingClientRect().bottom - box.top]).filter(o => o[1] > -30 && o[0] < H + 30);
-    const come = unit((p + .1) / 1.1), read = unit((p - 1.9) / .9), sel = ease(unit((p - 2.95) / .45));
-    const low = .16 * (1 - sel);   // the format labels clear out completely, so words never sit on words
-    const dim = y => over.reduce((a, o) => Math.min(a, low + (1 - low) * unit(Math.max(o[0] - y, y - o[1]) / 28)), 1);
+    const wide = innerWidth > 960;
+    // Each move follows its step's headline: it runs while the headline climbs the screen from one height to
+    // another (0 the top, 1 the bottom) and is done as it reaches a comfortable reading spot.
+    const climb = (i, from, to) => {
+      const b = heads[i].getBoundingClientRect(), x = unit((from - (b.top + b.height / 2) / innerHeight) / (from - to));
+      return still ? Math.round(x) : x;
+    };
+    const spot = wide ? .52 : .6;
+    const come = .1 * climb(0, 1, spot) + .25 * climb(1, 1.5, .95) + .65 * climb(1, .95, spot);   // all in only with "800+" in view
+    const read = climb(2, 1, spot - .1), sel = ease(climb(3, 1, wide ? .58 : .79));
+    // Every project is read three times: three passes run down the field, one behind the other, a light green,
+    // then a darker one, then the final green.
+    const shades = [wide ? "#c9d6cb" : "#22362a", wide ? "#a0d3a3" : "#93c795", "#78b07b", "#5c965e"];   // starts dark on phones, where text runs over the dots
+    const passes = [0, 1, 2].map(k => unit(read * 1.7 - k * .35) * N);
     ctx.clearRect(0, 0, W, H);
-    const dot = (x, y, color, alpha) => { ctx.globalAlpha = alpha * dim(y); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, gap * .3, 0, 7); ctx.fill(); };
+    const dot = (x, y, color, alpha) => { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, gap * .3, 0, 7); ctx.fill(); };
     for (let i = 0; i < N; i++) {
       if (rank[i] > come * N) continue;
-      const x = ox + (i % cols) * gap, y = oy + Math.floor(i / cols) * gap, color = i < read * N ? "#5c965e" : "#c9d6cb";
+      const x = ox + (i % cols) * gap, y = oy + Math.floor(i / cols) * gap, color = shades[passes.filter(n => i < n).length];
       if (!pick.has(i)) { if (sel < 1) dot(x, y, color, 1 - sel); continue; }
       const h = home(pick.get(i));
-      dot(x + (h[0] - x) * sel, y + (h[1] - y) * sel, sel > 0 ? "#ffffff" : color, 1);
+      dot(x + (h[0] - x) * sel, y + (h[1] - y) * sel, sel > 0 ? "#5c965e" : color, 1);
     }
     if (sel > .6) {
       ctx.fillStyle = "#ffffff"; ctx.font = `700 ${fs}px "League Spartan"`; ctx.textBaseline = "alphabetic";
-      G.forEach((g, j) => { const y = top + j * rowH + fs * .8; ctx.globalAlpha = (sel - .6) / .4 * dim(y); ctx.fillText(g[0] + " " + g[1], ox - gap * .3, y); });
+      G.forEach((g, j) => { const y = top + j * rowH + fs * .8; ctx.globalAlpha = (sel - .6) / .4; ctx.fillText(g[0] + " " + g[1], ox - gap * .3, y); });
     }
     ctx.globalAlpha = 1;
   };
   const onScroll = () => requestAnimationFrame(draw), onSize = () => { if (cv.isConnected) { size(); draw(); } };
   size(); draw();
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize);
-  if (document.fonts) document.fonts.ready.then(draw);
+  if (document.fonts) document.fonts.ready.then(onSize);
   addEventListener("hashchange", () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); }, { once: true });
 }
 
