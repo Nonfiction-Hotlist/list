@@ -1,11 +1,23 @@
 {
-  "checkedAt": "2026-12-21T19:58:08.831Z",
+  "checkedAt": "2026-12-22T17:46:45.760Z",
   "total": 77,
   "broken": [
     {
+      "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
+      "status": null,
+      "error": "UND_ERR_SOCKET",
+      "where": [
+        {
+          "slug": "a-banner-year",
+          "title": "A Banner Year",
+          "field": "News source: DCRTV"
+        }
+      ]
+    },
+    {
       "url": "https://humanrights.fhi.duke.edu/story/condor-trials-wins-2023-juan-e-mendez-book-award-human-rights-latin-america/",
       "status": null,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "error": "UND_ERR_SOCKET",
       "where": [
         {
           "slug": "border-hacker",
@@ -30,7 +42,6 @@
   "unchecked": [
     "https://chautauquabookstore.com/2023-chautauqua-prize-shortlist",
     "https://sfjewishfilm.medium.com/an-interview-with-russ-finkelstein-jfi-filmmaker-in-residence-70d1608f0969",
-    "https://telefilm.ca/en/telefilm-canada-invests-in-21-feature-length-documentaries",
     "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
     "https://www.facebook.com/zaentzfund/posts/a-banner-year-2026-in-baltimore-an-ambitious-nonprofit-newsroom-is-either-the-fu/1390798773206665/",
     "https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/",
