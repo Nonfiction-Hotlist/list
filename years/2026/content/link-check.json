@@ -1,16 +1,28 @@
 {
-  "checkedAt": "2026-12-23T17:32:30.180Z",
+  "checkedAt": "2026-12-24T17:31:29.787Z",
   "total": 77,
   "broken": [
     {
       "url": "https://humanrights.fhi.duke.edu/story/condor-trials-wins-2023-juan-e-mendez-book-award-human-rights-latin-america/",
       "status": null,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "error": "UND_ERR_SOCKET",
       "where": [
         {
           "slug": "border-hacker",
           "title": "Border Hacker",
           "field": "Laurel source: Juan E. Méndez Book Award for Human Rights in Latin America"
+        }
+      ]
+    },
+    {
+      "url": "https://loveandjusticemovie.com/",
+      "status": null,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "where": [
+        {
+          "slug": "love-and-justice",
+          "title": "Love & Justice",
+          "field": "Links: Website"
         }
       ]
     },
