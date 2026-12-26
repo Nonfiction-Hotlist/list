@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T17:18:57.852Z",
+  "checkedAt": "2026-12-26T16:32:18.794Z",
   "total": 90,
   "broken": [
     {
@@ -13,10 +13,22 @@
           "field": "News source: The Washington Post"
         }
       ]
+    },
+    {
+      "url": "https://www.bigskyfilmfest.org/docshop/big_sky_pitch_alumni",
+      "status": null,
+      "error": "UND_ERR_SOCKET",
+      "where": [
+        {
+          "slug": "the-grind",
+          "title": "The Grind",
+          "field": "Laurel source: Big Sky Pitch"
+        }
+      ]
     }
   ],
   "unchecked": [
-    "http://instagram.com/marypilon/",
+    "https://acityintheforest.substack.com/",
     "https://filmotomy.com/sheffield-docfest-a-city-in-the-forest-review-a-powerful-environmental-documentary/",
     "https://glreview.org/?p=66976",
     "https://history.sundance.org/films/14171/father_figures",
@@ -24,19 +36,6 @@
     "https://sffilm.org/press-releases/sffilm-announces-543k-in-grants-for-filmmakers/",
     "https://www.broadwayworld.com/article/DOC-NYC-Reveals-2026-Main-Slate-Lineup-20261008",
     "https://www.facebook.com/TheAnimatedMindofOliverSacks/",
-    "https://www.instagram.com/acityintheforest",
-    "https://www.instagram.com/earthtomichael.film/",
-    "https://www.instagram.com/erins_law_film/",
-    "https://www.instagram.com/eureka.street",
-    "https://www.instagram.com/fatherfiguresdoc/",
-    "https://www.instagram.com/makingthelinefilm/",
-    "https://www.instagram.com/manhood.film/",
-    "https://www.instagram.com/movement_documentary",
-    "https://www.instagram.com/oliversacksfilm/",
-    "https://www.instagram.com/thankyouforlisteningfilm/",
-    "https://www.instagram.com/vestibulefilm/",
-    "https://www.instagram.com/whalelikememovie/",
-    "https://www.texasmonthly.com/press-room/joshua-ray-walker-documentary-streaming-on-yahoo/",
     "https://www.themovieblog.com/2026/10/lauded-documentary-manhood-gets-theatrical-release-new-trailer-debuts/"
   ]
 }
