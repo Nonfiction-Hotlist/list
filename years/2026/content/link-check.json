@@ -1,28 +1,28 @@
 {
-  "checkedAt": "2026-12-26T16:32:58.019Z",
+  "checkedAt": "2026-12-27T17:03:45.343Z",
   "total": 77,
   "broken": [
     {
-      "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
-      "status": null,
-      "error": "UND_ERR_SOCKET",
-      "where": [
-        {
-          "slug": "a-banner-year",
-          "title": "A Banner Year",
-          "field": "News source: DCRTV"
-        }
-      ]
-    },
-    {
       "url": "https://humanrights.fhi.duke.edu/story/condor-trials-wins-2023-juan-e-mendez-book-award-human-rights-latin-america/",
       "status": null,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "error": "UND_ERR_SOCKET",
       "where": [
         {
           "slug": "border-hacker",
           "title": "Border Hacker",
           "field": "Laurel source: Juan E. Méndez Book Award for Human Rights in Latin America"
+        }
+      ]
+    },
+    {
+      "url": "https://loveandjusticemovie.com/",
+      "status": null,
+      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "where": [
+        {
+          "slug": "love-and-justice",
+          "title": "Love & Justice",
+          "field": "Links: Website"
         }
       ]
     },
@@ -45,6 +45,18 @@
     "https://unofficialnetworks.com/2026/02/24/wayne-wong-documentary-kickstarter/",
     "https://www.facebook.com/zaentzfund/posts/a-banner-year-2026-in-baltimore-an-ambitious-nonprofit-newsroom-is-either-the-fu/1390798773206665/",
     "https://www.filmindependent.org/blog/fast-track-returns-to-brings-together-indie-filmmakers-and-industry-players-plus-30k-in-grants/",
+    "https://www.instagram.com/Thedeadzonefilm/",
+    "https://www.instagram.com/captainsdontcry/",
+    "https://www.instagram.com/jisforjihad/",
+    "https://www.instagram.com/kamnopfilm",
+    "https://www.instagram.com/lot1films/",
+    "https://www.instagram.com/meanttobemaddie/",
+    "https://www.instagram.com/ourhomeisnotofthisworld/",
+    "https://www.instagram.com/powerdocumentary/",
+    "https://www.instagram.com/skithewongwaymovie/",
+    "https://www.instagram.com/substrate_world",
+    "https://www.instagram.com/theprisonoutside/",
+    "https://www.instagram.com/whogoesfascist?jplx=aTE0dHp0b2Fwbnhx&utm_source=qr",
     "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way",
     "https://www.kickstarter.com/projects/1992988540/ski-the-wong-way/updates"
   ]
