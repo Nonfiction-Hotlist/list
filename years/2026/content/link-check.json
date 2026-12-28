@@ -1,7 +1,19 @@
 {
-  "checkedAt": "2026-12-27T17:03:45.343Z",
+  "checkedAt": "2026-12-28T20:58:32.575Z",
   "total": 77,
   "broken": [
+    {
+      "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
+      "status": null,
+      "error": "UND_ERR_SOCKET",
+      "where": [
+        {
+          "slug": "a-banner-year",
+          "title": "A Banner Year",
+          "field": "News source: DCRTV"
+        }
+      ]
+    },
     {
       "url": "https://humanrights.fhi.duke.edu/story/condor-trials-wins-2023-juan-e-mendez-book-award-human-rights-latin-america/",
       "status": null,
@@ -11,18 +23,6 @@
           "slug": "border-hacker",
           "title": "Border Hacker",
           "field": "Laurel source: Juan E. Méndez Book Award for Human Rights in Latin America"
-        }
-      ]
-    },
-    {
-      "url": "https://loveandjusticemovie.com/",
-      "status": null,
-      "error": "UND_ERR_CONNECT_TIMEOUT",
-      "where": [
-        {
-          "slug": "love-and-justice",
-          "title": "Love & Justice",
-          "field": "Links: Website"
         }
       ]
     },
@@ -53,6 +53,7 @@
     "https://www.instagram.com/meanttobemaddie/",
     "https://www.instagram.com/ourhomeisnotofthisworld/",
     "https://www.instagram.com/powerdocumentary/",
+    "https://www.instagram.com/practical.effects/",
     "https://www.instagram.com/skithewongwaymovie/",
     "https://www.instagram.com/substrate_world",
     "https://www.instagram.com/theprisonoutside/",
