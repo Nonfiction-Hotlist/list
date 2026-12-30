@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-29T18:10:34.800Z",
+  "checkedAt": "2026-12-30T17:47:40.546Z",
   "total": 77,
   "broken": [
     {
-      "url": "https://humanrights.fhi.duke.edu/story/condor-trials-wins-2023-juan-e-mendez-book-award-human-rights-latin-america/",
+      "url": "https://dcrtv.com/new-documentary-goes-inside-the-baltimore-banner/",
       "status": null,
       "error": "UND_ERR_SOCKET",
       "where": [
         {
-          "slug": "border-hacker",
-          "title": "Border Hacker",
-          "field": "Laurel source: Juan E. Méndez Book Award for Human Rights in Latin America"
+          "slug": "a-banner-year",
+          "title": "A Banner Year",
+          "field": "News source: DCRTV"
         }
       ]
     },
