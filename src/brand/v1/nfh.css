@@ -281,8 +281,10 @@ html { scroll-behavior: smooth; }
 .nfh-menu__sub a { display: flex; align-items: center; min-height: 44px; color: var(--forest); text-decoration: none; font: 400 18px/1.2 var(--font-body); }
 .nfh-menu__sub a:hover { color: var(--black); text-decoration: underline; text-underline-offset: 4px; }
 .nfh-menu [aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.nfh-bar__show-sm { display: none; }
 @media (max-width: 760px) {
   .nfh-bar__hide-sm { display: none !important; }
+  .nfh-bar__show-sm { display: block; }
   .nfh-menu-btn { padding: 0 14px; }
   .nfh-menu { right: 16px; left: 16px; width: auto; max-width: none; }
 }

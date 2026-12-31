@@ -19,7 +19,7 @@
   var write = function (v) { document.cookie = NAME + "=" + v + "; max-age=" + YEAR + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "") + site; };
   var skip = false; try { skip = localStorage.getItem("skipgc") === "t"; } catch (e) {}
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  var askFirst = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+  var askFirst = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz) || /^Asia\/Nicosia$/.test(tz) || /^America\/(Martinique|Guadeloupe|Cayenne)$/.test(tz) || /^Indian\/(Reunion|Mayotte)$/.test(tz) || /^Africa\/Ceuta$/.test(tz);
   var gpc = navigator.globalPrivacyControl === true;
 
   var loaded = false;

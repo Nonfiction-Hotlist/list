@@ -233,7 +233,7 @@ html[data-slide="back"]::view-transition-new(root) { animation-name: slide-in-le
 .card p { margin: 0; font-size: 16px; line-height: 25px; }
 .card:hover, .card:focus-visible { background: var(--gradient-green-text); color: var(--white); border-color: transparent; }
 .card:hover .meta, .card:focus-visible .meta { border-color: var(--white); color: var(--white); }
-.card:hover .accolade, .card:hover .accolade b { color: var(--white); }
+.card:hover .accolade, .card:hover .accolade b, .card:focus-visible .accolade, .card:focus-visible .accolade b { color: var(--white); }
 
 /* Poster: the key image, or a typographic fallback */
 .poster { aspect-ratio: 3 / 2; width: 100%; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
@@ -367,7 +367,7 @@ html[data-slide="back"]::view-transition-new(root) { animation-name: slide-in-le
   .steps { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
-<style>/* The list's controls sit under the website's sticky top bar (81px). */ .bar { top: 81px; }</style>
+<style>/* The list's controls sit under the website's sticky top bar (81px), and the project sidebar sits below both. */ .bar { top: 81px; } .project aside { top: 156px; }</style>
 <script>
 window.nfhTrack = function (path, title, event) {
   try { if (localStorage.getItem("skipgc") === "t") return; } catch (e) {}
@@ -379,7 +379,15 @@ window.nfhTrack = function (path, title, event) {
 </script>
 <script>
   window.nfhGA = "G-2FJ3G18RCK"; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  (function () {
+    var skip = false, tz = "", c = "";
+    try { skip = localStorage.getItem("skipgc") === "t"; } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)nfh_consent=(yes|no)/); if (m) c = m[1];
+    var eu = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz) || /^Asia\/Nicosia$/.test(tz) || /^America\/(Martinique|Guadeloupe|Cayenne)$/.test(tz) || /^Indian\/(Reunion|Mayotte)$/.test(tz) || /^Africa\/Ceuta$/.test(tz);
+    var allow = !skip && (c === "yes" || (c !== "no" && !eu && navigator.globalPrivacyControl !== true));
+    gtag("consent", "default", { analytics_storage: allow ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  })();
   gtag("js", new Date()); gtag("config", "G-2FJ3G18RCK", { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false });
 </script>
 <script src="/brand/v1/consent.js" defer></script>
@@ -400,6 +408,7 @@ window.nfhTrack = function (path, title, event) {
     <div class="nfh-menu__group"><button type="button" class="nfh-menu__top" data-nfh-sub aria-expanded="true" aria-controls="nfh-sub-the-hotlist"><span>The Hotlist</span><span class="chev"><svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3l7 7 7-7"/></svg></span></button>
       <div class="nfh-menu__sub" id="nfh-sub-the-hotlist"><a href="https://list.nonfictionhotlist.com/2nd/">2nd Hotlist</a><a href="https://list.nonfictionhotlist.com/1st/">1st Hotlist</a><a href="https://nonfictionhotlist.com/contributors/">Contributors</a></div></div>
     <div class="nfh-menu__group"><a class="nfh-menu__top" href="https://nonfictionhotlist.com/yahoo/"><span>Yahoo x NFH</span><svg width="22" height="11" aria-hidden="true" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5c7-1 15-.6 23-.4"/><path d="M19 1.5l5 4.6-5 4.4"/></svg></a></div>
+    <div class="nfh-menu__group nfh-bar__show-sm"><a class="nfh-menu__top" href="https://nonfictionhotlist.com/#subscribe"><span>Subscribe</span><svg width="22" height="11" aria-hidden="true" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5c7-1 15-.6 23-.4"/><path d="M19 1.5l5 4.6-5 4.4"/></svg></a></div>
     </div>
   </nav>
 </header><header class="bar gutter">
@@ -416,7 +425,7 @@ window.nfhTrack = function (path, title, event) {
 </header>
 
 <div class="index-panel" id="indexPanel" hidden>
-  <div class="index-sheet" role="dialog" aria-label="Project index">
+  <div class="index-sheet" role="dialog" aria-modal="true" aria-label="Project index">
     <div class="index-head"><h2>index</h2><button class="btn icon-btn" id="indexClose" type="button" aria-label="Close index">&times;</button></div>
     <ol id="indexList"></ol>
   </div>
@@ -666,7 +675,9 @@ function startDots() {
     }
     ctx.globalAlpha = 1;
   };
-  const onScroll = () => requestAnimationFrame(draw), onSize = () => { if (cv.isConnected) { size(); draw(); } };
+  let dotTick = false;
+  const onScroll = () => { if (!dotTick) { dotTick = true; requestAnimationFrame(() => { dotTick = false; draw(); }); } };
+  const onSize = () => { if (cv.isConnected) { size(); draw(); } };
   size(); draw();
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize);
   if (document.fonts) document.fonts.ready.then(onSize);
@@ -807,8 +818,9 @@ function renderProject(idx, tab) {
     `<a href="#${p.slug}${k ? "." + k : ""}" aria-current="${tab === k}">${label}${k === "links" && ups.length ? `<span class="count" aria-label="${ups.length} updates">${ups.length}</span>` : ""}</a>`).join("");
   let panel = "";
   if (tab === "help") {
-    panel = `<h4>What this project needs</h4><ul class="needs">${p.help.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-      <h4>Get in touch</h4><p>Reach the team directly at <code style="user-select:all">${esc(p.contact)}</code>.</p>`;
+    const needs = p.help.length ? `<ul class="needs">${p.help.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : `<p class="note">No specific needs listed yet.</p>`;
+    const contact = p.contact ? `<h4>Get in touch</h4><p>Reach the team directly at <code style="user-select:all">${esc(p.contact)}</code>.</p>` : "";
+    panel = `<h4>What this project needs</h4>${needs}${contact}`;
   } else if (tab === "links") {
     const links = p.links.length
       ? `<div class="links">${p.links.map(([l, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &nearr;</a>`).join("")}</div>`
@@ -853,7 +865,7 @@ function renderProject(idx, tab) {
           <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
           <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
           ${p.onRequest ? `<div><dt>Available on request</dt><dd>${esc(p.onRequest)}</dd></div>` : ""}
-          <div><dt>Contact</dt><dd class="copy-row"><code>${esc(p.contact)}</code><button class="btn copy-btn" type="button" data-copy="${esc(p.contact)}">Copy</button></dd></div>
+          ${p.contact ? `<div><dt>Contact</dt><dd class="copy-row"><code>${esc(p.contact)}</code><button class="btn copy-btn" type="button" data-copy="${esc(p.contact)}">Copy</button></dd></div>` : ""}
         </dl>
       </aside>
     </article>
@@ -884,11 +896,12 @@ function countView(path, title) {
   if (window.nfhTrack) window.nfhTrack(path, title);
 }
 
+let lastRouteKey = null;
 function route() {
   const raw = (location.hash || "#welcome").slice(1);
   const [key0, tab = ""] = raw.split(".");
   const key = (SITE.moved || {})[key0] || RENAMED[key0] || key0;
-  if (key !== key0) { history.replaceState(null, "", "#" + key + (tab ? "." + tab : "")); }
+  if (key !== key0) { history.replaceState(null, "", location.pathname + location.search + "#" + key + (tab ? "." + tab : "")); }
   const projIdx = PROJECTS.findIndex(p => p.slug === key);
   if (projIdx > -1) {
     app.innerHTML = renderProject(projIdx, ["help", "links"].includes(tab) ? tab : "");
@@ -910,7 +923,9 @@ function route() {
     document.title = `The ${SITE.ordinal || SITE.year} Nonfiction Hotlist`;
     countView(k === "welcome" ? "/" : "/" + k, ({ welcome: "Welcome", about: "About" })[k] || `Index page ${k.split("-")[1]}`);
   }
-  if (!tab) window.scrollTo({ top: 0, behavior: "instant" });
+  const sameProject = projIdx > -1 && key === lastRouteKey;
+  lastRouteKey = projIdx > -1 ? key : null;
+  if (!sameProject && !tab) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 /* Index drawer */
@@ -919,8 +934,11 @@ const indexBtn = document.getElementById("indexBtn");
 document.getElementById("indexList").innerHTML =
   PROJECTS.map((p, i) => `<li><a href="#${p.slug}"><span class="n">${pad(i + 1)}</span>${esc(p.title)}</a></li>`).join("");
 function toggleIndex(open) {
+  if (panelEl.hidden === !open) return;
   panelEl.hidden = !open; indexBtn.setAttribute("aria-expanded", String(open));
+  document.documentElement.style.overflow = open ? "hidden" : "";
   if (open) document.getElementById("indexClose").focus();
+  else indexBtn.focus({ preventScroll: true });
 }
 indexBtn.addEventListener("click", () => toggleIndex(panelEl.hidden));
 document.getElementById("indexClose").addEventListener("click", () => toggleIndex(false));
@@ -1017,8 +1035,17 @@ document.addEventListener("keydown", e => {
       e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
     return;
   }
-  if (e.key === "Escape" && !panelEl.hidden) return toggleIndex(false);
-  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!panelEl.hidden) {
+    if (e.key === "Escape") return toggleIndex(false);
+    if (e.key === "Tab") {
+      const f = [...panelEl.querySelectorAll("button, a[href]")].filter(x => x.offsetParent);
+      if (f.length) { const k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    }
+    return;
+  }
+  const siteMenu = document.getElementById("nfh-menu");
+  if (siteMenu && !siteMenu.hidden) return;
+  if (e.target.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
   if (e.key === "ArrowRight" && !nextBtn.hasAttribute("aria-disabled")) location.hash = nextBtn.getAttribute("href");
   if (e.key === "ArrowLeft" && !prevBtn.hasAttribute("aria-disabled")) location.hash = prevBtn.getAttribute("href");
 });

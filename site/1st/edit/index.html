@@ -78,7 +78,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .label{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--muted);margin:0}
 h1.title{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:6px 0 2px;text-wrap:balance}
 .locked{font-family:var(--display);font-size:12.5px;color:var(--soft)}
-.edit{border:1.5px dashed transparent;border-radius:6px;background:transparent;width:100%;resize:none;field-sizing:content;transition:border-color .15s,background .15s}
+.edit{border:1.5px dashed transparent;border-radius:6px;background:transparent;width:100%;resize:vertical;field-sizing:content;transition:border-color .15s,background .15s}
 .edit:hover{border-color:var(--rule)}
 .edit:focus{border-color:var(--green);border-style:solid;background:#fbfdfb;outline:none}
 .project{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding-block:12px 40px}
@@ -172,12 +172,13 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
 
 <script>
 (() => {
-  const CFG = {"year":"2025","api":"https://script.google.com/macros/s/AKfycbyEFCuSGsF61kow-aSA7wkRT9jkJ1ErrubPYVw0lB2sMUpkRnqAFq2cgd0ra38y9VFi/exec","site":"https://list.nonfictionhotlist.com/1st"};
+  const CFG = {"year":"2025","ordinal":"1st","api":"https://script.google.com/macros/s/AKfycbyEFCuSGsF61kow-aSA7wkRT9jkJ1ErrubPYVw0lB2sMUpkRnqAFq2cgd0ra38y9VFi/exec","site":"https://list.nonfictionhotlist.com/1st"};
   const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                   set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
-  $("#yearline").textContent = `The ${CFG.year} Hotlist`;
+  const editionLabel = CFG.ordinal || CFG.year;
+  $("#yearline").textContent = `The ${editionLabel} Nonfiction Hotlist`;
 
   // Image slots: the box shape matches what the site crops to; max is the long side before upload.
   const SLOTS = {
@@ -221,8 +222,9 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
   }
   $("#picker").addEventListener("click", async e => {
     const b = e.target.closest("[data-slug]"); if (!b) return;
+    const label = b.textContent;
     b.textContent = "opening…";
-    try { await open(b.dataset.slug); } catch (x) { toast("Couldn't open it", x.message, true); }
+    try { await open(b.dataset.slug); } catch (x) { b.textContent = label; toast("Couldn't open it", x.message, true); }
   });
   $("#switch").addEventListener("click", () => { if (dirty && !confirmLeave()) return; history.replaceState(null, "", location.pathname); open(); });
   function confirmLeave() { toast("Unsaved changes", "Save first, or reload the page to drop them.", true); return false; }
@@ -251,7 +253,11 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
 
   // Each image comes through the kit (see preview_ there), a few at a time.
   async function loadPreviews(slug) {
-    const jobs = ["hero", "key", "poster"].filter(k => img[k] && img[k].id).map(k => ({ it: img[k], size: 1600, done: () => rerenderSlot(k) }))
+    const jobs = ["hero", "key", "poster"].filter(k => img[k] && img[k].id).map(k => ({ it: img[k], size: 1600, done: () => {
+      const slot = document.querySelector(`.slot[data-slot="${k}"]`);
+      if (slot && slot.classList.contains("positioning")) { const el = slot.querySelector("img"); if (el) el.src = img[k].src; }
+      else rerenderSlot(k);
+    } }))
       .concat(img.gallery.filter(g => g.id).map(g => ({ it: g, size: 900, done: () => { $("#stills").innerHTML = stillsHTML(); } })));
     const run = async () => {
       for (let j; (j = jobs.shift());) {
@@ -300,7 +306,7 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
       const input = long
         ? `<textarea class="box" rows="1" placeholder="${esc(ph)}" aria-label="${esc(c.label)}">${esc(v)}</textarea>`
         : `<input class="box" type="${c.type === "url" ? "url" : c.type === "year" ? "number" : "text"}" value="${esc(v)}" placeholder="${esc(ph)}" aria-label="${esc(c.label)}">`;
-      return `<div class="field" data-max="${c.type === "year" ? 4 : c.max || ""}">${input}<div class="meta"><span></span><span class="count"></span></div></div>`;
+      return `<div class="field" data-max="${c.type === "year" ? 4 : c.max || ""}" data-col-req="${c.required || j === 0 ? 1 : ""}" data-col-type="${c.type || ""}">${input}<div class="meta"><span></span><span class="count"></span></div></div>`;
     }).join("");
     const widths = l.cols.map(c => c.type === "year" ? "90px" : c.type === "url" ? "minmax(0,1fr)" : c.max > 100 ? "minmax(0,2fr)" : "minmax(0,1fr)").join(" ");
     return `<div class="row" style="grid-template-columns:${widths} auto">${cols}<button class="x" type="button" aria-label="Remove" data-x>&times;</button></div>`;
@@ -318,7 +324,7 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
       ${slotHTML("hero", "p-hero")}
       <main class="gut"><div class="wrap">
         <div class="p-head">
-          <p class="label"><span id="fmtlabel"></span> · ${esc(CFG.year)} Hotlist</p>
+          <p class="label"><span id="fmtlabel"></span> · ${esc(editionLabel)} Hotlist</p>
           <h1 class="title">${esc(P.title)}</h1>
           <span class="locked">The title is set by the Hotlist team. Email us to change it.</span>
         </div>
@@ -365,7 +371,12 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
       $$("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
     }));
     updateAddButtons();
+    autoSizeTextareas();
   }
+
+  // Fallback textarea sizing for browsers without CSS field-sizing: content (Firefox, older Safari).
+  const autoGrow = el => { if (CSS && CSS.supports && CSS.supports("field-sizing", "content")) return; el.style.height = "auto"; el.style.height = Math.max(el.scrollHeight + 4, 48) + "px"; };
+  const autoSizeTextareas = () => $$("#page textarea").forEach(autoGrow);
 
   function updateAddButtons() {
     $$("[data-list]").forEach(d => { const l = listSpec(d.dataset.list); d.querySelector("[data-add]").hidden = $$(".row", d).length >= l.rows; });
@@ -374,15 +385,31 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
   let problems = 0;
   function refresh() {
     problems = 0;
+    const isEmail = s => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
+    const isUrl = s => /^https?:\/\/\S+$/i.test(s);
+    const isYear = s => /^(19|20)\d\d$/.test(s);
     $$(".field[data-max]").forEach(f => {
       const el = f.querySelector("input,textarea"), c = f.querySelector(".count"), max = +f.dataset.max || 0;
-      const n = el.value.trim().length;
+      const val = el.value.trim(), n = val.length;
       c.textContent = max && n ? `${n} / ${max}` : "";
       c.className = "count" + (max && n > max ? " over" : max && n > max * 0.9 ? " near" : "");
-      const bad = (max && n > max) || (f.dataset.req && !n) || (el.type === "url" && el.value.trim() && !/^https?:\/\//i.test(el.value.trim()));
+      let bad = (max && n > max) || (f.dataset.req && !n)
+        || (el.type === "email" && val && !isEmail(val))
+        || ((el.type === "url" || f.dataset.colType === "url") && val && !isUrl(val))
+        || (f.dataset.colType === "year" && val && !isYear(val));
+      const row = f.closest(".row");
+      if (row && f.dataset.colReq && !val) {
+        const anyFilled = $$("input,textarea", row).some(x => x.value.trim());
+        if (anyFilled) bad = true;
+      }
       f.classList.toggle("bad", !!bad);
       if (bad) problems++;
     });
+    const wEl = $("#f-watch"), wlEl = $("#f-watchLabel");
+    if (wEl && wlEl && wEl.value.trim() && !wlEl.value.trim()) {
+      const wf = wlEl.closest(".field");
+      if (wf && !wf.classList.contains("bad")) { wf.classList.add("bad"); problems++; }
+    }
     const fmt = $("#f-format"); if (fmt) $("#fmtlabel").textContent = fmt.value;
     const ll = $("#f-logline"); if (ll) $("#card-l").textContent = ll.value;
     const s = $("#state");
@@ -393,7 +420,7 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
     $("#save").disabled = !dirty || problems > 0;
   }
   const change = () => { dirty = true; refresh(); };
-  document.addEventListener("input", e => { if (e.target.closest("#page")) change(); });
+  document.addEventListener("input", e => { if (e.target.closest("#page")) { if (e.target.tagName === "TEXTAREA") autoGrow(e.target); change(); } });
 
   document.addEventListener("click", e => {
     const add = e.target.closest("[data-add]");
@@ -428,11 +455,12 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
       if (where.slot === "gallery") {
         const p = await prepare(file, SLOTS.gallery.max);
         if (where.i == null) img.gallery.push({ blob: p.blob, src: p.src });
-        else img.gallery[where.i] = { blob: p.blob, src: p.src };
+        else { if (img.gallery[where.i]?.src?.startsWith("blob:")) URL.revokeObjectURL(img.gallery[where.i].src); img.gallery[where.i] = { blob: p.blob, src: p.src }; }
         img.galleryChanged = true;
         $("#stills").innerHTML = stillsHTML();
       } else {
         const p = await prepare(file, SLOTS[where.slot].max);
+        if (img[where.slot]?.src?.startsWith("blob:")) URL.revokeObjectURL(img[where.slot].src);
         img[where.slot] = { blob: p.blob, src: p.src, focus: [50, 50] };
         rerenderSlot(where.slot);
         startPos(document.querySelector(`.slot[data-slot="${where.slot}"]`));
@@ -484,7 +512,8 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
   document.addEventListener("pointerdown", e => {
     const slot = e.target.closest(".slot.positioning"); if (!slot || e.target.closest(".btn")) return;
     const it = img[slot.dataset.slot];
-    mv = { slot, it, el: slot.querySelector("img"), sx: e.clientX, sy: e.clientY, x: it.focus[0], y: it.focus[1] };
+    mv = { slot, it, el: slot.querySelector("img"), sx: e.clientX, sy: e.clientY, x: it.focus[0], y: it.focus[1], pid: e.pointerId };
+    try { slot.setPointerCapture(e.pointerId); } catch (_) {}
     slot.classList.add("moving"); e.preventDefault();
   });
   document.addEventListener("pointermove", e => {
@@ -494,7 +523,9 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
                    Math.round(Math.max(0, Math.min(100, mv.y - (e.clientY - mv.sy) / r.height * 100)))];
     mv.el.style.objectPosition = `${mv.it.focus[0]}% ${mv.it.focus[1]}%`;
   });
-  document.addEventListener("pointerup", () => { if (mv) { mv.slot.classList.remove("moving"); mv = null; change(); } });
+  const endMove = () => { if (mv) { try { mv.slot.releasePointerCapture(mv.pid); } catch (_) {} mv.slot.classList.remove("moving"); mv = null; change(); } };
+  document.addEventListener("pointerup", endMove);
+  document.addEventListener("pointercancel", endMove);
 
   /* ---------- save ---------- */
   const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
@@ -512,6 +543,10 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
     const step = t => s.textContent = t;
     let images = false;
     try {
+      const payload = collect();
+      // Save and validate text first so a text error never leaves half-uploaded or deleted Drive images.
+      step("Saving the text…");
+      await call(Object.assign({ action: "save", slug: P.slug, images: false }, payload));
       for (const k of ["key", "hero", "poster"]) {
         const it = img[k];
         if (!it && img.removed.has(k)) { step(`Deleting the ${SLOTS[k].label}…`); await call({ action: "remove", slug: P.slug, slot: k }); img.removed.delete(k); img.saved.delete(k); images = true; }
@@ -527,8 +562,10 @@ footer .wrap{padding-block:22px;display:flex;gap:16px;flex-wrap:wrap;justify-con
         await call({ action: "gallery", slug: P.slug, ids: img.gallery.map(g => g.id) });
         img.galleryChanged = false; images = true;
       }
-      step("Saving the text…");
-      await call(Object.assign({ action: "save", slug: P.slug, images }, collect()));
+      if (images) {
+        step("Updating images…");
+        await call(Object.assign({ action: "save", slug: P.slug, images: true }, payload));
+      }
       dirty = false;
       toast("Saved", "Your page updates on the list in about 5 to 10 minutes.");
     } catch (x) {

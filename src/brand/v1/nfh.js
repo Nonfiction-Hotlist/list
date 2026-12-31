@@ -36,10 +36,10 @@
         document.getElementById(toggle.getAttribute("aria-controls")).hidden = !open;
       });
     });
-    // Mark the link for the page you're on.
-    var here = location.href.split("#")[0];
+    // Mark the link for the page you're on (ignoring ?query and #hash).
+    var here = location.origin + location.pathname;
     panel.querySelectorAll("a[href]").forEach(function (a) {
-      if (a.href.split("#")[0] === here && a.getAttribute("href").indexOf("#") < 0) a.setAttribute("aria-current", "page");
+      if (a.origin + a.pathname === here && a.getAttribute("href").indexOf("#") < 0) a.setAttribute("aria-current", "page");
     });
   });
 
@@ -76,6 +76,7 @@
       bar.classList.toggle("is-stuck", stuck);
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", function () { if (stuck) spacer.style.height = bar.offsetHeight + "px"; });
     update();
   })();
 
@@ -115,11 +116,12 @@
   // Forms send their fields to the forms script (drive-kit/forms.gs in the website repo) and show its
   // reply in place. Without JavaScript the browser posts to the script and lands on its thank-you page.
   document.querySelectorAll("form[data-nfh-form]").forEach(function (form) {
-    if (form.elements._t) form.elements._t.value = Date.now();
+    var loadedAt = Date.now();
+    if (form.elements._t) form.elements._t.value = loadedAt;
     if (form.elements._page) form.elements._page.value = location.href;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var msg = form.querySelector(".nfh-form__msg"), btn = form.querySelector("button[type=submit]"), data = { _js: 1 };
+      var msg = form.querySelector(".nfh-form__msg"), btn = form.querySelector("button[type=submit]"), data = { _js: 1, _ms: Date.now() - loadedAt };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       btn.disabled = true; msg.className = "nfh-form__msg"; msg.textContent = "Sending…";
       fetch(form.action, { method: "POST", body: JSON.stringify(data) })
@@ -140,7 +142,7 @@
   var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.querySelectorAll(".nfh-badge").forEach(function (b) {
     var svg = b.querySelector(".nfh-badge__disc") || b.querySelector("svg"), ring = b.querySelector(".ring");
-    if (calm || !svg) return;
+    if (calm || !svg || (!ring && !fine)) return;
     b.classList.add("is-live");
     var turn = +b.getAttribute("data-spin") || 28;          // seconds a slow turn takes
     var MAX = 20, SLOW = 360 / turn, FAST = 360 / (turn / 3);
@@ -156,7 +158,8 @@
       var u = cur.up;
       svg.style.transform = "perspective(560px) rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)";
       svg.style.filter = u < 0.01 ? "" : "drop-shadow(" + (-cur.ry * 0.6).toFixed(1) + "px " + (6 + 12 * u + cur.rx * 0.4).toFixed(1) + "px " + (8 + 16 * u).toFixed(1) + "px rgba(10,20,15," + (0.42 * u).toFixed(3) + "))";
-      if (seen) requestAnimationFrame(frame); else { running = false; last = 0; }
+      var idle = !ring && aim.up === 0 && u < 0.005 && Math.abs(cur.rx) < 0.05 && Math.abs(cur.ry) < 0.05;
+      if (seen && !idle) requestAnimationFrame(frame); else { running = false; last = 0; }
     }
     function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
     function point(e) {
@@ -164,18 +167,19 @@
       var dx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
       var dy = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
       aim.rx = -dy * MAX; aim.ry = dx * MAX; aim.up = 1; aim.spd = FAST;
+      start();
     }
     if (fine) {
       b.addEventListener("pointerenter", point);
       b.addEventListener("pointermove", point);
-      b.addEventListener("pointerleave", function () { aim.rx = 0; aim.ry = 0; aim.up = 0; aim.spd = SLOW; });
+      b.addEventListener("pointerleave", function () { aim.rx = 0; aim.ry = 0; aim.up = 0; aim.spd = SLOW; start(); });
     }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
-      seen = e[0].isIntersecting; if (seen) start();
+      seen = e[0].isIntersecting; if (seen && ring) start();
     }).observe(b);
-    b.addEventListener("focus", function () { aim.spd = FAST; });
+    b.addEventListener("focus", function () { aim.spd = FAST; if (ring) start(); });
     b.addEventListener("blur", function () { aim.spd = SLOW; });
-    start();
+    if (ring) start();
   });
 
   /* ---------- homepage: section shadows and parallax ---------- */
