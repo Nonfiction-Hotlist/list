@@ -7,7 +7,7 @@
 // A copy of the website repo's scripts/lib/lock.js; keep the two the same.
 const crypto = require("crypto");
 
-const ITER = 200000;
+const ITER = 600000;
 
 function lockPage(html, title = "Team dashboard") {
   const password = process.env.DASHBOARD_PASSWORD;
@@ -23,6 +23,7 @@ function lockPage(html, title = "Team dashboard") {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <title>${title} · Nonfiction Hotlist</title>
 <link rel="icon" href="/brand/v1/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/brand/v1/nfh.css">

@@ -34,14 +34,14 @@ const shell = (title, script, body) => `<!doctype html>
 const list = live.slice().reverse().map(y => `<p><a href="/${ord(y)}/">The ${ord(y)} Nonfiction Hotlist</a></p>`).join("");
 
 fs.writeFileSync(path.join(SITE, "index.html"), shell("nonfiction hotlist.",
-  `location.replace("/${ord(latest)}/" + location.hash);`,
-  list));
+  `location.replace("/${ord(latest)}/" + location.search + location.hash);`,
+  list).replace("<title>", `<meta http-equiv="refresh" content="0; url=/${ord(latest)}/">\n<title>`));
 
 fs.writeFileSync(path.join(SITE, "404.html"), shell("nonfiction hotlist.",
-  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var p = location.pathname.match(/\\/hotlist-(\\d{4})\\.pdf$/), m = location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/.*)?$/); location.replace(p && O[p[1]] ? "/" + O[p[1]] + "/the-" + O[p[1]] + "-nonfiction-hotlist.pdf" : m ? "/" + (O[m[1]] || m[1]) + (O[m[1]] && m[2] ? m[2] : "/") + location.hash : "/${ord(latest)}/");`,
+  `var O = ${JSON.stringify(Object.fromEntries(years.map(y => [y, ord(y)])))}; var p = location.pathname.match(/\\/hotlist-(\\d{4})\\.pdf$/), m = location.pathname.match(/^\\/(${years.concat(years.map(ord)).join("|")})(\\/.*)?$/); location.replace(p && O[p[1]] ? "/" + O[p[1]] + "/the-" + O[p[1]] + "-nonfiction-hotlist.pdf" + location.search : m ? "/" + (O[m[1]] || m[1]) + (O[m[1]] && m[2] ? m[2] : "/") + location.search + location.hash : "/${ord(latest)}/" + location.search);`,
   `<p>Page not found.</p>${list}`));
 
-// Old year addresses: /2026/, /2026/edit/ and /2026/dashboard/ forward to /2nd/..., keeping the #page.
+// Old year addresses: /2026/, /2026/edit/ and /2026/dashboard/ forward to /2nd/..., keeping any query and #page.
 // Other old links (a PDF, an image) reach 404.html, which forwards them the same way.
 for (const y of years) {
   const o = ord(y);
@@ -50,8 +50,8 @@ for (const y of years) {
     fs.rmSync(path.join(SITE, y, sub, "index.html"), { force: true });
     fs.mkdirSync(path.join(SITE, y, sub), { recursive: true });
     fs.writeFileSync(path.join(SITE, y, sub, "index.html"), shell(`The ${o} Nonfiction Hotlist`,
-      `location.replace("/${o}/${sub}" + location.hash);`,
-      `<p><a href="/${o}/${sub}">The ${o} Nonfiction Hotlist</a></p>`).replace("<title>", `<meta name="robots" content="noindex">\n<link rel="canonical" href="https://${Y.config.domain}/${o}/${sub}">\n<title>`));
+      `location.replace("/${o}/${sub}" + location.search + location.hash);`,
+      `<p><a href="/${o}/${sub}">The ${o} Nonfiction Hotlist</a></p>`).replace("<title>", `<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=/${o}/${sub}">\n<link rel="canonical" href="https://${Y.config.domain}/${o}/${sub}">\n<title>`));
   }
 }
 

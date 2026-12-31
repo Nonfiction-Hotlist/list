@@ -20,6 +20,7 @@ const add = (url, slug, title, field) => {
 };
 for (const slug of content.order) {
   const p = content.projects[slug];
+  if (p.watch) add(p.watch, slug, p.title, `VIP button: ${p.watchLabel || "Watch"}`);
   (p.links || []).forEach(([label, url]) => add(url, slug, p.title, `Links: ${label}`));
   (p.laurels || []).forEach(l => add(l.source, slug, p.title, `Laurel source: ${l.event}`));
   (p.updates || []).forEach(u => add(u.url, slug, p.title, `News source${u.source ? ": " + u.source : ""}`));
@@ -31,6 +32,7 @@ async function check(url) {
     const t = setTimeout(() => ctl.abort(), 20000);
     try {
       const res = await fetch(url, { method, redirect: "follow", signal: ctl.signal, headers: { "User-Agent": UA, Accept: "text/html,*/*" } });
+      if (res.body) res.body.cancel().catch(() => {});
       return { status: res.status };
     } catch (e) {
       return { error: e.name === "AbortError" ? "Timed out" : (e.cause && e.cause.code) || e.message };

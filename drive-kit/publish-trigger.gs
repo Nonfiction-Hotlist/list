@@ -70,14 +70,16 @@ function check() {
   });
 }
 
-// Latest edit time across every file a site reads (each listed in its kits' Site manifests).
+// Latest edit time across every file a site reads (the manifest itself, including its Images tab, plus every file listed on it).
 function newestEdit_(site) {
-  let rows = [];
+  let rows = [], newest = 0;
   Object.entries(site.manifests).forEach(([kit, id]) => {
-    try { rows = rows.concat(SpreadsheetApp.openById(id).getSheets()[0].getDataRange().getValues().slice(1)); }
+    try {
+      newest = Math.max(newest, DriveApp.getFileById(id).getLastUpdated().getTime());
+      rows = rows.concat(SpreadsheetApp.openById(id).getSheets()[0].getDataRange().getValues().slice(1));
+    }
     catch (e) { Logger.log(`Can't read the ${kit} manifest: ${e}`); }
   });
-  let newest = 0;
   rows.forEach(r => {
     const id = String(r[3] || "").trim();
     if (!id) return;

@@ -35,7 +35,18 @@ const EDITION = { 2025: "first edition", 2026: "second edition", 2027: "third ed
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pad = n => String(n).padStart(2, "0");
-const img = p => `file://${path.join(ROOT, p)}`;
+const imgCache = new Map();
+const img = p => {
+  if (imgCache.has(p)) return imgCache.get(p);
+  const f = path.join(ROOT, p);
+  let uri = `file://${f}`;
+  if (fs.existsSync(f)) {
+    const mime = /\.png$/i.test(p) ? "image/png" : "image/jpeg";
+    uri = `data:${mime};base64,${fs.readFileSync(f).toString("base64")}`;
+  }
+  imgCache.set(p, uri);
+  return uri;
+};
 const PER = SITE.PER_PAGE;
 const PAGES = Math.ceil(PROJECTS.length / PER);
 const Y = SITE.year;
@@ -162,6 +173,7 @@ PROJECTS.forEach((p, i) => {
           ${stills.length ? `<div class="stills">${stills.map(([s]) => `<div><img src="${img(s)}"></div>`).join("")}</div>` : ""}
         </div>
         <div class="side">
+          ${p.watch && p.watchLabel ? `<a class="watch" href="${esc(p.watch)}">${esc(p.watchLabel)} ↗</a>` : ""}
           <dl class="facts">
             <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
             <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
@@ -333,6 +345,7 @@ h2 { font:700 44pt/0.92 "Spartan",sans-serif; letter-spacing:-.03em; text-transf
 .facts div { display:grid; gap:0.02in; padding-bottom:0.08in; }
 .facts dt { font:700 6.8pt "Spartan",sans-serif; text-transform:lowercase; letter-spacing:.12em; color:var(--forest); }
 .facts dd { overflow-wrap:anywhere; }
+.watch { display:block; margin-bottom:0.1in; padding:0.06in 0.1in; border-radius:6pt; background:var(--forest); color:var(--white); font:700 8pt/1.2 "Spartan",sans-serif; text-transform:lowercase; text-align:center; }
 /* How to help: forest pills */
 .needs { list-style:none; display:flex; flex-wrap:wrap; gap:0.05in; }
 .needs li { background:var(--forest); color:var(--white); border-radius:9pt; padding:0.04in 0.1in; line-height:1.35; }
@@ -365,35 +378,55 @@ ${sheets.join("\n").replace(/<section class="sheet light grid-page">/g, () => `<
   const out = path.join(REPO, ".print.html");
   fs.writeFileSync(out, html);
   const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const page = await b.newPage();
-  await page.goto("file://" + out, { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  // Fit each project page: drop stills, shrink the awards, then step the type size down and trim the photo, until nothing overflows the folio line.
-  const report = await page.evaluate(() => {
-    const out = [];
-    document.querySelectorAll(".sheet").forEach(s => {
-      const fit = s.querySelector(".fit"); if (!fit) return;
-      const limit = () => s.getBoundingClientRect().bottom - 0.62 * 96;
-      const over = () => [...fit.querySelectorAll(".main, .side, .prose")].some(el => el.getBoundingClientRect().bottom > limit());
-      let fs = 9.4, dropped = false;
-      while (over()) {
-        const st = fit.querySelector(".stills");
-        if (st && !dropped) { st.remove(); dropped = true; continue; }
-        if (s.querySelector(".laurels") && !s.classList.contains("tight")) { s.classList.add("tight"); continue; }
-        if (fs <= 7.6) {   // last: a little off the photo, at most 0.4in
-          const hero = s.querySelector(".hero"), h = hero ? hero.getBoundingClientRect().height : 0;
-          if (h <= 2.81 * 96) break;
-          hero.style.height = h - 0.05 * 96 + "px"; continue;
-        }
-        fs -= 0.2; s.style.setProperty("--fs", fs + "pt");
-        if (fit.classList.contains("prose")) fit.style.fontSize = (fs + 0.6) + "pt";
+  try {
+    const page = await b.newPage();
+    await page.goto("file://" + out, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    // Downsample embedded photos to print-appropriate dimensions so the PDF stays email-friendly.
+    await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll("img")].filter(i => !i.src.endsWith(".svg") && i.naturalWidth);
+      for (const im of imgs) {
+        const max = im.closest(".hero") ? 1200 : im.closest(".mosaic") ? 420 : 680;
+        const scale = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+        if (scale >= 0.98) continue;
+        const c = document.createElement("canvas");
+        c.width = Math.round(im.naturalWidth * scale);
+        c.height = Math.round(im.naturalHeight * scale);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        im.src = c.toDataURL("image/jpeg", 0.8);
       }
-      out.push({ id: s.id, fs: +fs.toFixed(1), dropped, overflow: over() });
     });
-    return out.filter(r => r.dropped || r.fs < 9.4 || r.overflow);
-  });
-  console.log(JSON.stringify(report));
-  await page.pdf({ path: path.join(ROOT, YR.PDF), width: "8.5in", height: "11in", printBackground: true, preferCSSPageSize: true });
-  await b.close();
-  console.log("pages:", pageNo, "size:", (fs.statSync(path.join(ROOT, YR.PDF)).size / 1e6).toFixed(2), "MB");
+    // Fit each project page: drop stills, shrink the awards, then step the type size down and trim the photo, until nothing overflows the folio line.
+    const report = await page.evaluate(() => {
+      const out = [];
+      document.querySelectorAll(".sheet").forEach(s => {
+        const fit = s.querySelector(".fit"); if (!fit) return;
+        const limit = () => s.getBoundingClientRect().bottom - 0.62 * 96;
+        const over = () => [...fit.querySelectorAll(".main, .side, .prose")].some(el => el.getBoundingClientRect().bottom > limit());
+        let fs = 9.4, dropped = false;
+        while (over()) {
+          const st = fit.querySelector(".stills");
+          if (st && !dropped) { st.remove(); dropped = true; continue; }
+          if (s.querySelector(".laurels") && !s.classList.contains("tight")) { s.classList.add("tight"); continue; }
+          if (fs <= 7.6) {   // last: a little off the photo, down to 2.4in
+            const hero = s.querySelector(".hero"), h = hero ? hero.getBoundingClientRect().height : 0;
+            if (h <= 2.41 * 96) break;
+            hero.style.height = h - 0.05 * 96 + "px"; continue;
+          }
+          fs -= 0.2; s.style.setProperty("--fs", fs + "pt");
+          if (fit.classList.contains("prose")) fit.style.fontSize = (fs + 0.6) + "pt";
+        }
+        out.push({ id: s.id, fs: +fs.toFixed(1), dropped, overflow: over() });
+      });
+      return out.filter(r => r.dropped || r.fs < 9.4 || r.overflow);
+    });
+    console.log(JSON.stringify(report));
+    const overflowing = report.filter(r => r.overflow);
+    if (overflowing.length) console.warn("PDF overflow warning:", overflowing.map(r => r.id).join(", "));
+    await page.pdf({ path: path.join(ROOT, YR.PDF), width: "8.5in", height: "11in", printBackground: true, preferCSSPageSize: true });
+    console.log("pages:", pageNo, "size:", (fs.statSync(path.join(ROOT, YR.PDF)).size / 1e6).toFixed(2), "MB");
+  } finally {
+    await b.close();
+    fs.rmSync(out, { force: true });
+  }
 })();

@@ -36,8 +36,8 @@ const KIT = {
   "folderName": "NFH 2025",
   "contentUrl": "https://raw.githubusercontent.com/Nonfiction-Hotlist/list/main/years/2025/content/content.json",
   "layoutUrl": "https://raw.githubusercontent.com/Nonfiction-Hotlist/list/main/years/2025/content/layout.json",
-  "siteBase": "https://raw.githubusercontent.com/Nonfiction-Hotlist/list/main/site/2025/",
-  "siteUrl": "https://list.nonfictionhotlist.com/2025",
+  "siteBase": "https://raw.githubusercontent.com/Nonfiction-Hotlist/list/main/site/1st/",
+  "siteUrl": "https://list.nonfictionhotlist.com/1st",
   "repoUrl": "https://github.com/Nonfiction-Hotlist/list",
   "spec": {
     "PROJECT": {
@@ -998,9 +998,9 @@ function listImages() {
   }
   if (added) saveState_(state);
   if (JSON.stringify(rows) === JSON.stringify(prev)) return;
-  if (last > 1) sh.getRange(2, 1, last - 1, 6).clearContent();
   if (sh.getMaxRows() < rows.length + 1) sh.insertRowsAfter(sh.getMaxRows(), rows.length + 1 - sh.getMaxRows());
   if (rows.length) sh.getRange(2, 1, rows.length, 6).setNumberFormat("@").setValues(rows);
+  if (last > rows.length + 1) sh.getRange(rows.length + 2, 1, last - rows.length - 1, 6).clearContent();
 }
 
 /** For kits built before image folders existed: run once. Adds the folders, lists the images, and schedules listImages. */
@@ -1049,9 +1049,11 @@ function writeManifest_(root, state, data) {
   rows.push(["folder", "projects", "Projects folder", "", "{}", folder_(root, "03 Projects").getId(), ""]);
   if (state.guide) rows.push(["guide", "guide", "How this works", state.guide, "{}", "", ""]);
   rows.push(["images", "images", "Images tab", "", JSON.stringify({ gid: imagesTab_(ss).getSheetId() }), "", ""]);
-  sh.clear();
+  const prevLast = sh.getLastRow();
+  if (sh.getMaxRows() < rows.length) sh.insertRowsAfter(sh.getMaxRows(), rows.length - sh.getMaxRows());
   sh.getRange(1, 1, rows.length, 7).setValues(rows);
   sh.getRange(1, 1, 1, 7).setFontWeight("bold");
+  if (prevLast > rows.length) sh.getRange(rows.length + 1, 1, prevLast - rows.length, 7).clearContent();
   sh.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(p => p.remove());
   lock_(sh, []);
   return ss.getId();
@@ -1088,9 +1090,23 @@ function editor_(req) {
   if (typeof EDITOR === "undefined" || !EDITOR.secret) throw new Error("The editor isn't set up yet.");
   const state = loadState_();
   const pw = String(req.password || "").trim().toLowerCase();
-  const team = pw === String(EDITOR.team).toLowerCase();
+  const team = Boolean(EDITOR.team) && pw === String(EDITOR.team).trim().toLowerCase();
+  const cache = typeof CacheService !== "undefined" ? CacheService.getScriptCache() : null;
+  const slugKey = req.slug ? "bad:" + String(req.slug).slice(0, 80) : "";
+  if (!team && cache) {
+    if (Number(cache.get("bad:all") || 0) >= 30 || (slugKey && Number(cache.get(slugKey) || 0) >= 8)) {
+      throw new Error("Too many password attempts. Please wait 10 minutes and try again.");
+    }
+  }
   const own = pw && Object.keys(state.projects).find(s => passwordFor_(EDITOR.secret, s) === pw);
-  if (!team && !own) throw new Error("That password didn't work. Check the one in your welcome email.");
+  if (!team && !own) {
+    if (cache) {
+      cache.put("bad:all", String(Number(cache.get("bad:all") || 0) + 1), 600);
+      if (slugKey) cache.put(slugKey, String(Number(cache.get(slugKey) || 0) + 1), 600);
+    }
+    if (typeof Utilities !== "undefined" && Utilities.sleep) Utilities.sleep(800);
+    throw new Error("That password didn't work. Check the one in your welcome email.");
+  }
   if (req.action === "open" && team && !req.slug)
     return { team: true, projects: Object.entries(state.projects).map(([slug, r]) => ({ slug, title: r.title }))
       .sort((a, b) => a.title.localeCompare(b.title)) };
@@ -1137,7 +1153,8 @@ function loadProject_(slug, r) {
 function saveText_(r, req) {
   const P = KIT.spec.PROJECT, ss = SpreadsheetApp.openById(r.fileId), fields = req.fields || {}, lists = req.lists || {};
   const tooLong = (v, max, label) => { if (max && String(v).length > max) throw new Error(`${label} is over ${max} characters.`); };
-  const page = addPageRows_(ss);
+  // Validate every Page field and every List row before writing anything to the Copysheet.
+  const pageWrites = [];
   P.page.forEach((f, i) => {
     if (f.key === "title" || fields[f.key] === undefined) return;   // the title is locked
     const v = String(fields[f.key]).trim();
@@ -1146,19 +1163,26 @@ function saveText_(r, req) {
     if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Error(`${f.label} doesn't look like an email address.`);
     if (f.type === "url" && v && !/^https?:\/\//i.test(v)) throw new Error(`${f.label} needs to start with https://`);
     if (f.key === "watch" && v && !String(fields.watchLabel || "").trim()) throw new Error("Add the VIP button text, or clear the link.");
-    page.getRange(FIRST_ROW + i, 2).setValue(v);
+    pageWrites.push([i, v]);
   });
+  const listWrites = [];
   P.lists.forEach(l => {
     if (!lists[l.key]) return;
     const rows = lists[l.key].map(row => l.cols.map((c, j) => String(row[j] == null ? "" : row[j]).trim()))
       .filter(row => row.some(Boolean)).slice(0, l.rows);
     rows.forEach(row => l.cols.forEach((c, j) => {
       tooLong(row[j], c.max, `${l.tab}: ${c.label}`);
+      if ((c.required || j === 0) && !row[j]) throw new Error(`${l.tab}: ${c.label} is required on every row.`);
       if (c.type === "url" && row[j] && !/^https?:\/\//i.test(row[j])) throw new Error(`${l.tab}: links need to start with https://`);
+      if (c.type === "year" && row[j] && !/^(19|20)\d\d$/.test(row[j])) throw new Error(`${l.tab}: ${c.label} needs to be a 4-digit year.`);
     }));
-    const sh = ss.getSheetByName(l.tab);
-    sh.getRange(FIRST_ROW, 1, l.rows, l.cols.length).clearContent();
-    if (rows.length) sh.getRange(FIRST_ROW, 1, rows.length, l.cols.length).setValues(rows);
+    const padded = rows.concat(Array.from({ length: Math.max(0, l.rows - rows.length) }, () => l.cols.map(() => "")));
+    listWrites.push([l, padded]);
+  });
+  const page = addPageRows_(ss);
+  pageWrites.forEach(([i, v]) => page.getRange(FIRST_ROW + i, 2).setValue(v));
+  listWrites.forEach(([l, padded]) => {
+    ss.getSheetByName(l.tab).getRange(FIRST_ROW, 1, l.rows, l.cols.length).setValues(padded);
   });
 }
 
@@ -1237,8 +1261,9 @@ function removeImage_(r, slot) {
 }
 
 function refocus_(r, req) {
-  const f = DriveApp.getFileById(req.id);
-  if (!f.getParents().next || f.getParents().next().getId() !== r.slots[SLOT_NAMES[req.slot]]) throw new Error("That image isn't in this project.");
+  if (!SLOT_NAMES[req.slot]) throw new Error("Unknown image slot.");
+  const f = DriveApp.getFileById(req.id), parents = f.getParents();
+  if (!parents.hasNext() || parents.next().getId() !== r.slots[SLOT_NAMES[req.slot]]) throw new Error("That image isn't in this project.");
   f.setName(focusName_(req.slot, req.focus));
   return { ok: true };
 }

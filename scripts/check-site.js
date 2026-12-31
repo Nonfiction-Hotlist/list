@@ -10,7 +10,7 @@ const path = require("path");
 const Y = require("./year");
 
 const SITE_DIR = path.resolve(__dirname, "..", "site");
-const TYPES = { ".html": "text/html", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".pdf": "application/pdf", ".js": "text/javascript", ".css": "text/css" };
+const TYPES = { ".html": "text/html", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".pdf": "application/pdf", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" };
 
 function serve() {
   return new Promise(resolve => {
@@ -91,7 +91,11 @@ function serve() {
   // Team dashboard (unlisted). Built by npm run dashboard; skipped if it hasn't been built.
   for (const [label, viewport] of [["dashboard desktop", { width: 1360, height: 900 }], ["dashboard phone", { width: 390, height: 844 }]]) {
     const page = await browser.newPage({ viewport });
+    if (process.env.CHECK_OFFLINE && !process.argv[2]) await page.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+    page.on("console", m => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) note(label, "console error: " + m.text()); });
     page.on("pageerror", e => note(label, "script error: " + e.message));
+    page.on("requestfailed", r => { if (!/fonts\.(googleapis|gstatic)/.test(r.url())) note(label, "request failed: " + r.url()); });
+    page.on("response", r => { if (r.status() >= 400) note(label, `HTTP ${r.status()}: ${r.url()}`); });
     // A locked dashboard opens with the saved password, as it does for the team.
     if (process.env.DASHBOARD_PASSWORD) await page.addInitScript(p => { try { localStorage.setItem("nfhDashPass", p); } catch (e) {} }, process.env.DASHBOARD_PASSWORD);
     const res = await page.goto(base + "/dashboard/", { waitUntil: "domcontentloaded" });
@@ -114,10 +118,15 @@ function serve() {
   }
 
   const pdfName = Y.PDF;
-  const pdf = await (await browser.newContext()).request.get(base + "/" + pdfName);
+  const ctx = await browser.newContext();
+  const pdf = await ctx.request.get(base + "/" + pdfName);
   const type = pdf.headers()["content-type"] || "";
   if (!pdf.ok() || !type.includes("pdf")) note("pdf", `GET ${pdfName} returned ${pdf.status()} ${type}`);
   else console.log(`pdf: ${(Number(pdf.headers()["content-length"] || (await pdf.body()).length) / 1e6).toFixed(1)} MB`);
+
+  const og = await ctx.request.get(base + "/og.jpg");
+  const ogType = og.headers()["content-type"] || "";
+  if (!og.ok() || !ogType.includes("image/jpeg")) note("og", `GET og.jpg returned ${og.status()} ${ogType}`);
 
   await browser.close();
   if (srv) srv.close();

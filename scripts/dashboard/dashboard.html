@@ -169,6 +169,7 @@ footer label { display: inline-flex; gap: 8px; align-items: center; cursor: poin
     <nav class="hlinks">
       <a class="pill" id="driveLink" target="_blank" rel="noopener">Drive folder</a>
       <a class="pill solid" id="siteLink" target="_blank" rel="noopener">Open site</a>
+      <button type="button" class="pill" id="lockBtn" hidden>Lock</button>
     </nav>
   </div>
 </header>
@@ -241,11 +242,12 @@ document.getElementById("siteLink").href = D.siteUrl;
 const S = D.stats, statsOn = S && !S.error;
 const problems = D.sync.problems;
 const brokenCount = D.links ? (D.links.broken || []).length : 0;
-const avgComplete = Math.round(D.projects.reduce((a, p) => a + p.complete, 0) / D.projects.length);
+const avgComplete = D.projects.length ? Math.round(D.projects.reduce((a, p) => a + p.complete, 0) / D.projects.length) : 0;
+const sinceLabel = D.countingSince ? new Date(D.countingSince).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "launch";
 
 document.getElementById("tiles").innerHTML = [
-  `<div class="tile hero"><div class="k">PDF downloads</div><div class="v">${statsOn ? fmt(S.pdf) : "–"}</div><div class="s">${statsOn ? "since Oct 24" : "connect counting below"}</div></div>`,
-  `<div class="tile"><div class="k">Site visits</div><div class="v">${statsOn ? fmt(S.total) : "–"}</div><div class="s">${statsOn ? "page views since Oct 24" : "not connected yet"}</div></div>`,
+  `<div class="tile hero"><div class="k">PDF downloads</div><div class="v">${statsOn ? fmt(S.pdf) : "–"}</div><div class="s">${statsOn ? `since ${sinceLabel}` : "connect counting below"}</div></div>`,
+  `<div class="tile"><div class="k">Site visits</div><div class="v">${statsOn ? fmt(S.total) : "–"}</div><div class="s">${statsOn ? `page views since ${sinceLabel}` : "not connected yet"}</div></div>`,
   `<div class="tile${problems.length ? " warn" : ""}"><div class="k">Sync</div><div class="v small"><span class="dot${problems.length ? " warn" : ""}"></span>${problems.length ? `${problems.length} edit${problems.length > 1 ? "s" : ""} skipped` : "All edits live"}</div><div class="s">Checked ${ago(D.generatedAt)}${D.sync.lastDriveChange ? ` · last change ${ago(D.sync.lastDriveChange)}` : ""}</div></div>`,
   `<div class="tile"><div class="k">Complete</div><div class="v">${avgComplete}%</div><div class="s">${D.projects.filter(p => p.complete === 100).length} of ${D.projects.length} projects at 100%</div></div>`
 ].join("");
@@ -256,7 +258,7 @@ document.getElementById("quick").innerHTML = `<span class="lbl">Front pages</spa
 /* Projects table */
 const q = document.getElementById("q"), sortSel = document.getElementById("sort");
 try { const s = localStorage.getItem("dash-sort"); if (s) sortSel.value = s; } catch (e) {}
-if (!statsOn) sortSel.querySelector('[value="visits"]').disabled = true;
+if (!statsOn) { sortSel.querySelector('[value="visits"]').disabled = true; if (sortSel.value === "visits") sortSel.value = "order"; }
 
 function renderProjects() {
   const term = q.value.trim().toLowerCase();
@@ -384,6 +386,8 @@ document.getElementById("updated").textContent = `Updated ${when(D.generatedAt)}
 const skip = document.getElementById("skip");
 try { skip.checked = localStorage.getItem("skipgc") === "t"; } catch (e) { skip.disabled = true; }
 skip.addEventListener("change", () => { try { skip.checked ? localStorage.setItem("skipgc", "t") : localStorage.removeItem("skipgc"); } catch (e) {} });
+const lockBtn = document.getElementById("lockBtn");
+try { if (lockBtn && localStorage.getItem("nfhDashPass")) { lockBtn.hidden = false; lockBtn.addEventListener("click", () => { localStorage.removeItem("nfhDashPass"); location.reload(); }); } } catch (e) {}
 </script>
 </body>
 </html>

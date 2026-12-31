@@ -22,4 +22,5 @@ box.install(); expect("install publishes both", sites.map(s => s.repo).join(",")
 now += 10 * 60e3; box.check(); expect("no edits: nothing", "");
 edited["file-" + web.manifests.website] = now; now += 10 * 60e3; box.check(); expect("website edit: website only", web.repo);
 edited["file-" + list.manifests["2026"]] = now; now += 10 * 60e3; box.check(); expect("2026 kit edit: Hotlist only", list.repo);
+edited[list.manifests["2026"]] = now; now += 10 * 60e3; box.check(); expect("2026 manifest/Images edit: Hotlist only", list.repo);
 now += 61 * 60e3; box.check(); expect("an hour later: Hotlist refresh only", list.repo);

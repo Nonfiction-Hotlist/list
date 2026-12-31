@@ -148,9 +148,9 @@ jobs:
         timeout-minutes: 8
         run: |
           if [ -x /usr/bin/google-chrome ]; then echo "CHROMIUM_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
-      - name: Build the PDFs
+      - name: Build the PDFs and share images
         if: steps.decide.outputs.publish == 'true'
-        run: node scripts/each-year.js pdf
+        run: node scripts/each-year.js pdf && node scripts/each-year.js og
       - name: Smoke test
         if: steps.decide.outputs.publish == 'true'
         env:

@@ -51,7 +51,15 @@ const GOATCOUNTER = `${Y.config.goatcounter}/count`;
 const GA = "G-2FJ3G18RCK";
 const gaHTML = `<script>
   window.nfhGA = "${GA}"; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  (function () {
+    var skip = false, tz = "", c = "";
+    try { skip = localStorage.getItem("skipgc") === "t"; } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\\s*)nfh_consent=(yes|no)/); if (m) c = m[1];
+    var eu = /^Europe\\//.test(tz) || /^Atlantic\\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz) || /^Asia\\/Nicosia$/.test(tz) || /^America\\/(Martinique|Guadeloupe|Cayenne)$/.test(tz) || /^Indian\\/(Reunion|Mayotte)$/.test(tz) || /^Africa\\/Ceuta$/.test(tz);
+    var allow = !skip && (c === "yes" || (c !== "no" && !eu && navigator.globalPrivacyControl !== true));
+    gtag("consent", "default", { analytics_storage: allow ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  })();
   gtag("js", new Date()); gtag("config", "${GA}", { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false });
 </script>
 <script src="/brand/v1/consent.js" defer></script>`;
@@ -95,7 +103,7 @@ img { max-width: 100%; }
 </style>
 ${brandHead}
 ${siteHeader ? headPart.replace(/<link rel="(preconnect|stylesheet)" href="https:\/\/fonts\.(googleapis|gstatic)\.com[^>]*>\n?/g, "") : headPart}
-${siteHeader ? "<style>/* The list's controls sit under the website's sticky top bar (81px). */ .bar { top: 81px; }</style>" : ""}
+${siteHeader ? "<style>/* The list's controls sit under the website's sticky top bar (81px), and the project sidebar sits below both. */ .bar { top: 81px; } .project aside { top: 156px; }</style>" : ""}
 ${ANALYTICS}
 </head>
 <body>
@@ -113,7 +121,7 @@ console.log(`wrote site/${Y.ORD}/index.html`, (html.length / 1024).toFixed(0) + 
 // The project editor (/<year>/edit/): filmmakers and the team edit a project's text and images there. It
 // talks to the year's kit, deployed as an Apps Script web app (years.json "editor"). Not linked publicly.
 const edit = fs.readFileSync(path.join(Y.REPO, "src", "edit.html"), "utf8")
-  .replace("__CONFIG__", JSON.stringify({ year: Y.Y, api: Y.info.editor || "", site: SITE_URL }).replace(/</g, "\\u003c"));
+  .replace("__CONFIG__", () => JSON.stringify({ year: Y.Y, ordinal: Y.ORD, api: Y.info.editor || "", site: SITE_URL }).replace(/</g, "\\u003c"));
 fs.mkdirSync(path.join(Y.OUT, "edit"), { recursive: true });
 fs.writeFileSync(path.join(Y.OUT, "edit", "index.html"), edit);
 console.log(`wrote site/${Y.ORD}/edit/index.html${Y.info.editor ? "" : " (not connected: no editor address in years.json)"}`);

@@ -17,7 +17,7 @@ async function get(rel, binary) {
     const f = path.join(source.replace(/^~/, process.env.HOME), rel);
     return binary ? fs.readFileSync(f) : fs.readFileSync(f, "utf8");
   }
-  const res = await fetch(`${source}/${rel}`, { redirect: "follow" });
+  const res = await fetch(`${source}/${rel}`, { redirect: "follow", signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`${rel}: HTTP ${res.status}`);
   return binary ? Buffer.from(await res.arrayBuffer()) : res.text();
 }
@@ -45,6 +45,16 @@ async function get(rel, binary) {
       put("bar.html", bar); put("footer.html", footer);
       for (const [f, data] of Object.entries(kit)) put(`v1/${f}`, data);
       put("v1/files.json", JSON.stringify(files, null, 1) + "\n");
+      // Remove brand kit files dropped from files.json.
+      const keep = new Set([...files, "files.json"]);
+      (function prune(dir, rel) {
+        if (!fs.existsSync(dir)) return;
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+          const p = path.join(dir, e.name), r = rel + e.name;
+          if (e.isDirectory()) prune(p, r + "/");
+          else if (!keep.has(r)) { fs.rmSync(p, { force: true }); changed = true; }
+        }
+      })(path.join(DEST, "v1"), "");
       console.log(changed ? `Brand kit, top bar and footer updated from ${source}.` : "Brand kit, top bar and footer unchanged.");
     } catch (e) {
       console.log(`Couldn't copy the brand kit from ${source} (${e.message}); using the saved copy.`);

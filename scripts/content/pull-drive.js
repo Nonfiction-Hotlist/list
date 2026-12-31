@@ -32,7 +32,7 @@ async function get(url, file) {
   }
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { redirect: "follow" });
+      const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(30000) });
       const type = res.headers.get("content-type") || "";
       if (res.ok && !type.includes("text/html")) return await res.text();
       if (type.includes("text/html")) throw new Error("Google returned a sign-in page. Is the NFH folder shared as 'anyone with the link can view'?");
@@ -327,5 +327,5 @@ function readDoc(key, md, prev) {
   const before = fs.existsSync(PROBLEMS) ? fs.readFileSync(PROBLEMS, "utf8") : "";
   if (listed !== before) fs.writeFileSync(PROBLEMS, listed);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,
-    `changed=${changed.length ? "true" : "false"}\nproblems_changed=${listed !== before ? "true" : "false"}\nproblems=${problems.length}\nsummary=${(changed.join("; ") || "skipped edits list").slice(0, 300)}\n`);
+    `changed=${changed.length ? "true" : "false"}\nproblems_changed=${listed !== before ? "true" : "false"}\nproblems=${problems.length}\nsummary=${(changed.join("; ") || "skipped edits list").replace(/[\r\n]+/g, " ").slice(0, 300)}\n`);
 })().catch(e => { console.error(`Could not read the Drive kit: ${e.message}`); process.exit(1); });

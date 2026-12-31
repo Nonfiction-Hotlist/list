@@ -50,7 +50,7 @@ async function download(f, dir) {
   const dest = path.join(dir, f.id);
   if (fs.existsSync(dest)) return dest;
   if (f.bytes > MAX_BYTES) throw new Error(`"${f.name}" is over 40 MB`);
-  const res = await fetch(`https://drive.usercontent.google.com/download?id=${f.id}&export=download&confirm=t`, { redirect: "follow" });
+  const res = await fetch(`https://drive.usercontent.google.com/download?id=${f.id}&export=download&confirm=t`, { redirect: "follow", signal: AbortSignal.timeout(60000) });
   const type = res.headers.get("content-type") || "";
   if (!res.ok || type.includes("text/html")) throw new Error(`couldn't download "${f.name}" (is it shared by link?)`);
   fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
@@ -108,6 +108,12 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
   for (const slug of removed) {
     delete layout.projects[slug]; delete sources[slug];
     if (fs.existsSync(img0)) for (const f of fs.readdirSync(img0)) if (f.startsWith(slug + "-") && /^(key|hero|poster|g\d+)(-[0-9a-f]{8})?\.jpg$/.test(f.slice(slug.length + 1))) fs.rmSync(path.join(img0, f));
+  }
+
+  // Guard against an empty Images tab read (e.g. mid-rewrite in Apps Script) wiping every project's images.
+  if (Array.isArray(rows) && rows.length === 0 && Object.keys(sources).length > 0) {
+    if (warn) warn("Images", "Images tab was empty; kept the current images");
+    rows = null;
   }
 
   // rows null: the image list couldn't be read, so only carry renames over.
@@ -186,6 +192,18 @@ async function syncMedia({ rows, titles, renamed = {}, removed = [], warn }) {
   if (JSON.stringify([layout, sources]) !== before) {
     fs.writeFileSync(LAYOUT, JSON.stringify(layout, null, 1) + "\n");
     fs.writeFileSync(SOURCES, JSON.stringify(sources, null, 1) + "\n");
+  }
+  // Prune orphaned JPEGs left in site/<ordinal>/img/ when slots are emptied, galleries shrink, or hashes change.
+  if (rows && rows.length > 0 && fs.existsSync(img)) {
+    const keep = new Set();
+    for (const L of Object.values(layout.projects || {})) {
+      for (const k of ["key", "hero", "poster"]) if (L[k]) keep.add(path.basename(L[k]));
+      for (const g of L.gallery || []) if (g && g[0]) keep.add(path.basename(g[0]));
+      for (const s of L.stills || []) if (s && s[0]) keep.add(path.basename(s[0]));
+    }
+    for (const f of fs.readdirSync(img)) {
+      if (f.endsWith(".jpg") && !keep.has(f)) fs.rmSync(path.join(img, f), { force: true });
+    }
   }
   return [...changed];
 }
