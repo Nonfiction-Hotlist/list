@@ -1,0 +1,3 @@
+State of Gambling, Page tab: The operation was aborted due to timeout; kept the previous text
+State of Gambling, Team tab: The operation was aborted due to timeout; kept the previous list
+State of Gambling, How to help tab: The operation was aborted due to timeout; kept the previous list
